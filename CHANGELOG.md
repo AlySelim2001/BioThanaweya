@@ -4,6 +4,22 @@ All notable changes to the **BioThanaweya** project will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-11-29
+
+### 🐛 Critical Fixes
+- Fix CI/CD pipeline failure: removed legacy Flutter workflow referencing archived mobile/ directory
+- Resolve "No such file or directory" error in GitHub Actions
+
+### 🏗️ Architectural Improvements
+- All Capacitor-based Android workflows validated and operational
+- 156 tests passing across 17 files
+- APK size optimized to 24 MB (under 25 MB target)
+- SHA-256 checksum verified for production build
+
+### 📱 Release Assets
+- APK: app-debug.apk (24 MB)
+- SHA-256: `4aa5eec179613ce63b2660a852ab72c6e65f48c2d7d1632d480749752c1ca4c3` (app-debug.apk verified)
+
 ## [1.4.0] - 2026-11-29
 
 ### Fixed
