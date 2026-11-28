@@ -103,7 +103,7 @@ export class FSRS {
       // Since we can't directly import the method due to type issues,
       // we'll use the underlying algorithm
       return this.scheduleInternal(card, rating, now);
-    } catch (error) {
+    } catch {
       // Fallback to pure TS implementation
       return this.scheduleFallback(card, rating, now);
     }

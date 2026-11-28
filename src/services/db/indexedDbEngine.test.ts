@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import 'fake-indexeddb/auto'
-import { dbEngine, DB_NAME } from './indexedDbEngine'
+import { dbEngine } from './indexedDbEngine'
 
 afterEach(() => {
   return dbEngine.clear('cards').then(() => dbEngine.clear('masteries')).then(() => dbEngine.clear('exams')).then(() => dbEngine.clear('profile')).then(() => dbEngine.clear('backups'))
@@ -14,7 +14,7 @@ describe('IndexedDbEngine - Round-trip Tests', () => {
 
   describe('A. Round-trip test', () => {
     it('initialize database, write record, read back and verify complete data', async () => {
-      const db = await dbEngine.getDb()
+      await dbEngine.getDb()
 
       const testCard = {
         cardId: 'test_sarcomere_001',

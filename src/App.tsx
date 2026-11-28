@@ -42,7 +42,6 @@ function MainApp() {
   const [isStorageModalOpen, setIsStorageModalOpen] = useState(false);
   const [isTextbookModalOpen, setIsTextbookModalOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const toggleTheme = () => setTheme(prev => prev === 'light' ? 'dark' : 'light');
 
   useEffect(() => {
     const setThemeClass = () => {
@@ -88,11 +87,6 @@ function MainApp() {
     haptics.celebrate();
     const updated = StorageService.addXp(amount);
     setProfile(updated);
-  };
-
-  const handleOpenAgentsModal = () => {
-    haptics.pop();
-    setIsAgentsModalOpen(true);
   };
 
   const handleCloseAgentsModal = () => {
@@ -151,7 +145,12 @@ function MainApp() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B132B] text-slate-100 flex flex-col font-sans transition-all duration-200">
+    // Own stacking context so the fixed, negative z-index background canvas paints
+    // above this element's opaque background but still behind the UI.
+    <div
+      className="min-h-screen bg-[#0B132B] text-slate-100 flex flex-col font-sans transition-all duration-200"
+      style={{ isolation: 'isolate' }}
+    >
       <Global3DBackground />
       <main className="flex-1 relative overflow-x-hidden min-h-[calc(100vh-8rem)]">
         <AnimatePresence mode="wait" custom={navDirection}>

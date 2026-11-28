@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Zap, Play, RotateCcw, AlertTriangle, Activity } from 'lucide-react';
 import { haptics } from '../../services/haptics';
 
@@ -27,7 +27,6 @@ export const SarcomereSimulation: React.FC = () => {
   // Sarcomere biological measurements (µm)
   const sarcomereLengthUm = Number((2.6 - (contraction / 100) * 0.9).toFixed(2));
   const hZoneWidth = Math.max(0, Math.round(110 - contraction * 1.15));
-  const iBandWidth = Math.max(10, Math.round(85 - contraction * 0.75));
   const aBandWidth = 140; // Invariant length of Myosin thick filaments
 
   const halfLength = 180 - (contraction / 100) * 55;

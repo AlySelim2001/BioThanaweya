@@ -95,7 +95,7 @@ describe('FreeLLMAPI Service — Provider Architecture', () => {
 
     it('should produce result within reasonable time even when providers fail', async () => {
       const start = Date.now();
-      const result = await service.generateExplanation('dna', 'What is DNA?');
+      await service.generateExplanation('dna', 'What is DNA?');
       const elapsed = Date.now() - start;
       expect(elapsed).toBeLessThan(2000);
     });

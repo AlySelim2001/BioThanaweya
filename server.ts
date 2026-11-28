@@ -80,9 +80,8 @@ app.use(express.json({ limit: '100kb' }));
 // ----------------------------------------------------------------------------
 // Stage 5: In-Memory Sliding Window Rate Limiting (OWASP A01)
 // ----------------------------------------------------------------------------
-// 30 requests/min for AI endpoints; 120 requests/min for general queries
+// 30 requests/min for AI endpoints
 const aiRateLimiter = createRateLimiter({ maxRequests: 30, windowMs: 60 * 1000 });
-const standardRateLimiter = createRateLimiter({ maxRequests: 120, windowMs: 60 * 1000 });
 
 // ----------------------------------------------------------------------------
 // Stage 6: Application Routes & Controllers

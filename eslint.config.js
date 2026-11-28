@@ -15,8 +15,8 @@ export default [
     },
     plugins: {
       '@typescript-eslint': tseslint,
-      reactHooks,
-      reactRefresh,
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
       import: importPlugin,
     },
     rules: {
@@ -27,7 +27,7 @@ export default [
       'react-hooks/rules-of-hooks': 'error',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
-      'import/no-cycle': ['error', { ignorePatterns: ['**/*.test.*', '**/*.spec.*'] }],
+      'import/no-cycle': ['error', { ignore: ['.*\\.test\\..*', '.*\\.spec\\..*'] }],
     },
   },
   {
@@ -37,8 +37,8 @@ export default [
       sourceType: 'module',
     },
     plugins: {
-      reactHooks,
-      reactRefresh,
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
       import: importPlugin,
     },
     rules: {

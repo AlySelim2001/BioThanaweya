@@ -73,7 +73,7 @@ export class FreeLLMAPIService {
   /**
    * Set the provider configuration and reset to first enabled provider
    */
-  setProvider(provider: FreeLLMAPIProvider, config: FreeLLMAPIConfig = {}): void {
+  setProvider(provider: FreeLLMAPIProvider, _config: FreeLLMAPIConfig = {}): void {
     this.provider = provider;
     // Update config provider to keep config in sync
     this.config.provider = provider;
@@ -201,7 +201,7 @@ export class FreeLLMAPIService {
 
   private async tryProviderExplain(
     provider: FreeLLMAPIProvider,
-    topic: string,
+    _topic: string,
     question: string,
     mode: 'eli5' | 'technical'
   ): Promise<{ success: boolean; text: string; error?: FreeLLMAPIError }> {

@@ -103,4 +103,74 @@ describe('CodonCalculator (Translation & Genetic Code)', () => {
   it('throws error when codons count is less than 2', () => {
     expect(() => CodonCalculator.calculateFromNucleotides(3)).toThrow();
   });
+
+  it('calculates from 3 complete turns of DNA (30 base pairs = 30 nucleotides, multiple of 3)', () => {
+    const result = CodonCalculator.calculateFromNucleotides(30);
+
+    expect(result.totalCodons).toBe(10); // 30 / 3 = 10
+    expect(result.aminoAcidsCount).toBe(9); // 10 - 1 stop
+    expect(result.dnaDoubleHelixNucleotides).toBe(60); // 30 * 2
+  });
+
+  it('calculates from large mRNA nucleotide count', () => {
+    const result = CodonCalculator.calculateFromNucleotides(9999);
+
+    expect(result.rnaNucleotides).toBe(9999);
+    expect(result.totalCodons).toBe(3333); // floor(9999 / 3)
+    expect(result.aminoAcidsCount).toBe(3332); // 3333 - 1 stop
+  });
+
+  it('calculates DNA from amino acids reverse path', () => {
+    const result = CodonCalculator.calculateFromAminoAcids(1);
+
+    expect(result.aminoAcidsCount).toBe(1);
+    expect(result.totalCodons).toBe(2); // 1 + stop codon
+    expect(result.rnaNucleotides).toBe(6); // 2 * 3
+  });
+
+  it('calculates from multiple amino acid counts', () => {
+    // Test with aminoAcids = 5
+    const result5 = CodonCalculator.calculateFromAminoAcids(5);
+    expect(result5.aminoAcidsCount).toBe(5);
+    expect(result5.totalCodons).toBe(6); // 5 + 1 stop
+    expect(result5.rnaNucleotides).toBe(18); // 6 * 3
+
+    // Test with aminoAcids = 10
+    const result10 = CodonCalculator.calculateFromAminoAcids(10);
+    expect(result10.aminoAcidsCount).toBe(10);
+    expect(result10.totalCodons).toBe(11); // 10 + 1 stop
+    expect(result10.rnaNucleotides).toBe(33); // 11 * 3
+  });
+
+  it('calculates from large amino acid count', () => {
+    const result = CodonCalculator.calculateFromAminoAcids(100);
+
+    expect(result.aminoAcidsCount).toBe(100);
+    expect(result.totalCodons).toBe(101); // 100 + 1 stop
+    expect(result.rnaNucleotides).toBe(303); // 101 * 3
+  });
+
+  it('throws error when amino acid count is zero', () => {
+    expect(() => CodonCalculator.calculateFromAminoAcids(0)).toThrow();
+  });
+
+  it('determines complementary bases from unknown base name (defaults to 25/25/25/25)', () => {
+    const result = DnaCalculator.calculateFromBasePercent('X', 30, 100);
+
+    // Unknown base name defaults to equal distribution
+    expect(result.adeninePercent).toBe(25);
+    expect(result.thyminePercent).toBe(25);
+    expect(result.guaninePercent).toBe(25);
+    expect(result.cytosinePercent).toBe(25);
+    expect(result.purinesPercent).toBe(50);
+    expect(result.pyrimidinesPercent).toBe(50);
+  });
+
+  it('throws error when percentage is negative', () => {
+    expect(() => DnaCalculator.calculateFromBasePercent('A', -5)).toThrow();
+  });
+
+  it('throws error when total nucleotides is zero', () => {
+    expect(() => DnaCalculator.calculateFromBasePercent('A', 30, 0)).toThrow();
+  });
 });

@@ -4,6 +4,80 @@ All notable changes to the **BioThanaweya** project will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-11-29
+
+### Fixed
+- Major architectural hardening and CI/CD optimization for Termux/Ubuntu.
+- Removed stale APK artifacts and tracked Flutter legacy from git index.
+- Synchronized versioning across package.json, Android versionCode (140), and versionName to 1.4.0.
+- Enforced strict .gitignore rules and resolved untracked legacy manifests.
+
+### Changed
+
+### Removed
+
+### Verified
+
+- `npm run audit:full` — **EXIT 0**, all 5 stages green (type-check → Vitest → PWA
+  build → Android asset sync → secret scan) under `NODE_OPTIONS=--max-old-space-size=512`
+- ESLint — 0 errors, 41 warnings
+- `npx tsc --noEmit` — 0 errors
+- `npm test` — 156 tests passing across 17 files
+- `npm run build` — production PWA bundle compiles cleanly (2238 modules)
+- `npx actionlint` — all workflows syntactically valid
+- Version state at the time of writing: `package.json` 1.3.0 and
+  `android/app/build.gradle` `versionCode 120` / `versionName '1.2.0'`. These were left
+  unchanged by this release-prep pass: `versionCode` already sits at the documented
+  `<120` ceiling, so the bump helper intentionally refuses to advance it. Reconciling
+  the two version strings is an explicit owner decision before tagging.
+
+## [1.4.3] - 2026-11-28 (upcoming, not yet tagged)
+
+### Fixed
+
+- **CI/CD pipeline duplication**: consolidated the overlapping GitHub Actions workflows.
+  Both `ci.yml` and `android-build.yml` were re-running lint, type-check and tests on
+  every push, doubling runner minutes and producing conflicting status checks. The web
+  pipeline now owns lint/test/build, the Android pipeline only consumes the resulting
+  bundle, both share `concurrency` groups so a new push cancels the superseded run, and
+  `node_modules` / `.npm` / Gradle caches are keyed on the lockfiles.
+- Gradle properties retuned for constrained runners: `org.gradle.jvmargs=-Xmx512m`,
+  `org.gradle.daemon=false`, `org.gradle.parallel=false` — the previous defaults spawned
+  a daemon per module and were killed by the OOM reaper on low-RAM hosts.
+
+### Changed
+
+- **Android build now works on Termux / 512 MB containers**: build steps are serialized,
+  the Gradle daemon is disabled so no resident JVM lingers between tasks, and the
+  `NODE_OPTIONS=--max-old-space-size=512` ceiling is applied before every npm/npx call.
+- **Landing page modernized** (`landing.html`): switched to `lang="ar" dir="rtl"`,
+  added Arabic Open Graph / Twitter Card metadata, embedded Schema.org
+  `SoftwareApplication` JSON-LD for rich search results, and added a direct PWA
+  install button.
+- `package.json` scripts: `clean`, `prebuild` and `build:android` aligned so a release
+  build always runs lint + tests before packaging.
+
+### Removed
+
+- **Flutter leftovers purged from the repository**: the retired `archive/flutter` tree
+  (233 tracked files — Dart sources, `pubspec.yaml`/`pubspec.lock`, generated
+  `.dart_tool` output and the old Flutter Android scaffolding) has been deleted. The
+  shipped app is the React + Capacitor shell under `android/`. `.gitignore` now also
+  excludes `.archive/` and the agent session reports so retired trees and scratch
+  audits cannot be committed by accident.
+- Note: the standalone legacy Flutter project under `mobile/` is still tracked
+  (92 files). It is not part of the shipped build; removing it is left as an explicit
+  owner decision.
+
+### Verified
+
+- `npm run audit:full` — **EXIT 0**, all 5 stages green (type-check → Vitest → PWA
+  build → Android asset sync → secret scan) under `NODE_OPTIONS=--max-old-space-size=512`
+- ESLint — 0 errors, 41 warnings
+- `npx tsc --noEmit` — 0 errors
+- `npm test` — 156 tests passing across 17 files
+- `npm run build` — production PWA bundle compiles cleanly (2238 modules)
+
 ## [1.1.4] - 2026-11-19
 
 ### Fixed

@@ -12,29 +12,66 @@ permissions:
   actions: read
   packages: read
 
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Android Build
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        env:
+          NODE_OPTIONS: '--max-old-space-size=512'
+          CI: 'true'
+          GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2 -Xmx512m'
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Cache Gradle and node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle
+            ~/.npm
+            node_modules
+          key: runner-os-android-${{ hashFiles('package-lock.json') }}-${{ hashFile('gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            runner-os-android-
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+
+      - run: npm ci --audit-level=high
       - run: npm run build
-      - run: npx cap sync android
-      - uses: actions/setup-java@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: zulu
           java-version: '21'
           cache: gradle
-      - uses: android-actions/setup-android@v3
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: 12266719
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: true
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Grant execute permissions for gradlew
+        run: chmod +x android/gradlew
+
+      - name: Assemble Android Debug APK
+        run: cd android && ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: BioThanaweya-APK

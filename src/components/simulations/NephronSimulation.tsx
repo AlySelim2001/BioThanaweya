@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Droplet,
-  Sun,
   Activity,
   RotateCcw,
   AlertCircle,
   CheckCircle2,
-  ShieldCheck,
   Zap,
 } from 'lucide-react';
 import { haptics } from '../../services/haptics';

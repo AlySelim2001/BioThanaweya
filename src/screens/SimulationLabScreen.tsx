@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Activity, Dna, Droplet, Sparkles, BookOpen } from 'lucide-react';
+import { Activity, Dna, Droplet, Sparkles } from 'lucide-react';
 import { SarcomereSimulation } from '../components/simulations/SarcomereSimulation';
 import { DnaReplicationSimulation } from '../components/simulations/DnaReplicationSimulation';
 import { NephronSimulation } from '../components/simulations/NephronSimulation';

@@ -14,6 +14,23 @@ const isCapacitorBuild = process.env.CAPACITOR_BUILD === 'true';
 // https://vitejs.dev/config/
 export default defineConfig({
   base: isCapacitorBuild ? './' : '/',
+  test: {
+    // `e2e/` holds Playwright specs (see playwright.config.ts); they are not
+    // vitest tests, so keep them out of the vitest run.
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
+    // Run tests in a single, non-isolated context. Per-file fork workers time
+    // out during startup in constrained environments (e.g. this sandbox), which
+    // left several test files unstarted under the default `npm test`.
+    isolate: false,
+    coverage: {
+      provider: 'v8',
+      thresholds: {
+        lines: 60,
+        functions: 60,
+        branches: 50,
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

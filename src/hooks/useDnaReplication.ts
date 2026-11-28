@@ -1,5 +1,5 @@
 import React from 'react';
-import { NitrogenousBase, BasePair, EnzymeState, DNAStrandDirection } from '../types/dna.types';
+import { NitrogenousBase, EnzymeState, DNAStrandDirection } from '../types/dna.types';
 
 export interface UseDnaReplicationReturn {
   currentStep: number;

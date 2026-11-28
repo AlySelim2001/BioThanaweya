@@ -3,9 +3,29 @@ import { ZodError } from 'zod';
 
 // Security Headers Middleware
 export function securityHeaders(_req: Request, res: Response, next: NextFunction): void {
+  // Content Security Policy - restrict to same origin, data:, for WebView, and https for APIs
+  res.setHeader('Content-Security-Policy',
+    "default-src 'self' data: https:; " +
+    "style-src 'self' 'unsafe-inline'; " +
+    "script-src 'self' 'unsafe-inline' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; " +
+    "img-src 'self' data: https:; " +
+    "connect-src 'self' https: wss:; " +
+    "font-src 'self'; " +
+    "frame-src 'self' https://www.google.com/recaptcha/; " +
+    "object-src 'none';"
+  );
+  // Permissions Policy - control browser features
+  res.setHeader('Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=()'
+  );
+  // HSTS - only enable in production over HTTPS
+  const isProd = process.env.NODE_ENV === 'production';
+  if (isProd) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  }
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('X-XSS-Protection', '1; mode=block');
+  // X-XSS-Protection removed - replaced by Content-Security-Policy
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   next();
 }

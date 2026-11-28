@@ -143,6 +143,148 @@ describe('MinistryExaminerEngine Local Heuristics & Scoring', () => {
   });
 });
 
+describe('MinistryExaminerEngine Multi-word Keyword & Edge Cases', () => {
+  // Multi-word keyword detection - tests the branch that splits keywords into words
+  // and checks if each word is present in the text
+  it('detects multi-word keyword when all constituent words are present', () => {
+    // 'cross bridge' splits into ['cross', 'bridge'], both should be in text
+    expect(
+      MinistryExaminerEngine.isKeywordPresent('student text about cross-bridge analysis', 'cross bridge')
+    ).toBe(true);
+
+    // 't helper' splits into ['t', 'helper'], both should be in text
+    expect(
+      MinistryExaminerEngine.isKeywordPresent('text about th helper cells', 't helper')
+    ).toBe(true);
+
+    // 'cross bridge' (singular) - splits into ['cross', 'bridge']
+    expect(
+      MinistryExaminerEngine.isKeywordPresent('analysis of cross and bridge elements', 'cross bridge')
+    ).toBe(true);
+  });
+
+  // Keyword not present tests
+  it('returns false when no keywords match', () => {
+    expect(MinistryExaminerEngine.isKeywordPresent('study about plants', 'calcium')).toBe(false);
+    expect(MinistryExaminerEngine.isKeywordPresent('random text about molecules', 'helicase')).toBe(false);
+    expect(MinistryExaminerEngine.isKeywordPresent('history of ancient rome', 'atp')).toBe(false);
+  });
+
+  // Edge case: single-word keyword detection
+  it('detects single-word keyword', () => {
+    expect(MinistryExaminerEngine.isKeywordPresent('the student studied calcium', 'calcium')).toBe(true);
+    expect(MinistryExaminerEngine.isKeywordPresent('adenosine triphosphate is vital', 'atp')).toBe(true);
+    expect(MinistryExaminerEngine.isKeywordPresent('cd4 cells are t helpers', 't helper')).toBe(true);
+  });
+
+  // Negative case: keyword substring that should not match
+  it('does not match keyword when only partial substring present', () => {
+    // 'ca2+' should not match just 'ca' without the full context
+    // When keyword is 'calcium', text with just 'ca ions' should match via synonym
+    expect(MinistryExaminerEngine.isKeywordPresent('ca ions in solution', 'calcium')).toBe(true);
+    // But 'cations' should not match 'calcium' as a standalone word
+    expect(MinistryExaminerEngine.isKeywordPresent('solution of cations', 'calcium')).toBe(false);
+  });
+});
+
+describe('MinistryExaminerEngine Grading Score Ratio Branches', () => {
+  it('awards PARTIAL_CREDIT with matchRatio between 0.5 and 0.85 (3/5 keywords)', () => {
+    const item: MinistryExamItem = {
+      id: 'test_partial',
+      questionType: 'GIVE_REASON',
+      prompt: 'Give Reason',
+      maxScore: 10.0,
+      requiredKeywords: ['atp', 'cross bridges', 'detach', 'actin', 'spasm'],
+      partialCreditKeywords: [],
+      modelAnswer: 'test answer',
+      remediationNotes: '',
+    };
+    // Answer with 3 keywords: 'atp', 'cross bridges', 'actin'
+    const answer = 'ATP helps detach actin filaments';
+    const result = MinistryExaminerEngine.gradeStudentAnswerLocally(item, answer);
+    // matchRatio = 3/5 = 0.6, should be PARTIAL_CREDIT with score 7.5
+    expect(result.scoreAwarded).toBe(7.5);
+    expect(result.gradeStatus).toBe('PARTIAL_CREDIT');
+  });
+
+  it('awards score 0.25 with matchRatio < 0.3 (1/5 keywords)', () => {
+    const item: MinistryExamItem = {
+      id: 'test_low',
+      questionType: 'GIVE_REASON',
+      prompt: 'Give Reason',
+      maxScore: 10.0,
+      requiredKeywords: ['atp', 'cross bridges', 'detach', 'actin', 'spasm'],
+      partialCreditKeywords: [],
+      modelAnswer: 'test answer',
+      remediationNotes: '',
+    };
+    // Answer with only 1 keyword: 'atp'
+    const answer = 'ATP is useful';
+    const result = MinistryExaminerEngine.gradeStudentAnswerLocally(item, answer);
+    // matchRatio = 1/5 = 0.2, should get 0.25 * 10 = 2.5
+    expect(result.scoreAwarded).toBe(2.5);
+    expect(result.gradeStatus).toBe('NEEDS_REVISION');
+  });
+
+  it('awards FULL_MARK with matchRatio >= 0.85 (5/5 keywords = 100%)', () => {
+    const item: MinistryExamItem = {
+      id: 'test_full',
+      questionType: 'GIVE_REASON',
+      prompt: 'Give Reason',
+      maxScore: 10.0,
+      requiredKeywords: ['atp', 'cross bridges', 'detach', 'actin', 'spasm'],
+      partialCreditKeywords: [],
+      modelAnswer: 'test answer',
+      remediationNotes: '',
+    };
+    // Answer with all 5 keywords
+    const answer = 'ATP detach actin spasm cross bridges';
+    const result = MinistryExaminerEngine.gradeStudentAnswerLocally(item, answer);
+    // matchRatio = 5/5 = 1.0, should be FULL_MARK with score 10
+    expect(result.scoreAwarded).toBe(10);
+    expect(result.gradeStatus).toBe('FULL_MARK');
+  });
+
+  it('awards PARTIAL_CREDIT with matchRatio between 0.5 and 0.85 (4/5 keywords)', () => {
+    const item: MinistryExamItem = {
+      id: 'test_partial4',
+      questionType: 'GIVE_REASON',
+      prompt: 'Give Reason',
+      maxScore: 10.0,
+      requiredKeywords: ['atp', 'cross bridges', 'detach', 'actin', 'spasm'],
+      partialCreditKeywords: [],
+      modelAnswer: 'test answer',
+      remediationNotes: '',
+    };
+    // Answer with 4 keywords: all except 'spasm'
+    const answer = 'ATP detach cross bridges actin';
+    const result = MinistryExaminerEngine.gradeStudentAnswerLocally(item, answer);
+    // matchRatio = 4/5 = 0.8, which is in [0.5, 0.85) range
+    // score = maxScore * 0.75 = 7.5
+    expect(result.scoreAwarded).toBe(7.5);
+    expect(result.gradeStatus).toBe('PARTIAL_CREDIT');
+  });
+
+  it('awards NEEDS_REVISION with matchRatio < 0.3 but some keywords detected', () => {
+    const item: MinistryExamItem = {
+      id: 'test_low2',
+      questionType: 'GIVE_REASON',
+      prompt: 'Give Reason',
+      maxScore: 10.0,
+      requiredKeywords: ['atp', 'cross bridges', 'detach', 'actin', 'spasm'],
+      partialCreditKeywords: [],
+      modelAnswer: 'test answer',
+      remediationNotes: '',
+    };
+    // Answer with 0 keywords (none match)
+    const answer = 'nothing relevant';
+    const result = MinistryExaminerEngine.gradeStudentAnswerLocally(item, answer);
+    // matchRatio = 0/5 = 0.0, no detectedKeywords, should be NEEDS_REVISION with score 0
+    expect(result.scoreAwarded).toBe(0);
+    expect(result.gradeStatus).toBe('NEEDS_REVISION');
+  });
+});
+
 describe('MinistryExaminerEngine Offline Resilience & Fallback', () => {
   const sampleExamItem: MinistryExamItem = {
     id: 'test_offline_item',

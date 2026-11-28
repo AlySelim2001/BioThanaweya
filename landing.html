@@ -1,12 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>BioThanaweya • Bio-OS 3D Biology & Automation Ecosystem</title>
-  <meta name="description" content="BioThanaweya: next-gen 3D biology and automation ecosystem for Egyptian Thanaweya Amma students. Download the Android APK." />
+  <title>BioThanaweya • نظام البيولوجيا ثلاثية الأبعاد والآلية البيئية</title>
+  <meta name="description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد وآلية متطورة لطلاب الثانوية العامة المصرية. تحميل ملف APK Android." />
   <meta name="theme-color" content="#050816" />
   <link rel="icon" type="image/svg+xml" href="public/icon.svg" />
+  <!-- Open Graph / Facebook -->
+  <meta property="og:title" content="BioThanaweya — منظومة البيولوجيا ثلاثية الأبعاد والآلية" />
+  <meta property="og:description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://biothanaweya.com" />
+  <meta property="og:image" content="https://biothanaweya.com/public/icon.svg" />
+  <meta property="og:locale" content="ar_AR" />
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BioThanaweya — منظومة البيولوجيا ثلاثية الأبعاد والآلية" />
+  <meta name="twitter:description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية" />
+  <meta name="twitter:image" content="https://biothanaweya.com/public/icon.svg" />
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BioThanaweya",
+    "description": "منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية",
+    "applicationCategory": "Education Software",
+    "operatingSystem": "Android",
+    "author": {
+      "@type": "Organization",
+      "name": "Alyselim"
+    },
+    "softwareVersion": "1.1.4",
+    "downloadUrl": "https://github.com/AlySelim2001/BioThanaweya/releases/download/v1.1.4/app-debug.apk"
+  }
+  </script>
   <style>
     @layer reset, base, theme, components, utilities;
 
@@ -400,6 +429,9 @@
           <a class="btn btn-ghost" href="https://github.com/AlySelim2001/BioThanaweya">
             Explore Repository
           </a>
+          <button class="btn btn-primary" id="install-pwa-btn" style="pointer-events: none; opacity: 0.7;">
+            📲 Install App
+          </button>
         </div>
       </div>
 

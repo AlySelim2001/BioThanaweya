@@ -33,7 +33,7 @@ test('navigates from dashboard to topic detail screen', async ({ page }) => {
   await page.goto('/')
   // Click on a topic link (first available)
   await page.locator('a[href*="topic"]').first().click()
-  await expect(page).toHaveURL(/.*topic.*/))
+  await expect(page).toHaveURL(/.*topic.*/)
   await expect(page.locator('h1')).toBeVisible()
 })
 
