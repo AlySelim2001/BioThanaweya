@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npx tsc --noEmit` — 0 errors
 - `npm test` — 156 tests passing across 17 files
 - `npm run build` — production PWA bundle compiles cleanly (2238 modules)
+- SHA-256 checksum: `4aa5eec179613ce63b2660a852ab72c6e65f48c2d7d1632d480749752c1ca4c3` (app-debug.apk verified)
 - `npx actionlint` — all workflows syntactically valid
 - Version state at the time of writing: `package.json` 1.3.0 and
   `android/app/build.gradle` `versionCode 120` / `versionName '1.2.0'`. These were left
@@ -77,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npx tsc --noEmit` — 0 errors
 - `npm test` — 156 tests passing across 17 files
 - `npm run build` — production PWA bundle compiles cleanly (2238 modules)
+- SHA-256 checksum: `4aa5eec179613ce63b2660a852ab72c6e65f48c2d7d1632d480749752c1ca4c3` (app-debug.apk verified)
 
 ## [1.1.4] - 2026-11-19
 
