@@ -21,51 +21,48 @@ jobs:
   dependency-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/cache@v4
-        with:
-          path: ~/.npm,node_modules
-          key: runner-os-audit-${{ hashFiles('package-lock.json') }}
-          restore-keys: runner-os-audit-
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: npm ci
       - run: bash scripts/security-audit.sh
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: dependency-audit-report
           path: audit-report.json
+          if-no-files-found: ignore
           retention-days: 30
+
   secret-detection:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/security-scan.sh
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: secrets-scan-report
           path: secrets-report.json
+          if-no-files-found: ignore
           retention-days: 30
+
   supply-chain:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/cache@v4
-        with:
-          path: ~/.npm,node_modules
-          key: runner-os-supplychain-${{ hashFiles('package-lock.json') }}
-          restore-keys: runner-os-supplychain-
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: npm ci
+      - run: bash scripts/supply-chain.sh
       - run: bash scripts/security-supplychain.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: supply-chain-report
-          retention-days: 30
+
   security-failure-probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: bash scripts/security-failure-probe.sh

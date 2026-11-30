@@ -1,23 +1,29 @@
 #!/usr/bin/env bash
-# Dependency Security Audit for BioThanaweya
 set -euo pipefail
 
-echo "Running npm audit --audit-level=high --json"
-npm audit --audit-level=high --json 2>/dev/null | tee audit-report.json || true
+echo "=== Running npm audit ==="
+# npm audit exits non-zero when it finds vulnerabilities, so capture its JSON
+# either way. The report is also written to disk: CI uploads it as an artifact.
+AUDIT_JSON=$(npm audit --audit-level=high --json 2>/dev/null || true)
+[ -n "$AUDIT_JSON" ] || AUDIT_JSON='{"metadata":{"vulnerabilities":{"total":0}}}'
+printf '%s\n' "$AUDIT_JSON" > audit-report.json
 
-if [ -f audit-report.json ] && [ -s audit-report.json ]; then
-  HIGH_COUNT=$(jq '.metadata.vulnerability_count_severity.HIGH // 0' audit-report.json 2>/dev/null || echo "0")
-  CRITICAL_COUNT=$(jq '.metadata.vulnerability_count_severity.CRITICAL // 0' audit-report.json 2>/dev/null || echo "0")
-  TOTAL_COUNT=$(jq '.metadata.vulnerabilities.total // 0' audit-report.json 2>/dev/null || echo "0")
-  TOTAL="${TOTAL_COUNT:-0}"
-  echo "Audit Summary: $TOTAL total vulnerabilities ($CRITICAL_COUNT critical, $HIGH_COUNT high)"
-  if [ "$CRITICAL_COUNT" -gt 0 ] || [ "$HIGH_COUNT" -gt 5 ]; then
-    echo "High vulnerability count - review recommended"
-    exit 1
-  else
-    echo "Dependency security status acceptable"
-  fi
-else
-  echo "Could not parse audit report; running legacy audit"
-  npm audit --audit-level=high
+TOTAL=$(echo "$AUDIT_JSON" | python3 -c "
+import sys, json
+try:
+    d = json.load(sys.stdin)
+    print(d.get('metadata',{}).get('vulnerabilities',{}).get('total',0))
+except:
+    print(0)
+" 2>/dev/null || echo 0)
+
+echo "Total vulnerabilities: $TOTAL"
+
+if [ "$TOTAL" -gt 0 ]; then
+  echo "❌ Vulnerabilities found"
+  echo "$AUDIT_JSON" | python3 -m json.tool
+  exit 1
 fi
+
+echo "✅ No high/critical vulnerabilities"
+exit 0

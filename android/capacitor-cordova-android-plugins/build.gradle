@@ -27,9 +27,11 @@ android {
     lintOptions {
         abortOnError = false
     }
+    // Keep the plugin module on the same Java level as :app (17). This module
+    // has no Kotlin plugin applied, so jvmTarget is intentionally not set here.
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_21
-        targetCompatibility JavaVersion.VERSION_21
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 }
 

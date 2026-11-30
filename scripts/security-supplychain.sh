@@ -19,7 +19,10 @@ else
 fi
 
 echo "Checking for wildcard version ranges"
-WILDCARD_DEPS=$(grep -E '"[a-z-]+": "[^~]+\*"' package.json 2>/dev/null | wc -l || echo 0)
+# `grep -c` prints 0 and exits 1 when there is no match; `|| true` keeps that 0
+# instead of appending a second one (which broke the numeric comparison below).
+WILDCARD_DEPS=$(grep -cE '"[a-z-]+": "[^~]+\*"' package.json 2>/dev/null || true)
+WILDCARD_DEPS=${WILDCARD_DEPS:-0}
 if [ "$WILDCARD_DEPS" -gt 0 ]; then
   echo "$WILDCARD_DEPS dependencies with wildcard version ranges"
 else

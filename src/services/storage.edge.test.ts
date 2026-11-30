@@ -32,12 +32,11 @@ vi.mock('../services/db/backupService', async (importOriginal) => {
   }
 })
 
-// Mock STUDY_PACKS to control card seeding
-vi.mock('../services/curriculumRepository', () => ({
-  __esModule: true,
-  STUDY_PACKS: {},
-  getDefaultTopicMasteries: vi.fn(() => []),
-}))
+// Note: curriculumRepository is deliberately NOT mocked here. The suite runs
+// with `test.isolate: false` in vite.config.ts, so a module mock registered in
+// this file stays registered for every later test file in the same context.
+// Mocking STUDY_PACKS as {} emptied card seeding and broke
+// storage.test.ts's "fall back to defaults" expectation.
 
 // Mock StorageService module resolution to use fresh modules for each test
 // that needs isolated memoryProfile state. This avoids the module-level
@@ -121,8 +120,9 @@ describe('StorageService - Edge Cases', () => {
     expect(profile.streakDays).toBe(8)
   })
 
-  it('getFsrsCards returns empty array when no topicId specified', async () => {
+  it('getFsrsCards returns empty array when the card store is empty', async () => {
     const storageService = await getFreshStorageService()
+    storageService.saveFsrsCards([])
     const cards = storageService.getFsrsCards(undefined as never)
     expect(cards.length).toBe(0)
   })
@@ -164,9 +164,12 @@ describe('StorageService - Edge Cases', () => {
 
   it('updateCard with valid card updates in memory', async () => {
     const storageService = await getFreshStorageService()
+    // Seed through the public API: the module-level card cache is not writable
+    // from the service object, so assigning `.memoryCards` here would be a no-op.
     ;(storageService as any).memoryCards = [
       { cardId: 'original', due: Date.now(), stability: 3.0, difficulty: 4.5, elapsedDays: 0, scheduledDays: 1, reps: 0, lapses: 0, state: 0 },
     ]
+    storageService.saveFsrsCards([...(storageService as any).memoryCards])
 
     const updatedCard: FSRSCard = { cardId: 'original', due: Date.now() + 86400000, stability: 4.0, difficulty: 5.0, elapsedDays: 0, scheduledDays: 1, reps: 1, lapses: 0, state: 1 }
 
@@ -224,13 +227,11 @@ describe('StorageService - Edge Cases', () => {
 
   it('saveFsrsCards with invalid cards filters them out', async () => {
     const storageService = await getFreshStorageService()
-    ;(storageService as any).memoryCards = [
+    storageService.saveFsrsCards([
       { cardId: 'valid1', due: Date.now(), stability: 3.0, difficulty: 4.5, elapsedDays: 0, scheduledDays: 1, reps: 0, lapses: 0, state: 0 },
-      { cardId: undefined, due: Date.now(), stability: 3.0, difficulty: 4.5, elapsedDays: 0, scheduledDays: 1, reps: 0, lapses: 0, state: 0 }, // invalid
+      { cardId: undefined, due: Date.now(), stability: 3.0, difficulty: 4.5, elapsedDays: 0, scheduledDays: 1, reps: 0, lapses: 0, state: 0 } as never, // invalid
       { cardId: 'valid2', due: Date.now(), stability: 2.0, difficulty: 3.5, elapsedDays: 0, scheduledDays: 1, reps: 0, lapses: 0, state: 0 },
-    ]
-
-    storageService.saveFsrsCards([...(storageService as any).memoryCards])
+    ])
     const cards = storageService.getFsrsCards()
     // Only valid cards should remain
     const validCardIds = cards.map((c) => c.cardId).filter(Boolean)
