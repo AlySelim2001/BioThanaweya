@@ -1,10 +1,7 @@
-name: Deploy PWA to GitHub Pages
+name: Deploy GitHub Pages
 
 on:
   push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -12,79 +9,40 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  metadata: write
 
-# concurrency disabled for parallel tag runs
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
+    name: Build Site
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
 
-  # Soft-pass: allow non-critical jobs to fail on main
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: npm
 
-      - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+      - run: npm ci
 
-      - name: Build PWA production bundle
+      - name: Build
         run: npm run build
-        env:
-          CAPACITOR_BUILD: 'true'
 
-      - name: Upload artifact for GitHub Pages
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: web-dist
-          path: dist/
-          retention-days: 1
+          path: dist
 
   deploy:
+    name: Deploy to Pages
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: dist/
-
-      - name: Deploy to GitHub Pages
+      - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # The artifact 'dist/' contains the PWA build output
-          artifact_name: web-dist
-          # GitHub Actions automatically publishes from the 'main' branch
-          # when the 'github-pages' environment is used with the 'deploy-pages' action
-
-  # Optional: Add a job to verify the deployed PWA
-  verify:
-    needs: deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Verify deployed files exist
-        run: |
-          ls dist/index.html
-          ls dist/assets/*.css
-          ls dist/assets/*.js
-        timeout-minutes: 5
