@@ -21,16 +21,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      ANDROID_SDK_ROOT: /opt/android-sdk
+      ANDROID_HOME: /opt/android-sdk
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v3
         with:
           api-level: 33
-          enable-aapt2: true
+          build-tools: 33.0.1
+          include-extensions: true
+          update: true
 
       - uses: actions/setup-node@v4
         with:
