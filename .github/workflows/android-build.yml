@@ -37,7 +37,7 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/build-tools/33.0.1
 
       - name: Build Web Assets
-        run: npm run build
+        run: npm run build:capacitor
 
       - name: Sync Capacitor
         run: npx cap sync android
