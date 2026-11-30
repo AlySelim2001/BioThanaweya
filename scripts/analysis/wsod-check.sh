@@ -11,7 +11,9 @@ echo "✅ dist/index.html uses correct base"
 
 # فحص 2: assets موجودة فعلاً
 for asset in $(grep -oE 'src="[^"]*\.js"' dist/index.html | sed 's/src="//;s/"//'); do
-  path="dist${asset}"
+  rel="${asset#./}"
+  rel="${rel#/}"
+  path="dist/${rel}"
   if [ -f "$path" ]; then
     echo "✅ $path exists"
   else
