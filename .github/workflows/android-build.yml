@@ -33,9 +33,6 @@ jobs:
 
       - run: npm ci
 
-      - name: Verify Build Tools
-        run: ls /opt/android-sdk/build-tools/33.0.1/aapt2
-
       - name: Build Web Assets
         run: npm run build
 
