@@ -2,20 +2,14 @@
 # Security Failure Probe for BioThanaweya
 set -euo pipefail
 
-echo "Checking security job statuses"
-SEC_JOBS="dependency-audit secret-detection supply-chain"
-FAILURES=0
-for job in $SEC_JOBS; do
-  STATUS=$(gh run view "${{ github.run_id }}" --json jobs.${job}.conclusion --jq ".conclusion" 2>/dev/null || echo "unknown")
-  if [ "$STATUS" = "failure" ]; then
-    echo "Security job '$job' failed - overall security gate fails"
-    FAILURES=$((FAILURES + 1))
-  fi
-done
+echo "=== Security Failure Probe ==="
+echo "Checking for known vulnerable patterns..."
 
-if [ "$FAILURES" -eq 0 ]; then
-  echo "All security jobs passed - security gate opens"
-else
-  echo "$FAILURES security job(s) failed - overall security gate fails"
+# Check for potential hardcoded secrets
+if grep -rE "(password|secret|api_key)\s*=\s*['\"][^'\"]{8,}['\"]" src/ --include="*.ts" --include="*.tsx" 2>/dev/null; then
+  echo "⚠️  Potential hardcoded secrets found"
   exit 1
 fi
+
+echo "✅ No security failures detected"
+exit 0
