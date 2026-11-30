@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 30
     env:
       ANDROID_HOME: /opt/android-sdk
+      ANDROID_AAPT2_PATH: /opt/android-sdk/build-tools/33.0.1/aapt2
 
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +48,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && export PATH=$PATH:/opt/android-sdk/build-tools/33.0.1 && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
