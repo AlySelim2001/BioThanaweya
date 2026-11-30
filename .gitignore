@@ -126,3 +126,4 @@ desktop.ini
 *.iml
 .vscode/*
 !.vscode/extensions.json
+audit-report.json
