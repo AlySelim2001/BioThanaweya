@@ -44,7 +44,12 @@ export interface FreeLLMAPIConfig {
  */
 export const DEFAULT_FREEllMAPI_CONFIG: FreeLLMAPIConfig = {
   provider: 'local',
-  baseUrl: process.env.FREE_LLMAPI_BASE_URL || 'http://localhost:8080',
+  // Guard `process`: this module is imported by client screens, and browsers
+  // have no global `process` (Vite does not polyfill it), which otherwise
+  // throws "process is not defined" and prevents the app from mounting.
+  baseUrl:
+    (typeof process !== 'undefined' && process.env?.FREE_LLMAPI_BASE_URL) ||
+    'http://localhost:8080',
   model: 'phi-3',
   timeoutMs: 30000,
   enabled: true,

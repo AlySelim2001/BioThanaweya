@@ -15,7 +15,7 @@
 import { FreeLLMAPIService } from '../services/freellmapi';
 import { useFreeLLMAPI } from '../services/freellmapi';
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 describe('FreeLLMAPI Service — Provider Architecture', () => {
   let service: FreeLLMAPIService;
@@ -80,7 +80,27 @@ describe('FreeLLMAPI Service — Provider Architecture', () => {
   });
 
   describe('generateExplanation — Provider Fallback Chain', () => {
+    // Stub fetch so this test never reaches api.anthropic.com / api.openai.com:
+    // live calls made it depend on network latency and time out at 5s.
+    const stubProviderFailure = () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockImplementation(async () =>
+          new Response('{"error":{"message":"invalid api key"}}', {
+            status: 401,
+            headers: { 'Content-Type': 'application/json' },
+          })
+        )
+      );
+    };
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
     it('should try providers and fall back to deterministic on all failures', async () => {
+      stubProviderFailure();
+
       const fallingService = new FreeLLMAPIService({
         provider: 'openai',
         apiKey: 'sk-test-that-will-fail',

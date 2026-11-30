@@ -153,11 +153,15 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+    <div
+      data-testid="screen-practice"
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+    >
       {/* Header */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-800">
         <div className="flex items-center gap-3">
           <button
+            data-testid="nav-back"
             onClick={onBack}
             className="p-2 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition"
           >
@@ -176,6 +180,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
 
         <div className="flex items-center gap-2">
           <button
+            data-testid="practice-prev"
             onClick={handlePrev}
             disabled={currentIndex === 0}
             className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200> disabled:opacity-30 hover:text-white transition"
@@ -183,6 +188,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button
+            data-testid="practice-next"
             onClick={handleNext}
             disabled={currentIndex === questions.length - 1}
             className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-200> disabled:opacity-30 hover:text-white transition"
@@ -201,13 +207,16 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
           <span className="text-xs font-mono text-slate-200>">2 Marks</span>
         </div>
 
-        <p className="text-base font-bold text-white leading-relaxed">{currentQ.question}</p>
+        <p data-testid="practice-question" className="text-base font-bold text-white leading-relaxed">
+          {currentQ.question}
+        </p>
 
         {/* MCQ Options */}
         {currentQ.type === 'MCQ' && currentQ.options && (
           <div className="space-y-2 pt-2">
             {currentQ.options.map((opt, optIdx) => (
               <button
+                data-testid={`practice-option-${optIdx}`}
                 key={optIdx}
                 onClick={() => setSelectedOption(optIdx)}
                 className={`w-full p-3.5 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between ${
@@ -232,6 +241,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
               <label>Your Answer (Mark Scheme Terminology):</label>
               <button
                 type="button"
+                data-testid="practice-voice"
                 onClick={handleToggleVoice}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition ${
                   isListening
@@ -253,6 +263,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
               </button>
             </div>
             <textarea
+              data-testid="practice-answer"
               rows={4}
               value={studentAnswer}
               onChange={(e) => setStudentAnswer(e.target.value)}
@@ -273,6 +284,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
         {/* Grade Action Button */}
         {!result && (
           <button
+            data-testid="practice-submit"
             onClick={handleGrade}
             disabled={
               isGrading ||

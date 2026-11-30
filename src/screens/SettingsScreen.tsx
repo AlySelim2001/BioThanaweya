@@ -58,10 +58,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+    <div
+      data-testid="screen-settings"
+      className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+    >
       {/* Header */}
       <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
         <button
+          data-testid="nav-back"
           onClick={onBack}
           className="p-2 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition"
         >
@@ -79,7 +83,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       </div>
 
       {savedToast && (
-        <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold animate-in fade-in">
+        <div
+          data-testid="settings-saved-toast"
+          className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold animate-in fade-in"
+        >
           <Check className="w-4 h-4" />
           <span>Settings saved successfully.</span>
         </div>
@@ -99,6 +106,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div className="flex items-center gap-3 pt-2">
           {[25, 45, 60].map((mins) => (
             <button
+              data-testid={`pomodoro-${mins}`}
               key={mins}
               onClick={() => handleSaveChunk(mins)}
               className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
@@ -131,6 +139,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
         <div className="flex items-center gap-3 pt-2">
           <button
+            data-testid="haptics-enabled"
             onClick={() => handleToggleHaptics(true)}
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
               hapticsEnabled
@@ -141,6 +150,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             Haptics Enabled
           </button>
           <button
+            data-testid="haptics-disabled"
             onClick={() => handleToggleHaptics(false)}
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
               !hapticsEnabled
@@ -199,6 +209,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div className="flex flex-wrap items-center gap-3 pt-1">
           {onOpenStorageModal && (
             <button
+              data-testid="backup-manage"
               onClick={onOpenStorageModal}
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-xs font-bold transition shadow-lg shadow-teal-500/20"
             >
@@ -207,6 +218,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </button>
           )}
           <button
+            data-testid="factory-reset"
             onClick={handleReset}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-semibold transition"
           >

@@ -117,24 +117,23 @@ describe('StorageService - Mocked-IndexedDB unit tests', () => {
 // localStorage is also mocked. These run in jsdom.
 // -------------------------------------------------------
 
-vi.stubGlobal('localStorage', {
-  get length(): number {
-    return localStorageValues.size
-  },
-  clear: vi.fn(() => localStorageValues.clear()),
-  getItem: vi.fn((key: string) => localStorageValues.get(key) ?? null),
-  key: vi.fn((index: number) => {
-    const keys = Array.from(localStorageValues.keys())
-    return keys[index] ?? null
-  }),
-  removeItem: vi.fn((key: string) => localStorageValues.delete(key)),
-  setItem: vi.fn((key: string, value: string) => localStorageValues.set(key, value)),
-})
-
 const localStorageValues = new Map<string, string>()
-
 describe('StorageService - localStorage persistence', () => {
   beforeEach(() => {
+    // Re-stub localStorage after clearAllMocks removes it
+    vi.stubGlobal('localStorage', {
+      get length(): number {
+        return localStorageValues.size
+      },
+      clear: vi.fn(() => localStorageValues.clear()),
+      getItem: vi.fn((key: string) => localStorageValues.get(key) ?? null),
+      key: vi.fn((index: number) => {
+        const keys = Array.from(localStorageValues.keys())
+        return keys[index] ?? null
+      }),
+      removeItem: vi.fn((key: string) => localStorageValues.delete(key)),
+      setItem: vi.fn((key: string, value: string) => localStorageValues.set(key, value)),
+    })
     vi.clearAllMocks()
     localStorageValues.clear()
     ;(StorageService as any).memoryProfile = {
@@ -153,6 +152,7 @@ describe('StorageService - localStorage persistence', () => {
   })
 
   it('saveProfile writes to localStorage legacy key', () => {
+
     const profile: import('../types').WellbeingProfile = {
       streakDays: 6,
       totalXp: 1240,

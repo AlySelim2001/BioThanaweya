@@ -71,6 +71,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
   return (
     <div
+      data-testid="screen-dashboard"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in duration-300"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
@@ -96,6 +97,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
+              data-testid="nav-practice"
               onClick={() => onNavigateToPractice('sarcomere_contraction')}
               className="flex items-center gap-2 px-5 py-2.5 rounded-2xl btn-glass hover:text-[var(--fg-primary)] transition active:scale-95"
             >
@@ -104,6 +106,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </button>
 
             <button
+              data-testid="nav-fsrs"
               onClick={() => onNavigateToFsrs('sarcomere_contraction')}
               className="flex items-center gap-2 px-5 py-2.5 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-sm shadow-sm transition active:scale-95"
             >
@@ -112,6 +115,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </button>
 
             <button
+              data-testid="nav-formula-lab"
               onClick={onNavigateToFormulaLab}
               className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95"
             >
@@ -120,6 +124,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             </button>
 
             <button
+              data-testid="nav-textbook"
               onClick={onOpenTextbookModal}
               className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95"
             >
@@ -146,10 +151,11 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <p className="text-xs md:text-sm text-slate-200> leading-relaxed">{t('examHeroDesc')}</p>
           </div>
 
-          <button
-            onClick={onNavigateToSimulatedExam}
-            className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[var(--fg-primary)] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto"
-          >
+                      <button
+              data-testid="nav-exam"
+              onClick={onNavigateToSimulatedExam}
+              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[var(--fg-primary)] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto"
+            >
             <Play className="w-4 h-4 fill-white" />
             <span>{t('launchExamBtn')}</span>
           </button>

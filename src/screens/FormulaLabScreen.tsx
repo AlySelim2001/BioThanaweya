@@ -135,10 +135,14 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+    <div
+      data-testid="screen-formula-lab"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+    >
       {/* Header */}
       <div className="flex items-center gap-4 pb-4 border-b border-slate-800">
         <button
+          data-testid="nav-back"
           onClick={onBack}
           className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-200> hover:text-white transition"
         >
@@ -158,6 +162,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
       {/* Tabs */}
       <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
         <button
+          data-testid="tab-sarcomere"
           onClick={() => setSelectedTab('sarcomere')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'sarcomere'
@@ -169,6 +174,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
           Sarcomere Landmarks
         </button>
         <button
+          data-testid="tab-chargaff"
           onClick={() => setSelectedTab('chargaff')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'chargaff'
@@ -180,6 +186,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
           Chargaff & DNA Helix
         </button>
         <button
+          data-testid="tab-codon"
           onClick={() => setSelectedTab('codon')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'codon'
@@ -336,6 +343,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
                 <span className="text-xs font-bold text-slate-200>">Target Nitrogenous Base:</span>
                 {['A', 'T', 'G', 'C'].map((b) => (
                   <button
+                    data-testid={`chargaff-base-${b}`}
                     key={b}
                     onClick={() => handleChargaffChange(b, dnaPercent, dnaTotal)}
                     className={`w-8 h-8 rounded-lg font-mono font-bold text-xs transition ${
@@ -358,6 +366,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
                     min="0.1"
                     max="49.9"
                     value={dnaPercent}
+                    data-testid="chargaff-input-percent"
                     onChange={(e) => handleChargaffChange(dnaBase, e.target.value, dnaTotal)}
                     className="w-full px-4 py-2 rounded-xl glass-card border border-accent-cyan-border text-white font-mono text-sm focus:outline-none focus-border-accent-cyan"
                     placeholder="e.g. 20"
@@ -371,6 +380,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
                     min="20"
                     step="20"
                     value={dnaTotal}
+                    data-testid="chargaff-input-total"
                     onChange={(e) => handleChargaffChange(dnaBase, dnaPercent, e.target.value)}
                     className="w-full px-4 py-2 rounded-xl glass-card border border-accent-cyan-border text-white font-mono text-sm focus:outline-none focus-border-accent-cyan"
                     placeholder="e.g. 1000"
@@ -499,6 +509,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
                   step="3"
                   min="6"
                   value={mrnaInput}
+                  data-testid="codon-input"
                   onChange={(e) => handleCodonChange(e.target.value, includeStart)}
                   className="w-full px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-cyan-400"
                   placeholder="e.g. 90"
@@ -525,7 +536,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
           </div>
 
           {codonResult && (
-            <div className="space-y-4">
+            <div data-testid="codon-result" className="space-y-4">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5">
                 <div className="p-4 rounded-xl glass-card border border-accent-cyan-border space-y-1">
                   <div className="text-[11px] font-bold text-slate-200> font-arabic">

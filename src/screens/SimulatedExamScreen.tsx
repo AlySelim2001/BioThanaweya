@@ -222,7 +222,10 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
 
   if (isSubmitted && examReport) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+      <div
+        data-testid="screen-simulated-exam"
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+      >
         <div className="rounded-3xl border border-teal-500/30 bg-gradient-to-br from-[#071329] to-[#0E2045] p-8 text-center space-y-4 shadow-2xl">
           <div className="w-16 h-16 rounded-2xl glass-card text-accent-cyan border border-accent-cyan-border mx-auto flex items-center justify-center">
             <Award className="w-8 h-8" />
@@ -232,7 +235,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             <span className="text-xs font-bold px-3 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20">
               OFFICIAL MINISTRY SIMULATION RESULT
             </span>
-            <h1 className="text-3xl font-black text-white mt-2">
+            <h1 data-testid="exam-score" className="text-3xl font-black text-white mt-2">
               Grade: {examReport.letterGrade} ({examReport.percentage}%)
             </h1>
             <p className="text-xs text-slate-200> mt-1">
@@ -300,11 +303,15 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
   const answeredCount = Object.keys(answers).length + Object.keys(selectedOptions).length;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+    <div
+      data-testid="screen-simulated-exam"
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+    >
       {/* Timer and Top Status */}
       <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
         <div className="flex items-center gap-3">
           <button
+            data-testid="nav-back"
             onClick={onBack}
             className="p-1.5 rounded-lg text-slate-200> hover:text-white transition"
           >
@@ -320,6 +327,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
 
         {/* 45-min Clock */}
         <div
+          data-testid="exam-timer"
           className={`flex items-center gap-2 px-3 py-1.5 rounded-xl font-mono text-sm font-black border ${
             timeLeft < 300
               ? 'text-accent-cyan border border-accent-cyan-border hover:bg-accent-emerald text-accent-emerald animate-pulse'
@@ -340,6 +348,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
 
           return (
             <button
+              data-testid={`exam-palette-${idx + 1}`}
               key={idx}
               onClick={() => setCurrentIndex(idx)}
               className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition flex items-center justify-center relative ${
@@ -379,13 +388,16 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
           </button>
         </div>
 
-        <p className="text-base font-bold text-white leading-relaxed">{currentQ.question}</p>
+        <p data-testid="exam-question" className="text-base font-bold text-white leading-relaxed">
+          {currentQ.question}
+        </p>
 
         {/* MCQ Mode */}
         {currentQ.type === 'MCQ' && currentQ.options && (
           <div className="space-y-2 pt-2">
             {currentQ.options.map((opt, optIdx) => (
               <button
+                data-testid={`exam-option-${optIdx}`}
                 key={optIdx}
                 onClick={() => setSelectedOptions((prev) => ({ ...prev, [currentIndex]: optIdx }))}
                 className={`w-full p-3.5 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between ${
@@ -431,6 +443,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
               </button>
             </div>
             <textarea
+              data-testid="exam-answer"
               rows={4}
               value={answers[currentIndex] || ''}
               onChange={(e) => setAnswers((prev) => ({ ...prev, [currentIndex]: e.target.value }))}
@@ -443,6 +456,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
         {/* Navigation Row */}
         <div className="flex items-center justify-between pt-4 border-t border-slate-800">
           <button
+            data-testid="exam-prev"
             onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
             disabled={currentIndex === 0}
             className="flex items-center gap-1 px-4 py-2 rounded-xl bg-slate-800 text-slate-200> disabled:opacity-40 text-xs font-bold hover:text-white transition"
@@ -453,6 +467,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
 
           {currentIndex === questions.length - 1 ? (
             <button
+              data-testid="exam-submit"
               onClick={handleSubmitExam}
               disabled={isSubmitting}
               className="flex items-center gap-2 px-6 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-lg shadow-rose-600/30 transition"
@@ -462,6 +477,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             </button>
           ) : (
             <button
+              data-testid="exam-next"
               onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
               className="flex items-center gap-1 px-4 py-2 rounded-xl bg-teal-500 text-white text-xs font-bold hover:bg-teal-400 transition"
             >

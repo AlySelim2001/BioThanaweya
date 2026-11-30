@@ -98,11 +98,15 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300">
+    <div
+      data-testid="screen-topic-detail"
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+    >
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div className="flex items-center gap-4">
           <button
+            data-testid="nav-back"
             onClick={onBack}
             className="p-2 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition"
           >
@@ -117,12 +121,15 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 {pack.unit === 'UNIT_1' ? 'Unit 1' : 'Unit 2'}
               </span>
             </div>
-            <h1 className="text-xl md:text-2xl font-black text-white mt-1">{pack.topicTitle}</h1>
+            <h1 data-testid="topic-title" className="text-xl md:text-2xl font-black text-white mt-1">
+              {pack.topicTitle}
+            </h1>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <button
+            data-testid="topic-practice-cta"
             onClick={() => onNavigateToPractice(pack.topicId)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl glass-card hover:bg-accent-cyan-border text-white font-bold text-xs shadow-md transition"
           >
@@ -142,6 +149,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
       {/* Tabs */}
       <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
         <button
+          data-testid="tab-educator"
           onClick={() => setActiveTab('educator')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'educator'
@@ -153,6 +161,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
           Educator (Deep / ELI5)
         </button>
         <button
+          data-testid="tab-visuals"
           onClick={() => setActiveTab('visuals')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'visuals'
@@ -164,6 +173,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
           Visuals (ASCII / 3D)
         </button>
         <button
+          data-testid="tab-pbl"
           onClick={() => setActiveTab('pbl')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'pbl'
@@ -183,6 +193,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-[#0E1A35] border border-slate-800">
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
+                data-testid="topic-mode-technical"
                 onClick={() => setExplanationMode('technical')}
                 className={`flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition ${
                   explanationMode === 'technical'
@@ -193,6 +204,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 🔬 English Deep Breakdown
               </button>
               <button
+                data-testid="topic-mode-eli5"
                 onClick={() => setExplanationMode('eli5')}
                 className={`flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition font-arabic ${
                   explanationMode === 'eli5'
@@ -205,6 +217,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
             </div>
 
             <button
+              data-testid="topic-tts"
               onClick={handleToggleSpeech}
               className={`w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
                 isSpeaking
@@ -265,6 +278,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 AI Tutor (FreeLLMAPI — {aiTutor.isOffline ? 'offline mode' : aiTutor.provider})
               </div>
               <button
+                data-testid="topic-ai-ask"
                 onClick={handleAskTutor}
                 disabled={aiLoading}
                 className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition disabled:opacity-60"

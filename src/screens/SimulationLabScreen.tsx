@@ -47,17 +47,23 @@ export const SimulationLabScreen: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 pb-20">
+    <div data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
       {/* Screen Header Banner */}
       <div className="bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-slate-800 p-5 rounded-2xl">
         <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider mb-1">
           <Sparkles className="w-4 h-4" />
           <span>Interactive Visual Laboratories • مختبر المحاكاة التفاعلية</span>
         </div>
-        <h1 className="text-xl md:text-2xl font-black text-slate-100 tracking-tight">
+        <h1
+          data-testid="simulation-lab-title"
+          className="text-xl md:text-2xl font-black text-slate-100 tracking-tight"
+        >
           BioThanaweya Mechanistic Engines
         </h1>
-        <p className="text-xs md:text-sm text-slate-200> mt-1 max-w-2xl leading-relaxed">
+        <p
+          data-testid="simulation-lab-description"
+          className="text-xs md:text-sm text-slate-200> mt-1 max-w-2xl leading-relaxed"
+        >
           High-performance, touch-responsive visual simulators for core Egyptian Thanaweya Amma
           biology mechanisms. Test molecular dynamics and master official ministry grading laws.
         </p>
@@ -70,6 +76,7 @@ export const SimulationLabScreen: React.FC = () => {
           const isActive = activeTab === sim.id;
           return (
             <button
+              data-testid={`simulation-tab-${sim.id}`}
               key={sim.id}
               onClick={() => handleTabChange(sim.id)}
               className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
@@ -114,7 +121,10 @@ export const SimulationLabScreen: React.FC = () => {
       </div>
 
       {/* Active Simulation Container */}
-      <div className="bg-slate-900/40 border border-slate-800/90 p-4 md:p-6 rounded-3xl backdrop-blur-md">
+      <div
+        data-testid="simulation-canvas"
+        className="bg-slate-900/40 border border-slate-800/90 p-4 md:p-6 rounded-3xl backdrop-blur-md"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
