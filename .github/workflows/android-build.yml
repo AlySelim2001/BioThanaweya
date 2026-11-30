@@ -33,6 +33,12 @@ jobs:
 
       - run: npm ci
 
+      - name: Verify aapt2 exists
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -la $ANDROID_HOME/build-tools/33.0.1/aapt2
+          which aapt2 || echo "aapt2 not in PATH"
+
       - name: Build Web Assets
         run: npm run build
 
@@ -47,7 +53,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && export ANDROID_HOME=/opt/android-sdk && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
