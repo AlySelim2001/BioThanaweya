@@ -22,7 +22,6 @@ jobs:
     timeout-minutes: 30
     env:
       ANDROID_HOME: /opt/android-sdk
-      PATH: /opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/33.0.1:$PATH
 
     steps:
       - uses: actions/checkout@v4
