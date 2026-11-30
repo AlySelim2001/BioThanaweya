@@ -205,6 +205,12 @@ describe('StorageService - localStorage persistence', () => {
     localStorageValues.set('biothanaweya_fsrs_cards_v1', '[broken')
     localStorageValues.set('biothanaweya_topic_masteries_v1', 'null')
 
+    // Empty the cache through the public API first: storage.ts also seeds cards at
+    // module load, so without this the assertion below would pass even if init()
+    // never reseeded anything after the corrupted read.
+    StorageService.saveFsrsCards([])
+    expect(StorageService.getFsrsCards()).toHaveLength(0)
+
     await StorageService.init()
 
     // Should fall back to defaults, not crash
