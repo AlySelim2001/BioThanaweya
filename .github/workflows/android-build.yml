@@ -22,17 +22,16 @@ jobs:
     timeout-minutes: 30
     env:
       ANDROID_HOME: /opt/android-sdk
+      ANDROID_AAPT2_PATH: /opt/android-sdk/build-tools/33.0.1/aapt2
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 33
-          build-tools: 33.0.1
-          include-extensions: true
-          update: true
+      - name: Verify aapt2
+        run: |
+          echo "Checking aapt2 at: $ANDROID_AAPT2_PATH"
+          ls -la "$ANDROID_AAPT2_PATH" || echo "aapt2 not found at expected path"
+          find /opt/android-sdk -name aapt2 2>/dev/null
 
       - uses: actions/setup-node@v4
         with:
@@ -55,7 +54,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && export ANDROID_AAPT2_PATH=$ANDROID_AAPT2_PATH && ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
