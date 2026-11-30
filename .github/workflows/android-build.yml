@@ -20,15 +20,17 @@ jobs:
     name: Build Debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ANDROID_HOME: /opt/android-sdk
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Set up Android SDK
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: android-actions/setup-android@v4
         with:
           api-level: 33
-          release-level: 33.0.1
+          enable-aapt2: true
 
       - uses: actions/setup-node@v4
         with:
