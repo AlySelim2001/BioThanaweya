@@ -32,11 +32,9 @@ jobs:
       - run: npm ci
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: wsc/setup-android@v2
         with:
           api-level: '34'
-          ndk-version: '25.1.8937393'
-          packages: "tools,platform-tools"
 
       - name: Build Web Assets
         run: npm run build
