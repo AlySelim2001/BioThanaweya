@@ -1,6 +1,7 @@
 {
 	"appId": "com.biothanaweya.app",
 	"appName": "BioThanaweya",
+	"version": "1.4.1",
 	"webDir": "dist",
 	"bundledWebRuntime": false,
 	"server": {

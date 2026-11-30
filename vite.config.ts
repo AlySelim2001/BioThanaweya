@@ -13,7 +13,7 @@ const isCapacitorBuild = process.env.CAPACITOR_BUILD === 'true';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: isCapacitorBuild ? './' : '/',
+  base: process.env.VITE_CAPACITOR_BUILD === 'true' ? './' : '/BioThanaweya/',
   test: {
     // `e2e/` holds Playwright specs (see playwright.config.ts); they are not
     // vitest tests, so keep them out of the vitest run.
