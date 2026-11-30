@@ -35,6 +35,7 @@ jobs:
         with:
           api-level: '34'
           ndk-version: '25.1.8937393'
+          packages: platform-tools
 
       - name: Build Web Assets
         run: npm run build
