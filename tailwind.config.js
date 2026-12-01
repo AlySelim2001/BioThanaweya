@@ -41,6 +41,19 @@ export default {
           100: '#FEF3C7',
           200: '#FDE68A',
         },
+        accent: {
+          DEFAULT: '#06B6D4',
+          foreground: '#F0F4FA',
+        },
+        surface: {
+          DEFAULT: '#F8FAFC',
+          secondary: '#E8EEF5',
+          tertiary: '#D0D8E8',
+        },
+        border: {
+          DEFAULT: '#CBD5E1',
+          accent: '#64748B',
+        },
       },
       fontFamily: {
         cairo: ['Cairo', 'sans-serif'],
@@ -49,4 +62,4 @@ export default {
     },
   },
   plugins: [],
-};
+}

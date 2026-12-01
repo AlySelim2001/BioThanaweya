@@ -195,7 +195,7 @@ export const StorageVaultModal: React.FC<StorageVaultModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition min-h-[44px]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -340,7 +340,7 @@ export const StorageVaultModal: React.FC<StorageVaultModalProps> = ({
                   <button
                     onClick={handleExport}
                     disabled={isExporting}
-                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition disabled:opacity-50"
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition disabled:opacity-50 min-h-[44px]"
                   >
                     {isExporting ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -402,7 +402,7 @@ export const StorageVaultModal: React.FC<StorageVaultModalProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleFactoryReset}
-                      className="px-3 py-1.5 rounded-lg glass-card hover:bg-accent-emerald text-white font-bold text-xs transition"
+                      className="px-3 py-1.5 rounded-lg glass-card hover:bg-accent-emerald text-white font-bold text-xs transition min-h-[44px]"
                     >
                       Confirm Reset
                     </button>
@@ -482,7 +482,7 @@ export const StorageVaultModal: React.FC<StorageVaultModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition"
+            className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition min-h-[44px]"
           >
             Close
           </button>

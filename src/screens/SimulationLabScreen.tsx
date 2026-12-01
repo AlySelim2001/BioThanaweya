@@ -47,7 +47,7 @@ export const SimulationLabScreen: React.FC = () => {
   };
 
   return (
-    <div data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
+    <div aria-label="?????????? ????????????????" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
       {/* Screen Header Banner */}
       <div className="bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-slate-800 p-5 rounded-2xl">
         <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider mb-1">
@@ -78,7 +78,7 @@ export const SimulationLabScreen: React.FC = () => {
             <button
               data-testid={`simulation-tab-${sim.id}`}
               key={sim.id}
-              onClick={() => handleTabChange(sim.id)}
+              onClick={() = role="button"> handleTabChange(sim.id)}
               className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
                 isActive
                   ? 'glass-card border border-accent-cyan-border shadow-soft shadow-glow'

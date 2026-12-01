@@ -104,14 +104,14 @@ export const DnaReplicationSimulation: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleAdvanceStep}
-            className="px-4 py-2 rounded-xl from-accent-cyan to-accent-emerald hover:from-accent-cyan-border hover:to-accent-emerald-border text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-lg shadow-teal-500/20"
+            className="px-4 py-2 rounded-xl from-accent-cyan to-accent-emerald hover:from-accent-cyan-border hover:to-accent-emerald-border text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-lg shadow-teal-500/20 min-h-[44px]"
           >
             <span>{step === 5 ? 'Reset Simulation' : 'Next Step'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleReset}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all"
+            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all min-h-[44px]"
             title="Reset to beginning"
           >
             <RotateCcw className="w-4 h-4" />

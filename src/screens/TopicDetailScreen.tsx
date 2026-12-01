@@ -98,17 +98,17 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
   }, []);
 
   return (
-    <div
+    <div aria-label="?????????? ??????????????"
       data-testid="screen-topic-detail"
       className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
     >
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
         <div className="flex items-center gap-4">
-          <button
+          <button aria-label="???? ????????????"
             data-testid="nav-back"
             onClick={onBack}
-            className="p-2 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition"
+            className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200 role="button"> hover:text-white transition min-h-[44px]"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -130,7 +130,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
         <div className="flex items-center gap-3">
           <button
             data-testid="topic-practice-cta"
-            onClick={() => onNavigateToPractice(pack.topicId)}
+            onClick={() = role="button"> onNavigateToPractice(pack.topicId)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl glass-card hover:bg-accent-cyan-border text-white font-bold text-xs shadow-md transition"
           >
             <Zap className="w-4 h-4" />
@@ -150,7 +150,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
       <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
         <button
           data-testid="tab-educator"
-          onClick={() => setActiveTab('educator')}
+          onClick={() = role="button"> setActiveTab('educator')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'educator'
               ? 'bg-teal-500 text-white shadow-sm'
@@ -162,7 +162,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
         </button>
         <button
           data-testid="tab-visuals"
-          onClick={() => setActiveTab('visuals')}
+          onClick={() = role="button"> setActiveTab('visuals')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'visuals'
               ? 'bg-cyan-500 text-white shadow-sm'
@@ -174,7 +174,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
         </button>
         <button
           data-testid="tab-pbl"
-          onClick={() => setActiveTab('pbl')}
+          onClick={() = role="button"> setActiveTab('pbl')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             activeTab === 'pbl'
               ? 'bg-indigo-500 text-white shadow-sm'
@@ -194,7 +194,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <button
                 data-testid="topic-mode-technical"
-                onClick={() => setExplanationMode('technical')}
+                onClick={() = role="button"> setExplanationMode('technical')}
                 className={`flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition ${
                   explanationMode === 'technical'
                     ? 'bg-purple-600 text-white shadow-md'
@@ -205,7 +205,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
               </button>
               <button
                 data-testid="topic-mode-eli5"
-                onClick={() => setExplanationMode('eli5')}
+                onClick={() = role="button"> setExplanationMode('eli5')}
                 className={`flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold transition font-arabic ${
                   explanationMode === 'eli5'
                     ? 'bg-teal-600 text-white shadow-md'
@@ -224,7 +224,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                   ? 'text-accent-cyan border border-accent-cyan-border hover:bg-accent-emerald text-white animate-pulse'
                   : 'bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30'
               }`}
-            >
+             role="button">
               {isSpeaking ? (
                 <>
                   <Square className="w-3.5 h-3.5 fill-white" />
@@ -281,8 +281,8 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 data-testid="topic-ai-ask"
                 onClick={handleAskTutor}
                 disabled={aiLoading}
-                className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition disabled:opacity-60"
-              >
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition disabled:opacity-60 min-h-[44px]"
+               role="button">
                 {aiLoading ? 'Thinking…' : 'Ask a follow-up question'}
               </button>
             </div>
@@ -384,7 +384,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                         <span className="text-xs text-slate-200>">{item.objective}</span>
                       </div>
                     </div>
-                    <div className="text-[11px] font-mono text-cyan-300/90 pl-9 sm:pl-0 italic">
+                    <div className="text-[11px] font-mono text-cyan-300/90 ps-9 sm:ps-0 italic">
                       "{item.masteryPrompt}"
                     </div>
                   </div>

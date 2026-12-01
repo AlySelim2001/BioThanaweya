@@ -33,7 +33,7 @@ export const AsciiSchematicBox: React.FC<AsciiSchematicBoxProps> = ({
         </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition"
+          className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition min-h-[44px]"
         >
           {copied ? (
             <>

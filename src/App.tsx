@@ -1,3 +1,4 @@
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { Global3DBackground } from './components/ui/Global3DBackground';
@@ -145,6 +146,7 @@ function MainApp() {
   };
 
   return (
+  <ErrorBoundary>
     // Own stacking context so the fixed, negative z-index background canvas paints
     // above this element's opaque background but still behind the UI.
     <div
@@ -191,7 +193,8 @@ function MainApp() {
             )}
 
             {currentScreen === 'simulated_exam' && (
-              <SimulatedExamScreen
+              ???????? ??????????????...</div>}>
+          <SimulatedExamScreen
                 onBack={() => handleNavigate('dashboard')}
                 onXpEarned={handleXpEarned}
               />
@@ -246,7 +249,8 @@ export function App() {
     <LanguageProvider>
       <MainApp />
     </LanguageProvider>
-  );
+    </ErrorBoundary>
+);
 }
 
 export default App;

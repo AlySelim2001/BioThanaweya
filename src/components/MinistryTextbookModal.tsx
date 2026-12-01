@@ -139,7 +139,7 @@ export const MinistryTextbookModal: React.FC<MinistryTextbookModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition"
+            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition min-h-[44px]"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -224,7 +224,7 @@ export const MinistryTextbookModal: React.FC<MinistryTextbookModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl glass-card hover:text-slate-200 transition"
+            className="px-5 py-2 rounded-xl glass-card hover:text-slate-200 transition min-h-[44px]"
           >
             {t('closeBtn')}
           </button>

@@ -52,7 +52,7 @@ export const ExamResultAnalytics: FC<ExamResultAnalyticsProps> = ({
   });
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 animate-in fade-in py-2">
+    <div aria-label="?????????? ??????????????" className="max-w-5xl mx-auto space-y-6 animate-in fade-in py-2">
       {/* Official Score Certificate Hero Card */}
       <div className="rounded-3xl bg-gradient-to-br from-obsidian-800 via-obsidian-850 to-obsidian-900 border border-slate-700/80 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         {/* Decorative background glow */}
@@ -273,14 +273,14 @@ export const ExamResultAnalytics: FC<ExamResultAnalyticsProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
         <button
           onClick={onBackToSelector}
-          className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-800 text-slate-200 border border-slate-700 hover:bg-obsidian-700 transition-colors"
+          className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-800 text-slate-200 border border-slate-700 hover:bg-obsidian-700 transition-colors min-h-[44px]"
         >
           العودة لقائمة الامتحانات
         </button>
 
         <button
           onClick={onRetakeExam}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-bioteal to-bioemerald text-obsidian-950 hover:brightness-110 shadow-lg shadow-bioteal/20 transition-all"
+          className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-bioteal to-bioemerald text-obsidian-950 hover:brightness-110 shadow-lg shadow-bioteal/20 transition-all min-h-[44px]"
         >
           <RefreshCw className="w-4 h-4" />
           <span>إعادة تدريب على هذا النموذج</span>

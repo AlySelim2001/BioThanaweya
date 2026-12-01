@@ -2,6 +2,7 @@ import { Component, useMemo, useRef, type ReactNode } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
+import { Capacitor } from '@capacitor/core';
 
 const particleCount = 800;
 
@@ -82,6 +83,7 @@ const DnaParticleCloud = ({ animate }: { animate: boolean }) => {
 
 export const Global3DBackground = () => {
   const reduceMotion = useReducedMotion();
+  if (Capacitor.isNativePlatform()) return null;
 
   return (
     <WebGLBoundary>

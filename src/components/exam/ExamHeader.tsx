@@ -42,7 +42,7 @@ export const ExamHeader: FC<ExamHeaderProps> = ({
 
   return (
     <>
-      <div className="sticky top-[57px] z-30 w-full bg-obsidian-800/95 backdrop-blur-md border-b border-slate-700/80 px-4 py-2.5 shadow-md">
+      <div aria-label="?????? ????????????????" className="sticky top-[57px] z-30 w-full bg-obsidian-800/95 backdrop-blur-md border-b border-slate-700/80 px-4 py-2.5 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Question Counter & Marks badge */}
           <div className="flex items-center gap-2" title={paperTitle}>
@@ -92,7 +92,7 @@ export const ExamHeader: FC<ExamHeaderProps> = ({
             <button
               onClick={onTogglePause}
               title={isPaused ? 'استئناف الامتحان' : 'إيقاف مؤقت'}
-              className="p-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-slate-700 text-slate-300 hover:text-white transition-colors"
+              className="p-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-slate-700 text-slate-300 hover:text-white transition-colors min-h-[44px]"
             >
               {isPaused ? (
                 <Play className="w-4 h-4 text-bioemerald" />

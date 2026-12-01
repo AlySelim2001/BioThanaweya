@@ -92,7 +92,7 @@ export const ExamSimulatorScreen: FC<ExamSimulatorScreenProps> = ({
         <p className="text-xs text-slate-300">{error || 'لا توجد أسئلة مسجلة لهذا النموذج.'}</p>
         <button
           onClick={onBackToSelector}
-          className="px-5 py-2 rounded-xl text-xs font-bold bg-obsidian-900 text-white border border-slate-700 hover:bg-obsidian-700"
+          className="px-5 py-2 rounded-xl text-xs font-bold bg-obsidian-900 text-white border border-slate-700 hover:bg-obsidian-700 min-h-[44px]"
         >
           العودة لقائمة النماذج
         </button>

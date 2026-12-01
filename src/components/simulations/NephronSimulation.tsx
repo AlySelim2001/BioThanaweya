@@ -76,7 +76,7 @@ export const NephronSimulation: React.FC = () => {
 
         <button
           onClick={handleReset}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all"
+          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all min-h-[44px]"
           title="Reset"
         >
           <RotateCcw className="w-4 h-4" />

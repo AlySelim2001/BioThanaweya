@@ -75,7 +75,7 @@ export const MistakeReviewModal: FC<MistakeReviewModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-slate-700 text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-obsidian-900 hover:bg-obsidian-700 border border-slate-700 text-slate-400 hover:text-white transition-colors min-h-[44px]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -179,7 +179,7 @@ export const MistakeReviewModal: FC<MistakeReviewModalProps> = ({
             </span>
             <button
               onClick={handleSaveNote}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-bioteal text-obsidian-950 hover:brightness-110 transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-bioteal text-obsidian-950 hover:brightness-110 transition-colors min-h-[44px]"
             >
               <Save className="w-3.5 h-3.5" />
               <span>حفظ الملاحظة</span>
@@ -191,7 +191,7 @@ export const MistakeReviewModal: FC<MistakeReviewModalProps> = ({
         <div className="flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-extrabold bg-obsidian-900 text-slate-200 border border-slate-700 hover:bg-obsidian-700 transition-colors"
+            className="px-5 py-2 rounded-xl text-xs font-extrabold bg-obsidian-900 text-slate-200 border border-slate-700 hover:bg-obsidian-700 transition-colors min-h-[44px]"
           >
             إغلاق
           </button>
