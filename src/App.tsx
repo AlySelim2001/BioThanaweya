@@ -193,7 +193,6 @@ function MainApp() {
             )}
 
             {currentScreen === 'simulated_exam' && (
-              ???????? ??????????????...</div>}>
           <SimulatedExamScreen
                 onBack={() => handleNavigate('dashboard')}
                 onXpEarned={handleXpEarned}
