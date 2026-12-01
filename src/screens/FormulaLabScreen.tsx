@@ -144,7 +144,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
         <button aria-label="???? ????????????"
           data-testid="nav-back"
           onClick={onBack}
-          className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-200 role="button"> hover:text-white transition min-h-[44px]"
+          className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-200> hover:text-white transition min-h-[44px]"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -163,7 +163,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
       <div className="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
         <button
           data-testid="tab-sarcomere"
-          onClick={() = role="button"> setSelectedTab('sarcomere')}
+          onClick={() => setSelectedTab('sarcomere')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'sarcomere'
               ? 'glass-card text-white shadow-sm'
@@ -175,7 +175,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
         </button>
         <button
           data-testid="tab-chargaff"
-          onClick={() = role="button"> setSelectedTab('chargaff')}
+          onClick={() => setSelectedTab('chargaff')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'chargaff'
               ? 'bg-purple-500 text-white shadow-sm'
@@ -187,7 +187,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
         </button>
         <button
           data-testid="tab-codon"
-          onClick={() = role="button"> setSelectedTab('codon')}
+          onClick={() => setSelectedTab('codon')}
           className={`flex items-center gap-2 flex-1 justify-center py-2.5 rounded-lg text-xs font-bold transition ${
             selectedTab === 'codon'
               ? 'bg-cyan-500 text-white shadow-sm'
@@ -345,7 +345,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
                   <button
                     data-testid={`chargaff-base-${b}`}
                     key={b}
-                    onClick={() = role="button"> handleChargaffChange(b, dnaPercent, dnaTotal)}
+                    onClick={() => handleChargaffChange(b, dnaPercent, dnaTotal)}
                     className={`w-8 h-8 rounded-lg font-mono font-bold text-xs transition ${
                       dnaBase === b
                         ? 'bg-purple-600 text-white shadow-md'

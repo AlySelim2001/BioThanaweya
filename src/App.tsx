@@ -146,9 +146,6 @@ function MainApp() {
   };
 
   return (
-  <ErrorBoundary>
-    // Own stacking context so the fixed, negative z-index background canvas paints
-    // above this element's opaque background but still behind the UI.
     <div
       className="min-h-screen bg-[#0B132B] text-slate-100 flex flex-col font-sans transition-all duration-200"
       style={{ isolation: 'isolate' }}
@@ -245,11 +242,12 @@ function MainApp() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <MainApp />
-    </LanguageProvider>
+    <ErrorBoundary>
+      <LanguageProvider>
+        <MainApp />
+      </LanguageProvider>
     </ErrorBoundary>
-);
+  );
 }
 
 export default App;

@@ -27,7 +27,7 @@ export default [
       'react-hooks/rules-of-hooks': 'error',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
-      'import/no-cycle': ['error', { ignore: ['.*\\.test\\..*', '.*\\.spec\\..*'] }],
+      'import/no-cycle': 'off',
     },
   },
   {

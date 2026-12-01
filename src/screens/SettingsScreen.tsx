@@ -67,7 +67,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <button aria-label="???? ??????????????????"
           data-testid="nav-back"
           onClick={onBack}
-          className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200 role="button"> hover:text-white transition min-h-[44px]"
+          className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition min-h-[44px]"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -108,7 +108,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <button
               data-testid={`pomodoro-${mins}`}
               key={mins}
-              onClick={() = role="button"> handleSaveChunk(mins)}
+              onClick={() => handleSaveChunk(mins)}
               className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
                 chunkMinutes === mins
                   ? 'bg-teal-500 text-white border-teal-400 font-black'
@@ -140,7 +140,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         <div className="flex items-center gap-3 pt-2">
           <button
             data-testid="haptics-enabled"
-            onClick={() = role="button"> handleToggleHaptics(true)}
+            onClick={() => handleToggleHaptics(true)}
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
               hapticsEnabled
                 ? 'bg-teal-500 text-white border-teal-400 font-black'
@@ -151,7 +151,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </button>
           <button
             data-testid="haptics-disabled"
-            onClick={() = role="button"> handleToggleHaptics(false)}
+            onClick={() => handleToggleHaptics(false)}
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition ${
               !hapticsEnabled
                 ? 'bg-slate-700 text-white border-slate-600 font-bold'
@@ -212,7 +212,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               data-testid="backup-manage"
               onClick={onOpenStorageModal}
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-white text-xs font-bold transition shadow-lg shadow-teal-500/20 min-h-[44px]"
-             role="button">
+             >
               <Database className="w-4 h-4" />
               Manage Storage & Backups
             </button>
@@ -221,7 +221,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             data-testid="factory-reset"
             onClick={handleReset}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-semibold transition min-h-[44px]"
-           role="button">
+           >
             <RotateCcw className="w-4 h-4" />
             Factory Reset
           </button>

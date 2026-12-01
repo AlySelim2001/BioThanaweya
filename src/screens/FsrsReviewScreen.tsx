@@ -122,7 +122,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
           data-testid="nav-back"
           onClick={onBack}
           className="px-6 py-2.5 rounded-xl glass-card hover:bg-accent-cyan-border text-white font-bold text-sm transition min-h-[44px]"
-         role="button">
+         >
           Return to Dashboard
         </button>
       </div>
@@ -144,7 +144,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
           <button
             onClick={onBack}
             className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200 hover:text-white transition min-h-[44px]"
-           role="button">
+           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
@@ -219,7 +219,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
         <div className="grid grid-cols-4 gap-2.5">
           <button
             data-testid="rating-again"
-            onClick={() = role="button"> handleRate(1)}
+            onClick={() => handleRate(1)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-emerald text-accent-emerald text-xs font-bold transition"
           >
             <span className="text-sm font-black" aria-label="??????????: ?????????? ??????????">Again</span>
@@ -228,7 +228,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
 
           <button
             data-testid="rating-hard"
-            onClick={() = role="button"> handleRate(2)}
+            onClick={() => handleRate(2)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl glass-card border border-accent-emerald-border hover:bg-accent-emerald text-amber-300 text-xs font-bold transition"
           >
             <span className="text-sm font-black" aria-label="??????????: ??????">Hard</span>
@@ -237,7 +237,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
 
           <button
             data-testid="rating-good"
-            onClick={() = role="button"> handleRate(3)}
+            onClick={() => handleRate(3)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl glass-card border border-teal-500/30 hover:bg-teal-500/25 border border-teal-500/30 text-teal-300 text-xs font-bold transition"
           >
             <span className="text-sm font-black">Good</span>
@@ -246,7 +246,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
 
           <button
             data-testid="rating-easy"
-            onClick={() = role="button"> handleRate(4)}
+            onClick={() => handleRate(4)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition"
           >
             <span className="text-sm font-black">Easy</span>

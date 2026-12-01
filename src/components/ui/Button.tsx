@@ -38,7 +38,7 @@ const variantBorderClasses = {
 };
 
 export const Button = ({
-  _children,
+  children,
   variant = 'primary',
   size = 'md',
   className,
@@ -65,7 +65,9 @@ export const Button = ({
       `}
       onClick={onClick}
       {...props}
-    />
+    >
+      {children}
+    </button>
   );
 };
 

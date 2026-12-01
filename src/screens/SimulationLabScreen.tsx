@@ -78,7 +78,7 @@ export const SimulationLabScreen: React.FC = () => {
             <button
               data-testid={`simulation-tab-${sim.id}`}
               key={sim.id}
-              onClick={() = role="button"> handleTabChange(sim.id)}
+              onClick={() => handleTabChange(sim.id)}
               className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
                 isActive
                   ? 'glass-card border border-accent-cyan-border shadow-soft shadow-glow'

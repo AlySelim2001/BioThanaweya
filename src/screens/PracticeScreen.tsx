@@ -163,7 +163,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
           <button aria-label="???? ??????????????"
             data-testid="nav-back"
             onClick={onBack}
-            className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200 role="button"> hover:text-white transition min-h-[44px]"
+            className="p-4 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200> hover:text-white transition min-h-[44px]"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -183,7 +183,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
             data-testid="practice-prev"
             onClick={handlePrev}
             disabled={currentIndex === 0}
-            className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 role="button"> disabled:opacity-30 hover:text-white transition min-h-[44px]"
+            className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200> disabled:opacity-30 hover:text-white transition min-h-[44px]"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -191,7 +191,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
             data-testid="practice-next"
             onClick={handleNext}
             disabled={currentIndex === questions.length - 1}
-            className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 role="button"> disabled:opacity-30 hover:text-white transition min-h-[44px]"
+            className="p-4 rounded-xl bg-slate-900 border border-slate-800 text-slate-200> disabled:opacity-30 hover:text-white transition min-h-[44px]"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -218,7 +218,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
               <button
                 data-testid={`practice-option-${optIdx}`}
                 key={optIdx}
-                onClick={() = role="button"> setSelectedOption(optIdx)}
+                onClick={() => setSelectedOption(optIdx)}
                 className={`w-full p-3.5 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between ${
                   selectedOption === optIdx
                     ? 'glass-card border border-accent-cyan-border text-white'
@@ -248,7 +248,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
                     ? 'text-accent-cyan border border-accent-cyan-border text-white animate-pulse'
                     : 'bg-slate-800 hover:bg-slate-700 text-teal-300'
                 }`}
-               role="button">
+               >
                 {isListening ? (
                   <>
                     <MicOff className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
                 : studentAnswer.trim().length === 0)
             }
             className="w-full py-3 rounded-xl glass-card hover:bg-accent-cyan-border disabled:opacity-40 text-white font-bold text-xs shadow-lg transition flex items-center justify-center gap-2 min-h-[44px]"
-           role="button">
+           >
             <Award className="w-4 h-4" />
             {isGrading ? 'Grading Answer with Mark Scheme...' : 'Submit to Ministry Examiner'}
           </button>
@@ -353,7 +353,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
 
           <div className="flex items-center justify-end gap-3 pt-2">
             <button
-              onClick={() = role="button"> {
+              onClick={() => {
                 setResult(null);
                 setMetacognitiveAnalysis(null);
               }}
@@ -365,7 +365,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
               <button
                 onClick={handleNext}
                 className="px-5 py-2 rounded-xl text-xs font-bold glass-card text-white hover:bg-accent-cyan-border transition min-h-[44px]"
-               role="button">
+               >
                 Next Item
               </button>
             )}

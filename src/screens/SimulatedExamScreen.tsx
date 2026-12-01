@@ -248,7 +248,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             <button
               onClick={onBack}
               className="px-6 py-2.5 rounded-xl glass-card hover:bg-accent-cyan-border text-white font-bold text-xs transition min-h-[44px]"
-             role="button">
+             >
               Back to Dashboard
             </button>
           </div>
@@ -313,7 +313,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
           <button
             data-testid="nav-back"
             onClick={onBack}
-            className="p-1.5 rounded-lg text-slate-200 role="button"> hover:text-white transition min-h-[44px]"
+            className="p-1.5 rounded-lg text-slate-200> hover:text-white transition min-h-[44px]"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -350,7 +350,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             <button
               data-testid={`exam-palette-${idx + 1}`}
               key={idx}
-              onClick={() = role="button"> setCurrentIndex(idx)}
+              onClick={() => setCurrentIndex(idx)}
               className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition flex items-center justify-center relative ${
                 isCurrent
                   ? 'glass-card text-white ring-2 ring-accent-cyan-border'
@@ -376,7 +376,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
           </span>
 
           <button
-            onClick={() = role="button"> setFlagged((prev) => ({ ...prev, [currentIndex]: !prev[currentIndex] }))}
+            onClick={() => setFlagged((prev) => ({ ...prev, [currentIndex]: !prev[currentIndex] }))}
             className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition ${
               flagged[currentIndex]
                 ? 'glass-card text-accent-emerald border border-accent-emerald-border'
@@ -399,7 +399,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
               <button
                 data-testid={`exam-option-${optIdx}`}
                 key={optIdx}
-                onClick={() = role="button"> setSelectedOptions((prev) => ({ ...prev, [currentIndex]: optIdx }))}
+                onClick={() => setSelectedOptions((prev) => ({ ...prev, [currentIndex]: optIdx }))}
                 className={`w-full p-3.5 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between ${
                   selectedOptions[currentIndex] === optIdx
                     ? 'glass-card border border-accent-cyan-border text-white'
@@ -428,7 +428,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
                     ? 'bg-rose-500 text-white animate-pulse'
                     : 'bg-slate-800 hover:bg-slate-700 text-teal-300'
                 }`}
-               role="button">
+               >
                 {isListening ? (
                   <>
                     <MicOff className="w-3.5 h-3.5" />
@@ -457,7 +457,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
         <div className="flex items-center justify-between pt-4 border-t border-slate-800">
           <button
             data-testid="exam-prev"
-            onClick={() = role="button"> setCurrentIndex((prev) => Math.max(0, prev - 1))}
+            onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
             disabled={currentIndex === 0}
             className="flex items-center gap-1 px-4 py-2 rounded-xl bg-slate-800 text-slate-200> disabled:opacity-40 text-xs font-bold hover:text-white transition"
           >
@@ -471,14 +471,14 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
               onClick={handleSubmitExam}
               disabled={isSubmitting}
               className="flex items-center gap-2 px-6 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow-lg shadow-rose-600/30 transition min-h-[44px]"
-             role="button">
+             >
               <Award className="w-4 h-4" />
               {isSubmitting ? 'Grading Exam...' : 'Finish & Submit Exam'}
             </button>
           ) : (
             <button
               data-testid="exam-next"
-              onClick={() = role="button"> setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
+              onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
               className="flex items-center gap-1 px-4 py-2 rounded-xl bg-teal-500 text-white text-xs font-bold hover:bg-teal-400 transition"
             >
               Next Item

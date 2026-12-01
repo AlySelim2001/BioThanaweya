@@ -98,7 +98,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               data-testid="nav-practice"
-              onClick={() = role="button"> onNavigateToPractice('sarcomere_contraction')}
+              onClick={() => onNavigateToPractice('sarcomere_contraction')}
               className="flex items-center gap-2 px-5 py-2.5 rounded-2xl btn-glass hover:text-[var(--fg-primary)] transition active:scale-95"
             >
               <Zap className="w-4 h-4 fill-slate-950" />
@@ -107,7 +107,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
             <button
               data-testid="nav-fsrs"
-              onClick={() = role="button"> onNavigateToFsrs('sarcomere_contraction')}
+              onClick={() => onNavigateToFsrs('sarcomere_contraction')}
               className="flex items-center gap-2 px-5 py-2.5 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-sm shadow-sm transition active:scale-95"
             >
               <Layers className="w-4 h-4 text-[var(--accent-cyan)]" />
@@ -118,7 +118,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               data-testid="nav-formula-lab"
               onClick={onNavigateToFormulaLab}
               className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-             role="button">
+             >
               <Calculator className="w-4 h-4 text-accent-emerald" />
               <span>{t('bioLabBtn')}</span>
             </button>
@@ -127,7 +127,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               data-testid="nav-textbook"
               onClick={onOpenTextbookModal}
               className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-             role="button">
+             >
               <BookOpen className="w-4 h-4 text-accent-emerald" />
               <span>{t('textbookBtn')}</span>
             </button>
@@ -155,7 +155,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               data-testid="nav-exam"
               onClick={onNavigateToSimulatedExam}
               className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[var(--fg-primary)] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
-             role="button">
+             >
             <Play className="w-4 h-4 fill-white" />
             <span>{t('launchExamBtn')}</span>
           </button>
@@ -178,7 +178,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           {/* Unit Filter Tabs */}
           <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-card border border-accent-cyan-border text-xs font-bold self-start sm:self-auto">
             <button
-              onClick={() = role="button"> setSelectedUnit('ALL')}
+              onClick={() => setSelectedUnit('ALL')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
                   ? 'glass-card shadow-sm'
@@ -188,7 +188,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {t('allFilter')}
             </button>
             <button
-              onClick={() = role="button"> setSelectedUnit('UNIT_1')}
+              onClick={() => setSelectedUnit('UNIT_1')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
                   ? 'glass-card shadow-sm'
@@ -198,7 +198,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {language === 'ar' ? 'الوحدة 1' : 'Unit 1'}
             </button>
             <button
-              onClick={() = role="button"> setSelectedUnit('UNIT_2')}
+              onClick={() => setSelectedUnit('UNIT_2')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
                   ? 'glass-card shadow-sm'
@@ -272,7 +272,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   <div className="grid grid-cols-2 gap-2 text-xs font-bold">
                     {/* Practice Questions */}
                     <button
-                      onClick={() = role="button"> onNavigateToPractice(topic.id)}
+                      onClick={() => onNavigateToPractice(topic.id)}
                       className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl glass-card hover:glass-card text-accent-cyan border border-accent-cyan-border transition active:scale-95"
                     >
                       <Zap className="w-3.5 h-3.5 text-accent-cyan" />
@@ -281,7 +281,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
                     {/* FSRS Flashcards */}
                     <button
-                      onClick={() = role="button"> onNavigateToFsrs(topic.id)}
+                      onClick={() => onNavigateToFsrs(topic.id)}
                       className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl glass-card border border-accent-cyan-border text-accent-cyan transition active:scale-95"
                     >
                       <Layers className="w-3.5 h-3.5 text-accent-cyan" />
@@ -290,7 +290,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
                     {/* Detailed Breakdown / Lab */}
                     <button
-                      onClick={() = role="button"> onNavigateToTopic(topic.id)}
+                      onClick={() => onNavigateToTopic(topic.id)}
                       className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700 transition active:scale-95"
                     >
                       <Activity className="w-3.5 h-3.5 text-accent-emerald" />
@@ -301,7 +301,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                     <button
                       onClick={onOpenTextbookModal}
                       className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl glass-card hover:glass-card text-accent-emerald border border-accent-emerald-border transition active:scale-95 min-h-[44px]"
-                     role="button">
+                     >
                       <Download className="w-3.5 h-3.5 text-accent-emerald" />
                       <span>{t('btnDownloadPdf')}</span>
                     </button>
