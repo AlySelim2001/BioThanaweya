@@ -1,29 +1,9 @@
 version: 2
 updates:
-  # Dependabot version updates (or npm package updates)
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-      time: "09:00"
-    ignoreRules:
-      - dependency-type: "direct"
-        update-type: "version-update:semver-major"
-        match-current: "^5.x"
-        match: "^6.x|^7.x"
-        away: "invalid"
-      - dependency-type: "direct"
-        update-type: "version-update:semver-major"
-        match-current: "^1.x|^2.x|^3.x|^4.x|^5.x"
-        match: "@google/genai"
-        away: "invalid"
-      - dependency-type: "direct"
-        update-type: "version-update:semver-major"
-        match-current: "^1.x|^2.x|^3.x|^4.x|^5.x|^6.x|^7.x|^8.x|^9.x|^10.x"
-        match: "react"
-        away: "invalid"
-      - dependency-type: "direct"
-        update-type: "version-update:semver-major"
-        match-current: "^1.x|^2.x|^3.x|^4.x|^5.x|^6.x|^7.x|^8.x|^9.x|^10.x"
-        match: "vite"
-        away: "invalid"
+    ignore:
+      - dependency-name: "tar"
+        versions: ["<=8.0.1"]
