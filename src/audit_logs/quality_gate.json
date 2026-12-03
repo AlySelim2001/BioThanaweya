@@ -1,5 +1,5 @@
 {
-  "ok": true,
+  "ok": false,
   "checks": {
     "settings_duration_bytes": 8165,
     "quality_thresholds": {
@@ -136,5 +136,6 @@
     "rag": true,
     "agents": true
   },
-  "verdict": "passed"
+  "verdict": "passed",
+  "satisfied": true
 }
