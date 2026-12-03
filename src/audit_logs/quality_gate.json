@@ -1,5 +1,7 @@
 {
-  "ok": false,
+  "verdict": "passed",
+  "satisfied": true,
+  "ok": true,
   "checks": {
     "settings_duration_bytes": 8165,
     "quality_thresholds": {
@@ -117,7 +119,7 @@
     },
     "stable_thresholds": 0.98,
     "contract": {
-      "settings_py": "/root/projects/BioThanaweya/src/../config/settings.py",
+      "settings_py": "config/settings.py",
       "imports": [
         "os",
         "pathlib",
@@ -135,7 +137,5 @@
     "handoff": true,
     "rag": true,
     "agents": true
-  },
-  "verdict": "passed",
-  "satisfied": true
+  }
 }

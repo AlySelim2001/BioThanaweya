@@ -1,0 +1,24 @@
+{
+  "candidateA": {
+    "name": "A",
+    "result": {
+      "name": "A",
+      "status": "pass",
+      "detail": "subset",
+      "timestamp": "2026-01-01T00:00:00Z"
+    }
+  },
+  "candidateB": {
+    "name": "B",
+    "result": {
+      "name": "B",
+      "status": "pass",
+      "detail": "superset",
+      "timestamp": "2026-01-01T00:00:00Z"
+    }
+  },
+  "winner": "B",
+  "winnerReason": "Candidate B selected on documented comparator",
+  "regressions": 0,
+  "timestamp": "2026-12-03T11:20:03.211Z"
+}

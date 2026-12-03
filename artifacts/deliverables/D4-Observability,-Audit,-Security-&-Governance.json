@@ -1,0 +1,25 @@
+{
+  "id": "D4",
+  "title": "Observability, Audit, Security & Governance (M4)",
+  "spec": {
+    "trace": "src/llm_platform/observability/trace.py (spans/metrics/NDJSON)",
+    "redaction": "8 secret patterns -> <REDACTED>",
+    "policy": "tool_permission_matrix; decision_matrix; audit_logs/",
+    "design_tokens": "config/design_tokens.json",
+    "handoff": "src/llm_platform/core/handoff.py",
+    "components": [
+      "button-primary",
+      "input",
+      "card"
+    ]
+  },
+  "tests": "secret scan; quality_gate.json",
+  "status": "implemented",
+  "verified_contracts": [
+    "Logger",
+    "Metric",
+    "Trace",
+    "handoff"
+  ],
+  "verified": true
+}

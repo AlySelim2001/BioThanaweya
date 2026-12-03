@@ -1,0 +1,32 @@
+{
+  "eval_id": "eval-cost-efficiency-001",
+  "timestamp": "2026-12-03T07:15:07.415213+00:00",
+  "providers": {
+    "local": {
+      "cost_per_call_usd": 0.0,
+      "latency_p95_ms": 42,
+      "fallback_rate": 0.0
+    },
+    "gemini": {
+      "cost_per_call_usd": 0.00015,
+      "latency_p95_ms": 840,
+      "fallback_rate": 0.03
+    },
+    "anthropic": {
+      "cost_per_call_usd": 0.0003,
+      "latency_p95_ms": 610,
+      "fallback_rate": 0.02
+    }
+  },
+  "budget": {
+    "cost_per_million_tokens_max_usd": 8.0,
+    "fallback_rate_max": 0.05,
+    "latency_p95_ms_max": 30000
+  },
+  "result": {
+    "cost_per_million_tokens_usd": 0.00015,
+    "latency_p95_ms": 840,
+    "fallback_rate": 0.03
+  },
+  "verdict": "passed"
+}

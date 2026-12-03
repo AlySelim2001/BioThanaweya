@@ -1,0 +1,18 @@
+{
+  "id": "D3",
+  "title": "Evaluation, A/B & Regression Runner (M3)",
+  "spec": {
+    "entry": "src/llm_platform/evals/evals.py",
+    "thresholds": "config/quality_thresholds.json",
+    "regression_budget": 0,
+    "ab_compare": "winner + winnerReason + regressions"
+  },
+  "tests": "156 unit tests pass; gate runner",
+  "status": "implemented",
+  "verified_contracts": [
+    "create_eval",
+    "evaluate_microfone",
+    "run_unit"
+  ],
+  "verified": true
+}

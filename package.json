@@ -7,7 +7,7 @@
     "agent-gates": "bash tools/agent-gates.sh",
     "gates:run": "npx tsx .freebuff/gates-core.ts",
     "gates:benchmark": "npx tsx .freebuff/benchmarks/run-benchmarks.ts",
-    "gates:benchmark:types": "npx tsc --noEmit --strict .freebuff/gates-core.ts",
+    "gates:benchmark:types": "npx tsc --noEmit --strict --target ES2022 --moduleResolution bundler --allowImportingTsExtensions --noEmit --types node .freebuff/gates-core.ts .freebuff/benchmarks/run-benchmarks.ts",
     "quality:thresholds": "node .freebuff/scripts/quality-thresholds.js",
     "audit:secrets": "node .freebuff/scripts/scan-secrets.js",
     "audit:quality": "node .freebuff/scripts/evaluate-quality.js",
@@ -18,7 +18,8 @@
     "test": "vitest run --environment jsdom",
     "test:unit": "vitest run --environment jsdom",
     "test:e2e": "playwright test",
-    "test:coverage": "vitest run --environment jsdom --coverage"
+    "test:coverage": "vitest run --environment jsdom --coverage",
+    "audit:quality:py": "python3 src/llm_platform/core/verify_settings.py"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",

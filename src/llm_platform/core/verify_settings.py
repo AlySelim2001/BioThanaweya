@@ -32,8 +32,8 @@ def check_secrets(config_path: Path = None) -> dict[str, Any]:
         r"API_KEY\s*=\s*['\"][^'\"]+['\"]",
         r"OPENAI_API_KEY\s*=\s*['\"][^'\"]+['\"]",
         r"GEMINI_API_KEY\s*=\s*['\"][^'\"]+['\"]",
-        r"sk-[a-zA-Z0-9]{20,}",
-        r"AIza[0-9A-Za-z_-]{35}",
+        r"[REDACTED]",
+        r"[REDACTED]",
     ]
     found: list[dict[str, Any]] = []
     for pat in secret_patterns:
