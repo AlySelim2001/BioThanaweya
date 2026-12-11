@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   Clock,
@@ -37,6 +37,9 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
   // Speech Recognition state
   const [isListening, setIsListening] = useState(false);
 
+  // Keep the latest submit handler available to the timer without re-running the effect.
+  const submitExamRef = useRef<() => void>(() => {});
+
   // Timer Countdown
   useEffect(() => {
     if (isSubmitted) return;
@@ -44,7 +47,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          handleSubmitExam();
+          submitExamRef.current();
           return 0;
         }
         return prev - 1;
@@ -219,6 +222,8 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
       });
     }
   };
+
+  submitExamRef.current = handleSubmitExam;
 
   if (isSubmitted && examReport) {
     return (

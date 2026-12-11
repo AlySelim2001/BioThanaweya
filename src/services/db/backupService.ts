@@ -127,6 +127,13 @@ export const BackupService = {
         };
       }
 
+      if (candidate.schemaVersion !== 1) {
+        return {
+          success: false,
+          message: 'Unsupported backup schema version. Expected schemaVersion 1.',
+        };
+      }
+
       if (!candidate.data || typeof candidate.data !== 'object') {
         return {
           success: false,
@@ -160,26 +167,59 @@ export const BackupService = {
         };
       }
 
+      const validCards = data.cards.every((c: any) =>
+        c && typeof c.cardId !== 'undefined' && typeof c.due === 'number' &&
+        typeof c.stability === 'number' && typeof c.difficulty === 'number'
+      );
+      const validMasteries = data.masteries.every((m: any) =>
+        m && typeof m.topicId !== 'undefined' && typeof m.stability === 'number'
+      );
+      const validExams = data.exams.every((e: any) =>
+        e && typeof e.totalScore === 'number' && typeof e.maxScore === 'number' &&
+        typeof e.percentage === 'number' && e.percentage >= 0 && e.percentage <= 100
+      );
+      if (!validCards || !validMasteries || !validExams) {
+        return {
+          success: false,
+          message: 'Malformed backup: one or more records failed integrity validation.',
+        };
+      }
+
+      if (data.profile && (typeof data.profile.streakDays !== 'number' || typeof data.profile.totalXp !== 'number')) {
+        return {
+          success: false,
+          message: 'Malformed backup: profile failed integrity validation.',
+        };
+      }
+
       // Create safety auto-snapshot of current state prior to overwriting
-      await this.createAutoSnapshot('Pre-import safety snapshot');
+      const snapshotId = await this.createAutoSnapshot('Pre-import safety snapshot');
 
-      // Clear existing stores
-      await Promise.all([
-        dbEngine.clear('cards'),
-        dbEngine.clear('masteries'),
-        dbEngine.clear('exams'),
-        dbEngine.clear('profile'),
-      ]);
+      try {
+        // Clear existing stores
+        await Promise.all([
+          dbEngine.clear('cards'),
+          dbEngine.clear('masteries'),
+          dbEngine.clear('exams'),
+          dbEngine.clear('profile'),
+        ]);
 
-      // Write imported data
-      await Promise.all([
-        dbEngine.putMany('cards', data.cards),
-        dbEngine.putMany('masteries', data.masteries),
-        dbEngine.putMany('exams', data.exams),
-        data.profile
-          ? dbEngine.put('profile', { id: 'current', profile: data.profile })
-          : Promise.resolve(),
-      ]);
+        // Write imported data
+        await Promise.all([
+          dbEngine.putMany('cards', data.cards),
+          dbEngine.putMany('masteries', data.masteries),
+          dbEngine.putMany('exams', data.exams),
+          data.profile
+            ? dbEngine.put('profile', { id: 'current', profile: data.profile })
+            : Promise.resolve(),
+        ]);
+      } catch (writeErr) {
+        // Attempt to restore the pre-import snapshot on failure
+        if (snapshotId) {
+          await this.restoreSnapshot(snapshotId);
+        }
+        throw writeErr;
+      }
 
       return {
         success: true,
