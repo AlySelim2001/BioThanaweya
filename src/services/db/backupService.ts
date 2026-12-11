@@ -40,7 +40,7 @@ const IMPORT_JOURNAL_KEY = 'import_journal';
 // In-process serialization for IndexedDB operations.
 let operationQueue: Promise<void> = Promise.resolve();
 
-function withLock<T>(fn: () => Promise<T>): Promise<T> {
+export function withLock<T>(fn: () => Promise<T>): Promise<T> {
   const previous = operationQueue;
   let release!: () => void;
   operationQueue = new Promise<void>((resolve) => {
@@ -55,14 +55,14 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
   });
 }
 
-function isValidProfile(profile: any): profile is WellbeingProfile {
+export function isValidProfile(profile: any): profile is WellbeingProfile {
   return !!profile && typeof profile === 'object' &&
     typeof profile.streakDays === 'number' &&
     typeof profile.totalXp === 'number' &&
     Array.isArray(profile.earnedBadges);
 }
 
-function validateCard(card: any): card is FSRSCard {
+export function validateCard(card: any): card is FSRSCard {
   return !!card && typeof card === 'object' &&
     typeof card.cardId !== 'undefined' &&
     typeof card.due === 'number' &&
@@ -75,13 +75,13 @@ function validateCard(card: any): card is FSRSCard {
     typeof card.state === 'number';
 }
 
-function validateMastery(mastery: any): mastery is TopicMastery {
+export function validateMastery(mastery: any): mastery is TopicMastery {
   return !!mastery && typeof mastery === 'object' &&
     typeof mastery.topicId !== 'undefined' &&
     typeof mastery.stability === 'number';
 }
 
-function validateExam(exam: any): exam is ExamResultReport {
+export function validateExam(exam: any): exam is ExamResultReport {
   return !!exam && typeof exam === 'object' &&
     typeof exam.totalScore === 'number' &&
     typeof exam.maxScore === 'number' &&
@@ -89,7 +89,7 @@ function validateExam(exam: any): exam is ExamResultReport {
     exam.percentage >= 0 && exam.percentage <= 100;
 }
 
-function detectDuplicateKeys(items: any[], keyFn: (item: any) => unknown, label: string): void {
+export function detectDuplicateKeys(items: any[], keyFn: (item: any) => unknown, label: string): void {
   const seen = new Set<string>();
   for (const item of items) {
     const key = keyFn(item);
