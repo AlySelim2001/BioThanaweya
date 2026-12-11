@@ -45,9 +45,11 @@ jobs:
           java-version: '21'
           cache: gradle
 
+      - uses: gradle/actions/setup-gradle@v4
+
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --build-cache
 
       - name: Verify APK
         run: |
@@ -91,6 +93,8 @@ jobs:
           java-version: '21'
           cache: gradle
 
+      - uses: gradle/actions/setup-gradle@v4
+
       - name: Check signing secrets
         id: signing
         env:
@@ -121,7 +125,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || secrets.KEYSTORE_PASSWORD || secrets.RELEASE_KEYSTORE_PASSWORD || secrets.SIGNING_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || secrets.KEY_ALIAS || secrets.RELEASE_KEY_ALIAS || secrets.SIGNING_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD || secrets.SIGNING_KEY_PASSWORD }}
-        run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon
+        run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon --build-cache
 
       - name: Verify & Checksum
         if: steps.signing.outputs.available == 'true'
