@@ -27,7 +27,8 @@
     "build": "vite build",
     "build:capacitor": "VITE_CAPACITOR_BUILD=true vite build",
     "android:sync": "npx cap sync android",
-    "build:mobile": "npm run build:capacitor && npx cap sync android"
+    "build:mobile": "npm run build:capacitor && npx cap sync android",
+    "gates-runner": "node scripts/gates-runner.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
