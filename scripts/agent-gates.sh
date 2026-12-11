@@ -36,8 +36,8 @@ gate "TypeScript"     "npx tsc --noEmit"
 echo ""
 
 echo "━━━ Testing ━━━"
-gate "Unit tests"     "npx vitest run --passWithNoTests"
-warn_gate "Coverage"    "npx vitest run --coverage --passWithNoTests"
+gate "Unit tests"     "npx vitest run --environment jsdom --passWithNoTests"
+warn_gate "Coverage"    "npx vitest run --environment jsdom --coverage --passWithNoTests"
 echo ""
 
 echo "━━━ Security ━━━"

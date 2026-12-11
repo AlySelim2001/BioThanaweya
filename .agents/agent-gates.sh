@@ -34,15 +34,15 @@ echo ""
 
 # Code Quality
 echo "━━━ Code Quality ━━━"
-gate "Biome lint"     "npx biome lint src/ 2>/dev/null || true"
-gate "Biome format"   "npx biome format --check src/ 2>/dev/null || true"
-gate "TypeScript"     "npx tsc --noEmit 2>/dev/null || true"
+gate "Biome lint"     "npx biome lint src/"
+gate "Biome format"   "npx biome format --check src/"
+gate "TypeScript"     "npx tsc --noEmit"
 echo ""
 
 # Testing
 echo "━━━ Testing ━━━"
-gate "Unit tests"     "npx vitest run --passWithNoTests"
-warn_gate "Test coverage" "npx vitest run --coverage --passWithNoTests"
+gate "Unit tests"     "npx vitest run --environment jsdom --passWithNoTests"
+warn_gate "Test coverage" "npx vitest run --environment jsdom --coverage --passWithNoTests"
 echo ""
 
 # Security

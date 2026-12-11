@@ -210,3 +210,12 @@ try:
     from . import validate_settings  # noqa: F401
 except ImportError:
     pass
+
+# Lower-case aliases for platform modules that expect `settings.models`, etc.
+models = MODELS
+patterns = PATTERNS
+rag = RAG
+evals = EVALS
+audit = AUDIT
+agents = AGENTS
+stores = STORES

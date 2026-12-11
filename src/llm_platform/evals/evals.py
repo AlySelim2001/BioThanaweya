@@ -9,14 +9,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from ...config import settings
+import sys
+from pathlib import Path
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from config import settings
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 
 def run_unit() -> dict[str, Any]:
     try:
         proc = subprocess.run(
-            [sys.executable, "-m", "vitest", "run", "--environment", "jsdom"],
+            ["npx", "vitest", "run", "--environment", "jsdom"],
             cwd=ROOT, capture_output=True, text=True, timeout=180,
         )
         out = proc.stdout + proc.stderr

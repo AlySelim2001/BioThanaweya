@@ -5,8 +5,13 @@ from __future__ import annotations
 import os
 from typing import Any, Dict
 
-from ...config import settings
-from ...config.validate_settings import Settings
+import sys
+from pathlib import Path
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from config import settings
+from config.validate_settings import Settings
 from ..core.gateway import GatewayError, FallbackGateway, create_gateway
 from ..rag.rag import build_prompt, groundness_check, VectorStore
 from ..evals.evals import create_eval, run_unit
@@ -17,7 +22,7 @@ class ExaminerApi:
     def __init__(self, settings: Settings | None = None):
         self.settings = settings or Settings()
         self.gateway = create_gateway()["fallback"]
-        self.logger = Logger(settings.audit.get("log_dir"))
+        self.logger = Logger(self.settings.audit.get("log_dir"))
         self.metric_recorder = Metric("ai_calls")
         self.trace = Trace("exam_question", service="biothanaweya")
         self.vector = VectorStore()
@@ -28,7 +33,7 @@ class ExaminerApi:
         ctx = context or []
         return build_prompt(pattern, ctx, question, language="ar")
 
-    def llm(self, question: str, pattern: str = "zero_shot", context: list = None, lang: str = "ar") -> Dict[str, Any]:
+    async def llm(self, question: str, pattern: str = "zero_shot", context: list = None, lang: str = "ar") -> Dict[str, Any]:
         prompt = self.create_prompt(question, pattern, context)
         call_id = self.trace.start_span("llm_call")
 
@@ -37,11 +42,12 @@ class ExaminerApi:
             return f"[placeholder response for pattern={pattern}] {prompt[:64]}"
 
         try:
-            metrics = self.gateway.generate(call_id, provider)
+            metrics = await self.gateway.generate(call_id, provider)
             self.metric_recorder.observe(metrics.get("duration_ms", 0))
             self.trace.end_span(call_id)
             self.logger.log("llm_completion", {"call_id": call_id, "prompt_tokens": 0, "completion_tokens": 0})
-            return {"text": metrics, "groundedness": "unsupported"}
+            text = metrics.get("text", metrics.get("result", ""))
+            return {"text": text, "metrics": metrics, "groundedness": "unsupported"}
         except Exception as exc:
             self.trace.end_span(call_id)
             self.logger.log("llm_error", {"call_id": call_id, "error": str(exc)})

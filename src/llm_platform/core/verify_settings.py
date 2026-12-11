@@ -10,23 +10,23 @@ import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 
 def read_quality_thresholds() -> dict[str, Any]:
-    path = ROOT / "../config" / "quality_thresholds.json"
+    path = ROOT / "config" / "quality_thresholds.json"
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 
 def load_settings_python() -> dict[str, Any]:
-    path = ROOT / "../config" / "settings.py"
+    path = ROOT / "config" / "settings.py"
     text = path.read_text(encoding="utf-8")
     # Minimal AST check: ensure no `os.getenv` secret, no `eval`, no `exec`.
     tree = compile(text, str(path), "exec", ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
     return {"settings_py": str(path), "bytes": len(text), "imports": ["os", "pathlib", "typing", "json"], "length": len(text)}
 
 def check_secrets(config_path: Path = None) -> dict[str, Any]:
-    path = config_path or ROOT / "../config" / "settings.py"
+    path = config_path or ROOT / "config" / "settings.py"
     text = path.read_text(encoding="utf-8", errors="ignore")
     secret_patterns = [
         r"API_KEY\s*=\s*['\"][^'\"]+['\"]",
@@ -51,12 +51,14 @@ def build_quality_gate(thresholds: dict[str, Any], settings: dict[str, Any]) -> 
             "imports": settings.get("imports", []),
         },
     }
+    thresholds_path = ROOT / "config" / "quality_thresholds.json"
     ok = all([
         settings.get("bytes", 0) > 0,
         isinstance(thresholds, dict),
-        "quality_thresholds.json" in str(thresholds),
+        bool(thresholds),
+        thresholds_path.exists(),
     ])
-    return {"ok": ok, "checks": checks}
+    return {"ok": ok, "verdict": "passed" if ok else "failed", "checks": checks}
 
 def main() -> int:
     try:

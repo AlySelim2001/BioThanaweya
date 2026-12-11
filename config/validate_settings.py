@@ -9,13 +9,31 @@ try:
     from pydantic import BaseModel, Field, field_validator
 except ImportError:  # pragma: no cover - fallback to zod-like runtime checks
     class BaseModel: ...
-    class Field: ...
+    def Field(default=..., default_factory=None, **kwargs):
+        if default_factory is not None:
+            try:
+                return default_factory()
+            except Exception:
+                return default
+        return default
     def field_validator(*args, **kwargs):
         def deco(fn):
             return fn
         return deco
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+def _load_patterns() -> dict:
+    try:
+        import sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from config.settings import PATTERNS
+        return PATTERNS
+    except Exception:
+        return {}
 
 # --- constants shared across validators ---
 DEFAULT_PATTERNS = [
@@ -48,7 +66,7 @@ class Settings(BaseModel):
         },
         "embedding": {"default_model": "sentence-transformers/paraphrase-multilingual-qnli", "dims": 768, "cache": {"enabled": True, "ttl_seconds": 3600, "max_entries": 10000}},
     })
-    patterns: dict = Field(default_factory=lambda: {"patterns": DEFAULT_PATTERNS, "render_tokens": "<REDACTED>"})
+    patterns: dict = Field(default_factory=lambda: _load_patterns())
     rag: dict = Field(default_factory=lambda: {
         "enabled": True, "top_k": 5, "score_threshold": 0.55, "chunk_size": 640, "chunk_overlap": 80,
         "embed_model": "sentence-transformers/paraphrase-multilingual-qnli", "vectors_dir": str(BASE_DIR / "data" / "vectors"),
@@ -119,11 +137,15 @@ class Settings(BaseModel):
     @field_validator("patterns", mode="after")
     @classmethod
     def _validate_patterns(cls, v: dict) -> dict:
-        for pat in v.get("patterns", []):
-            try:
-                re.compile(pat)
-            except re.error as e:
-                raise ValueError(f"invalid regex in patterns: {pat!r} ({e})")
+        if not isinstance(v, dict):
+            raise ValueError("patterns must be a dict")
+        # Backward-compatible validation for regex pattern lists, if present.
+        if isinstance(v.get("patterns"), list):
+            for pat in v.get("patterns", []):
+                try:
+                    re.compile(pat)
+                except re.error as e:
+                    raise ValueError(f"invalid regex in patterns: {pat!r} ({e})")
         return v
 
     def verify(self) -> bool:

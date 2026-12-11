@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const python = process.execPath;
+const python = process.env.PYTHON || 'python3';
 const VERIFY = path.join(root, 'src', 'llm_platform', 'core', 'verify_settings.py');
 
 function runPython(script) {

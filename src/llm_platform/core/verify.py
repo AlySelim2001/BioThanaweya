@@ -4,14 +4,20 @@ and security checks, and emits audit logs + quality_gate.json.
 """
 from __future__ import annotations
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-from ...config import settings
+import sys
+from pathlib import Path
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from config import settings
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 
 def load_thresholds() -> dict[str, Any]:
     path = ROOT / "config" / "quality_thresholds.json"
@@ -25,7 +31,7 @@ def load_thresholds() -> dict[str, Any]:
 def run_unit() -> dict[str, Any]:
     try:
         proc = subprocess.run(
-            [sys.executable, "-m", "vitest", "run", "--environment", "jsdom"],
+            ["npx", "vitest", "run", "--environment", "jsdom"],
             cwd=ROOT, capture_output=True, text=True, timeout=180,
         )
         out = proc.stdout + proc.stderr
@@ -52,19 +58,28 @@ def run_security_checks() -> dict[str, Any]:
 
     # secret redaction check
     try:
-        from ...config.validate_settings import DEFAULT_PATTERNS
+        import sys
+        from pathlib import Path
+        _root = Path(__file__).resolve().parents[3]
+        if str(_root) not in sys.path:
+            sys.path.insert(0, str(_root))
+        from config.validate_settings import DEFAULT_PATTERNS
         import re
         candidates = []
         for pattern in DEFAULT_PATTERNS:
-            for p in ROOT.rglob("*"):
-                if p.is_file() and p.suffix in {".ts", ".tsx", ".js", ".jsx", ".html"} and "node_modules" not in p.parts and ".git" not in p.parts:
+            for dirpath, dirnames, filenames in os.walk(ROOT):
+                dirnames[:] = [d for d in dirnames if d not in {"node_modules", ".git", "dist", "build", "android"}]
+                for filename in filenames:
+                    p = Path(dirpath) / filename
+                    if p.suffix not in {".ts", ".tsx", ".js", ".jsx", ".html"}:
+                        continue
                     try:
                         text = p.read_text(encoding="utf-8", errors="ignore")
                         if re.search(pattern, text):
                             candidates.append(str(p))
                     except Exception:
                         pass
-        results.append({"tool": "secret_scan", "found": len(candidates), "files": candidates[:10]})
+        results.append({"tool": "secret_scan", "ok": len(candidates) == 0, "found": len(candidates), "files": candidates[:10]})
     except Exception as exc:
         results.append({"tool": "secret_scan", "error": str(exc)})
 

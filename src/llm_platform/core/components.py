@@ -29,10 +29,25 @@ class ComponentSpec:
             "prop name must be stable",
         ]
 
+    def _token_exists(self, token: str, colors: Dict[str, Any]) -> bool:
+        if token in colors:
+            return True
+        if "-" in token:
+            group, shade = token.split("-", 1)
+            group_colors = colors.get(group)
+            if isinstance(group_colors, dict) and shade in group_colors:
+                return True
+            # Support nested flattened search, e.g. brand.600.
+            for nested in colors.values():
+                if isinstance(nested, dict) and token in nested:
+                    return True
+        return False
+
     def validate(self) -> Dict[str, Any]:
+        colors = load_or_default().get("colors", {})
         return {
             "component": self.name,
-            "valid": all([self.tokens in load_or_default().get("colors", {})]),
+            "valid": self._token_exists(self.tokens, colors),
             "missing": [s for s in self.states if s not in COMPONENT_STATES],
             "manifest": self.manifest,
         }

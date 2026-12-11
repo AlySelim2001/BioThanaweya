@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parents[3]
 
 class Trace:
     def __init__(self, name: str, service: str = "biothanaweya"):
@@ -25,12 +25,12 @@ class Trace:
 
     def start_span(self, name: str, parent: Optional[str] = None, attributes: Optional[Dict[str, Any]] = None) -> str:
         span_id = str(uuid.uuid4())
-        now = time.perf_counter()
+        now = time.time_ns()
         self.spans.append({
             "name": name,
             "parent": parent,
             "id": span_id,
-            "start_time_unix_nano": int(now * 1e9),
+            "start_time_unix_nano": int(now),
             "end_time_unix_nano": None,
             "attributes": attributes or {},
             "timestamp": self.timestamp,
@@ -40,7 +40,7 @@ class Trace:
     def end_span(self, span_id: str) -> Optional[Dict[str, Any]]:
         for s in self.spans:
             if s["id"] == span_id and s["end_time_unix_nano"] is None:
-                s["end_time_unix_nano"] = int(time.perf_counter() * 1e9)
+                s["end_time_unix_nano"] = int(time.time_ns())
                 return s
         return None
 
@@ -112,5 +112,6 @@ class Logger:
             "metric": payload.get("metric"),
         }
         path = self.log_dir / "activity.ndjson"
-        path.write_text(entry.get("line", json.dumps(entry)) + "\n", encoding="utf-8")
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
         return path

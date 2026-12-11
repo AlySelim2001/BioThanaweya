@@ -4,7 +4,7 @@
   "version": "1.4.1",
   "type": "module",
   "scripts": {
-    "agent-gates": "bash tools/agent-gates.sh",
+    "agent-gates": "bash scripts/agent-gates.sh",
     "gates:run": "npx tsx .freebuff/gates-core.ts",
     "gates:benchmark": "npx tsx .freebuff/benchmarks/run-benchmarks.ts",
     "gates:benchmark:types": "npx tsc --noEmit --strict --target ES2022 --moduleResolution bundler --allowImportingTsExtensions --noEmit --types node .freebuff/gates-core.ts .freebuff/benchmarks/run-benchmarks.ts",
@@ -17,6 +17,8 @@
     "typecheck": "tsc --noEmit",
     "build:web": "vite build",
     "dev": "vite",
+    "start": "tsx server.ts",
+    "dev:server": "tsx watch server.ts",
     "test": "vitest run --environment jsdom",
     "test:unit": "vitest run --environment jsdom",
     "test:e2e": "playwright test",

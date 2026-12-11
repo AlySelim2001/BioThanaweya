@@ -4,11 +4,24 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-from ..core.design_tokens import COMPONENT_STATES, load_or_default, save as save_tokens
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from ..core.design_tokens import COMPONENT_STATES, load_or_default, save as save_tokens, DESIGN_TOKEN_FILE
 from ..core.components import ComponentSpec, button_spec, input_spec, card_spec
 from ..observability.trace import Logger
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parents[3]
+
+def timestamp() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+def generate_id() -> str:
+    return uuid.uuid4().hex
 LOGGER = Logger(ROOT / "audit_logs")
 
 class HandoffError(Exception):
@@ -22,7 +35,7 @@ def chain(components: List[ComponentSpec]) -> List[Dict[str, Any]]:
     contract = load_or_default()
     out = []
     for comp in components:
-        if comp.items() and comp.tokens not in contract.get("colors", {}):
+        if comp.states and not comp.validate().get("valid", False):
             raise HandoffError(f"token '{comp.tokens}' missing in DesignTokens")
         if not all(s in COMPONENT_STATES for s in comp.states):
             raise HandoffError(f"component '{comp.name}' missing state")

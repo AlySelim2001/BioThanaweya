@@ -6,8 +6,13 @@ import os
 import time
 from typing import Any, Awaitable, Callable
 
-from ...config import settings
-from ...config.validate_settings import Settings
+import sys
+from pathlib import Path
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from config import settings
+from config.validate_settings import Settings
 
 ProviderFactory = Callable[[], Awaitable[str]]
 
@@ -58,7 +63,7 @@ class FallbackGateway:
                 self.fallback_order.append(k)
 
     async def generate(self, call_id: str, prompt_fn: ProviderFactory, *args: Any, **kwargs: Any) -> dict[str, Any]:
-        cfg = settings.models["gateway"]
+        cfg = settings.MODELS["gateway"] if hasattr(settings, "MODELS") else settings.models["gateway"]
         budget = cfg.get("budget", {})
         max_tokens = budget.get("max_tokens_per_call", 4096)
         max_cost = budget.get("max_cost_per_call_usd", 0.005)
@@ -83,20 +88,29 @@ class FallbackGateway:
                 return await asyncio.wait_for(factory(*args, **kwargs), timeout=bound / 1000.0)
 
             g = Gate(f"fallback-{name}")
+            started = time.perf_counter()
             try:
                 result = await bounded(factory=prompt_fn, bound=latency_budget, args=args, kwargs=kwargs)
+                ended = time.perf_counter()
+                duration_ms = round((ended - started) * 1000, 2)
+                g.metrics = {"duration_ms": duration_ms, "success": True}
                 metrics["provider"] = name
                 metrics["success"] = True
                 metrics["fallback_used"] = idx > 0
-                metrics["steps"].append({"provider": name, "success": True, "duration_ms": g.metrics["duration_ms"]})
+                metrics["steps"].append({"provider": name, "success": True, "duration_ms": duration_ms})
                 metrics["cost_usd"] = 0.0
-                metrics["latency_p95_ms"] = g.metrics["duration_ms"]
+                metrics["latency_p95_ms"] = duration_ms
                 metrics["tokens_used"] = 0
                 metrics["usage"] = {"input_tokens": 0, "output_tokens": 0}
                 metrics["metrics"] = g.metrics
+                metrics["result"] = result
+                metrics["text"] = result
                 return metrics
             except Exception as exc:
-                metrics["steps"].append({"provider": name, "success": False, "error": str(exc), "duration_ms": g.metrics["duration_ms"]})
+                ended = time.perf_counter()
+                duration_ms = round((ended - started) * 1000, 2)
+                g.metrics = {"duration_ms": duration_ms, "success": False, "error": str(exc)}
+                metrics["steps"].append({"provider": name, "success": False, "error": str(exc), "duration_ms": duration_ms})
                 continue
 
         metrics["provider"] = "unknown"
@@ -106,7 +120,7 @@ class FallbackGateway:
         raise GatewayError("all_providers_failed", "All AI providers failed. Using deterministic fallback", "network", True)
 
 def create_gateway() -> dict[str, Any]:
-    cfg = settings.models["gateway"]
+    cfg = (settings.MODELS if hasattr(settings, "MODELS") else settings.models)["gateway"]
     fallback = FallbackGateway(cfg.get("providers", {}))
     return {
         "fallback": fallback,
