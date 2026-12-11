@@ -13,13 +13,19 @@
     "audit:quality": "node .freebuff/scripts/evaluate-quality.js",
     "audit:trace": "node .freebuff/scripts/save-trace.js",
     "audit:ab": "node .freebuff/scripts/compare-ab.js",
-    "lint": "eslint . && tsc --noEmit",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "build:web": "vite build",
     "dev": "vite",
     "test": "vitest run --environment jsdom",
     "test:unit": "vitest run --environment jsdom",
     "test:e2e": "playwright test",
     "test:coverage": "vitest run --environment jsdom --coverage",
-    "audit:quality:py": "python3 src/llm_platform/core/verify_settings.py"
+    "audit:quality:py": "python3 src/llm_platform/core/verify_settings.py",
+    "build": "vite build",
+    "build:capacitor": "VITE_CAPACITOR_BUILD=true vite build",
+    "android:sync": "npx cap sync android",
+    "build:mobile": "npm run build:capacitor && npx cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.2",
