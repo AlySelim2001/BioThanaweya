@@ -32,8 +32,8 @@
       "@type": "Organization",
       "name": "Alyselim"
     },
-    "softwareVersion": "1.4.1",
-    "downloadUrl": "https://github.com/AlySelim2001/BioThanaweya/releases/download/v1.4.1/app-debug.apk"
+    "softwareVersion": "1.5.0",
+    "downloadUrl": "https://github.com/AlySelim2001/BioThanaweya/releases/tag/v1.5.0"
   }
   </script>
   <style>
@@ -392,6 +392,34 @@
       .center { text-align: center; }
       .muted { color: var(--muted); }
     }
+  @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .dot { animation: none; }
+      .preview::before { animation: none; }
+      .helix { animation: none; }
+      .btn-primary::after { animation: none; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--neon-cyan);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    body {
+      padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+      padding-block-start: env(safe-area-inset-top, 0px);
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
 <body>
@@ -402,7 +430,7 @@
         <span>BioThanaweya</span>
       </div>
       <div class="hud-badges">
-        <span class="badge hot">BIO-OS v1.4.1</span>
+        <span class="badge hot">BIO-OS v1.5.0</span>
         <span class="badge">3D Biology Engine</span>
         <span class="badge">Automation Ready</span>
       </div>
@@ -423,13 +451,11 @@
           for low-resource mobile devices.
         </p>
         <div class="cta-wrap">
-          <a class="btn btn-primary" href="https://github.com/AlySelim2001/BioThanaweya/releases/download/v1.4.1/app-debug.apk">
-            📥 Download BioThanaweya APK (v1.4.1)
+          <a class="btn btn-primary" href="https://github.com/AlySelim2001/BioThanaweya/releases/tag/v1.5.0">
+            📥 View v1.5.0 Release &amp; Signed Artifacts
           </a>
-          <a class="btn btn-ghost" href="https://github.com/AlySelim2001/BioThanaweya">
-  <a class="btn btn-ghost" href="https://alysselim2001.github.io/BioThanaweya/">GitHub Pages</a>
-            Explore Repository
-          </a>
+          <a class="btn btn-ghost" href="https://github.com/AlySelim2001/BioThanaweya">Explore Repository</a>
+          <a class="btn btn-ghost" href="https://alysselim2001.github.io/BioThanaweya/">GitHub Pages</a>
           <button class="btn btn-primary" id="install-pwa-btn" style="pointer-events: none; opacity: 0.7;">
             📲 Install App
           </button>
@@ -474,6 +500,20 @@
         <div class="card"><div class="icon">🔁</div><h3>FSRS v4.5/v5</h3><p>Modern spaced repetition scheduling for durable long-term retention.</p></div>
         <div class="card"><div class="icon">💾</div><h3>Offline-First PWA</h3><p>IndexedDB storage, auto-snapshots, and 1-click JSON backup/restore.</p></div>
         <div class="card"><div class="icon">📱</div><h3>Low-Resource Ready</h3><p>Memory-guarded server and Termux-optimized runtime under 128MB RAM.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Release Integrity (v1.5.0)</h2>
+      <p class="section-sub">
+        Signed builds are produced only by GitHub Actions on tag <code>v1.5.0</code>.
+        Verify any downloaded artifact against the published <code>SHA256SUMS.txt</code>
+        before installing, and prefer the signed release over debug builds.
+      </p>
+      <div class="dev-panel">
+        <div class="row"><div class="label">Tag</div><div class="value">v1.5.0 (versionCode 120)</div></div>
+        <div class="row"><div class="label">Application ID</div><div class="value">com.biothanaweya.app</div></div>
+        <div class="row"><div class="label">Verify</div><div class="value">sha256sum -c SHA256SUMS.txt</div></div>
       </div>
     </section>
 
