@@ -52,7 +52,7 @@ export const ExamResultAnalytics: FC<ExamResultAnalyticsProps> = ({
   });
 
   return (
-    <div aria-label="?????????? ??????????????" className="max-w-5xl mx-auto space-y-6 animate-in fade-in py-2">
+    <div aria-label="تحليل نتائج الامتحان" className="max-w-5xl mx-auto space-y-6 animate-in fade-in py-2">
       {/* Official Score Certificate Hero Card */}
       <div className="rounded-3xl bg-gradient-to-br from-obsidian-800 via-obsidian-850 to-obsidian-900 border border-slate-700/80 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         {/* Decorative background glow */}

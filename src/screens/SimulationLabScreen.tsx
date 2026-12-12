@@ -47,7 +47,7 @@ export const SimulationLabScreen: React.FC = () => {
   };
 
   return (
-    <div aria-label="?????????? ????????????????" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
+    <div aria-label="مختبر المحاكاة" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
       {/* Screen Header Banner */}
       <div className="bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-slate-800 p-5 rounded-2xl">
         <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider mb-1">
@@ -62,7 +62,7 @@ export const SimulationLabScreen: React.FC = () => {
         </h1>
         <p
           data-testid="simulation-lab-description"
-          className="text-xs md:text-sm text-slate-200> mt-1 max-w-2xl leading-relaxed"
+          className="text-xs md:text-sm text-slate-200 mt-1 max-w-2xl leading-relaxed"
         >
           High-performance, touch-responsive visual simulators for core Egyptian Thanaweya Amma
           biology mechanisms. Test molecular dynamics and master official ministry grading laws.
@@ -94,7 +94,7 @@ export const SimulationLabScreen: React.FC = () => {
               )}
               <div className="flex items-start justify-between">
                 <div
-                  className={`p-2 rounded-xl ${isActive ? 'glass-card text-accent-cyan' : 'bg-slate-800 text-slate-200>'}`}
+                  className={`p-2 rounded-xl ${isActive ? 'glass-card text-accent-cyan' : 'bg-slate-800 text-slate-200'}`}
                 >
                   <Icon className="w-5 h-5" />
                 </div>
@@ -104,7 +104,7 @@ export const SimulationLabScreen: React.FC = () => {
               </div>
               <div className="mt-3">
                 <h3
-                  className={`text-xs md:text-sm font-bold ${isActive ? 'text-slate-100' : 'text-slate-200>'}`}
+                  className={`text-xs md:text-sm font-bold ${isActive ? 'text-slate-100' : 'text-slate-200'}`}
                 >
                   {sim.title}
                 </h3>

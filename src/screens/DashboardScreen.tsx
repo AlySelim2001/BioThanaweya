@@ -59,9 +59,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       case 'Repeat':
         return <Repeat className="w-5 h-5 text-accent-emerald" />;
       case 'Shield':
-        return <Shield className="w-5 h-5 text-slate-200>" />;
+        return <Shield className="w-5 h-5 text-slate-200" />;
       case 'Dna':
-        return <Dna className="w-5 h-5 text-slate-200>" />;
+        return <Dna className="w-5 h-5 text-slate-200" />;
       case 'FlaskConical':
         return <FlaskConical className="w-5 h-5 text-accent-emerald" />;
       default:
@@ -70,7 +70,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   };
 
   return (
-    <div aria-label="?????????? ????????????"
+    <div aria-label="لوحة التحكم"
       data-testid="screen-dashboard"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in duration-300"
       dir={isRtl ? 'rtl' : 'ltr'}
@@ -148,7 +148,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 <p className="text-xs text-accent-cyan/80 font-medium">{t('examHeroSpecs')}</p>
               </div>
             </div>
-            <p className="text-xs md:text-sm text-slate-200> leading-relaxed">{t('examHeroDesc')}</p>
+            <p className="text-xs md:text-sm text-slate-200 leading-relaxed">{t('examHeroDesc')}</p>
           </div>
 
                       <button
@@ -182,7 +182,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
                   ? 'glass-card shadow-sm'
-                  : 'text-slate-300> hover:text-[var(--fg-primary)]'
+                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
               {t('allFilter')}
@@ -192,7 +192,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
                   ? 'glass-card shadow-sm'
-                  : 'text-slate-300> hover:text-[var(--fg-primary)]'
+                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
               {language === 'ar' ? 'الوحدة 1' : 'Unit 1'}
@@ -202,7 +202,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
                   ? 'glass-card shadow-sm'
-                  : 'text-slate-300> hover:text-[var(--fg-primary)]'
+                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
               {language === 'ar' ? 'الوحدة 2' : 'Unit 2'}
@@ -233,7 +233,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                           <Sparkles className="w-4 h-4 text-accent-cyan" />
                         )}
                       </div>
-                      <span className="text-[11px] font-bold text-slate-200> uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-slate-200 uppercase tracking-wider">
                         {topic.unit === 'UNIT_1'
                           ? language === 'ar'
                             ? 'الوحدة الأولى'
@@ -308,13 +308,13 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   </div>
 
                   {/* FSRS Retention Indicator Footer */}
-                  <div className="flex items-center justify-between text-[11px] text-slate-200> pt-1">
+                  <div className="flex items-center justify-between text-[11px] text-slate-200 pt-1">
                     <span className="flex items-center gap-1">
                       <Flame className="w-3 h-3 text-accent-emerald" />
                       {language === 'ar' ? 'الاستقرار التكراري:' : 'FSRS Stability:'}
                     </span>
                     <span
-                      className={`font-bold ${isMastered ? 'text-accent-emerald' : 'text-slate-200>'}`}
+                      className={`font-bold ${isMastered ? 'text-accent-emerald' : 'text-slate-200'}`}
                     >
                       {mastery ? `${mastery.stability.toFixed(1)}d` : '3.0d'}
                     </span>
@@ -336,7 +336,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {language === 'ar' ? 'لوحة Bio-Fabrication / الأتمتة' : 'Bio-Fabrication / Automation HUD'}
             </h2>
           </div>
-          <p className="text-xs text-slate-200>">
+          <p className="text-xs text-slate-200">
             {language === 'ar'
               ? 'مراقبة 3D Biology وحالة الأتمتة (n8n) وFSRS وذاكرة النظام.'
               : '3D Biology, automation (n8n) status, FSRS engine, and system memory telemetry.'}
@@ -358,7 +358,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-200>">
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-200">
             <span>
               {language === 'ar' ? 'المطور:' : 'Developer:'}{' '}
               <span className="text-slate-200 font-bold">Alyselim</span>

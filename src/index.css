@@ -173,9 +173,6 @@ html:not(.dark) .border-bright { border-color: var(--border-bright); }
 html:not(.dark) .text-slate-300 { color: #4A5F78; }
 
 html.dark .text-slate-300 { color: #CBD5E1; }
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-soft), 0 0 0 1px var(--accent-cyan-border);
-  border-radius: var(--radius);
 }
 
 .glass-card-hot {
