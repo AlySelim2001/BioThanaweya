@@ -49,7 +49,21 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --build-cache
+        run: |
+          chmod +x gradlew
+          attempt=1
+          max_attempts=3
+          delay=30
+          until ./gradlew assembleDebug --no-daemon --build-cache; do
+            if [ "$attempt" -ge "$max_attempts" ]; then
+              echo "Gradle assembleDebug failed after $max_attempts attempts"
+              exit 1
+            fi
+            echo "Gradle assembleDebug failed (attempt $attempt/$max_attempts); retrying in ${delay}s..."
+            sleep "$delay"
+            delay=$((delay * 2))
+            attempt=$((attempt + 1))
+          done
 
       - name: Verify APK
         run: |
@@ -125,7 +139,21 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || secrets.KEYSTORE_PASSWORD || secrets.RELEASE_KEYSTORE_PASSWORD || secrets.SIGNING_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || secrets.KEY_ALIAS || secrets.RELEASE_KEY_ALIAS || secrets.SIGNING_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD || secrets.SIGNING_KEY_PASSWORD }}
-        run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease --no-daemon --build-cache
+        run: |
+          chmod +x gradlew
+          attempt=1
+          max_attempts=3
+          delay=30
+          until ./gradlew assembleRelease bundleRelease --no-daemon --build-cache; do
+            if [ "$attempt" -ge "$max_attempts" ]; then
+              echo "Gradle assembleRelease failed after $max_attempts attempts"
+              exit 1
+            fi
+            echo "Gradle assembleRelease failed (attempt $attempt/$max_attempts); retrying in ${delay}s..."
+            sleep "$delay"
+            delay=$((delay * 2))
+            attempt=$((attempt + 1))
+          done
 
       - name: Verify & Checksum
         if: steps.signing.outputs.available == 'true'

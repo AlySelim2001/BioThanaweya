@@ -11,7 +11,7 @@ on:
     - cron: '0 3 * * 1'
 
 concurrency:
-  group: android-e2e-${{ github.ref }}
+  group: android-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -51,7 +51,19 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          attempt=1
+          max_attempts=3
+          delay=30
+          until ./gradlew assembleDebug --no-daemon; do
+            if [ "$attempt" -ge "$max_attempts" ]; then
+              echo "Gradle assembleDebug failed after $max_attempts attempts"
+              exit 1
+            fi
+            echo "Gradle assembleDebug failed (attempt $attempt/$max_attempts); retrying in ${delay}s..."
+            sleep "$delay"
+            delay=$((delay * 2))
+            attempt=$((attempt + 1))
+          done
 
       - name: Enable KVM hardware acceleration
         run: |
