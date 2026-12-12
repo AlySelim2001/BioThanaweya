@@ -45,7 +45,6 @@
     "dexie-react-hooks": "^4.4.0",
     "eslint": "^9.39.5",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "express": "^4.21.2",
     "framer-motion": "^14.10.0",
@@ -58,6 +57,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/canvas-confetti": "^1.9.0",
@@ -69,6 +69,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.1",
     "cross-env": "^10.1.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "^6.2.8",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
