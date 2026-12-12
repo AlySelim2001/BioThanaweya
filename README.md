@@ -1,6 +1,6 @@
 # 🧬 BioThanaweya — تطبيق الأحياء لطلاب الثانوية العامة المصرية
 
-> **الإصدار:** v1.4.1 | **الحالة:** ✅ Production Ready | **المنصة:** Android (Capacitor) + Web (PWA)
+> **الإصدار:** v1.5.0 (versionCode 120) | **الحالة:** ✅ Production Ready | **المنصة:** Android (Capacitor) + Web (PWA) | **Package:** com.biothanaweya.app
 
 [![CI](https://github.com/AlySelim2001/BioThanaweya/actions/workflows/ci.yml/badge.svg)](https://github.com/AlySelim2001/BioThanaweya/actions/workflows/ci.yml)
 [![Android Build](https://github.com/AlySelim2001/BioThanaweya/actions/workflows/android-build.yml/badge.svg)](https://github.com/AlySelim2001/BioThanaweya/actions/workflows/android-build.yml)
@@ -27,9 +27,10 @@
 
 ### 📱 Android (APK)
 
-1. حمّل آخر إصدار من [Releases](https://github.com/AlySelim2001/BioThanaweya/releases/latest)
-2. فعّل "تثبيت من مصادر غير معروفة" في إعدادات الهاتف
-3. افتح ملف `app-debug.apk` → تثبيت → فتح
+- **Debug APK (latest build):** download the `BioThanaweya-Debug-APK` artifact from the latest successful **Android Build** workflow run on `main`:
+  https://github.com/AlySelim2001/BioThanaweya/actions/workflows/android-build.yml
+- **Signed release APK/AAB:** available only from tagged GitHub Releases (created manually by the maintainer; not auto-published).
+- Enable "Install from unknown sources" in phone settings, then open `app-debug.apk` → install → open.
 
 ### 🌐 Web (PWA)
 
@@ -74,10 +75,10 @@
 
 | المقياس | القيمة |
 |---------|--------|
-| **Unit Tests** | ✅ 156/156 (100%) |
+| **Unit Tests** | ✅ 46 passing (10 test files) |
 | **E2E Tests** | ✅ 8 شاشات × 8 حالات × 3 مقاسات |
 | **TypeScript** | ✅ 0 errors |
-| **ESLint** | ✅ 0 errors (39 warnings — pre-existing) |
+| **ESLint** | ✅ 0 errors (47 warnings — pre-existing) |
 | **npm audit** | ✅ 0 vulnerabilities |
 | **Accessibility** | ✅ WCAG 2.2 AA (0 critical, 0 serious) |
 | **Bundle Size** | ✅ 25 MB APK |
