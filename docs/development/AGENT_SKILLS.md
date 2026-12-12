@@ -26,7 +26,6 @@ Execute the following 5 phases systematically, rigorously, and without skipping 
 1. **FSRS Algorithm & Exam Engine:** Implement and integrate the Free Spaced Repetition Scheduler (`src/services/`) and verify precise Egyptian Thanaweya Amma exam scoring logic (`MinistryExamScoringEngine`).
 2. **Interactive DNA Simulation Suite (`src/features/simulations/dna/`):** 
    - `dna.types.ts`: Define strict types for nitrogenous bases (`A, T, C, G, U`) and enzyme states.
-   - `useDnaReplication.ts`: Build the hook managing hydrogen bond breaking and complementary base pairing (`5' to 3'`).
    - `DnaStrandVisualizer.tsx`: Create responsive SVG and Framer Motion animated visualizations wrapped in Error Boundaries.
 
 ---

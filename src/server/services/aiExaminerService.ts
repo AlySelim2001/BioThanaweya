@@ -76,7 +76,14 @@ Evaluate the answer inside <student_submission> strictly according to the criter
     });
 
     const responseText = response.text || '{}';
-    return JSON.parse(responseText);
+    try {
+      return JSON.parse(responseText);
+    } catch {
+      return {
+        fallback: true,
+        message: 'Failed to parse AI examiner response. Fallback to local mark scheme engine.',
+      };
+    }
   },
 
   async generateExplanation(input: ExplainConceptInput) {

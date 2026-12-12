@@ -62,9 +62,23 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  type SpeechRecognitionCtor = new () => {
+    lang: string;
+    continuous: boolean;
+    interimResults: boolean;
+    onstart: (() => void) | null;
+    onend: (() => void) | null;
+    onerror: (() => void) | null;
+    onresult: ((event: unknown) => void) | null;
+    start: () => void;
+  };
+
   const handleToggleVoice = () => {
     const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      (window as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
+        .SpeechRecognition ||
+      (window as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
+        .webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       alert('Speech recognition is not supported in this browser. Please type your answer.');

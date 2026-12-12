@@ -39,11 +39,25 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
   // Speech Recognition state
   const [isListening, setIsListening] = useState(false);
 
+  type SpeechRecognitionCtor = new () => {
+    lang: string;
+    continuous: boolean;
+    interimResults: boolean;
+    onstart: (() => void) | null;
+    onend: (() => void) | null;
+    onerror: (() => void) | null;
+    onresult: ((event: unknown) => void) | null;
+    start: () => void;
+  };
+
   const currentQ = questions[currentIndex] || questions[0];
 
   const handleToggleVoice = () => {
     const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      (window as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
+        .SpeechRecognition ||
+      (window as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
+        .webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       alert('Speech recognition is not supported in this browser. Please type your answer.');
@@ -66,8 +80,8 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({ topicId, onBack,
       recognition.onerror = () => setIsListening(false);
 
       recognition.onresult = (event: unknown) => {
-        const results = event as { results: { length: number; [index: number]: { 0: { 0: { transcript: string } } } } };
-        const transcript = (results as any).results[0][0].transcript;
+        const results = event as { results: { length: number; [index: number]: { [index: number]: { transcript: string } } } };
+        const transcript = results.results[0][0].transcript;
         setStudentAnswer((prev) => (prev ? `${prev} ${transcript}` : transcript));
       };
 
