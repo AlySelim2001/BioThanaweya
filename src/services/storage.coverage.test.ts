@@ -20,10 +20,10 @@ vi.mock('../services/db/backupService', async (importOriginal) => {
     (await importOriginal()) as typeof import('../services/db/backupService')
   return {
     BackupService: {
-      ...actual,
       createAutoSnapshot: vi.fn(async () => null),
       withLock: vi.fn(async (fn: () => Promise<any>) => fn()),
       recoverInterruptedImport: vi.fn(async () => undefined),
+      ...(actual as any),
     },
   }
 })
@@ -46,13 +46,15 @@ describe('StorageService - coverage: methods', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('addXp returns updated profile', () => {
+    const before = StorageService.getProfile().totalXp
     const prof = StorageService.addXp(10)
-    expect(prof.totalXp).toBe(860)
+    expect(prof.totalXp).toBe(before + 10)
   })
 
   it('incrementStreak returns updated profile', () => {
+    const before = StorageService.getProfile().streakDays
     const prof = StorageService.incrementStreak()
-    expect(prof.streakDays).toBe(5)
+    expect(prof.streakDays).toBe(before + 1)
   })
 
   it('getTopicMasteries returns array', () => {
