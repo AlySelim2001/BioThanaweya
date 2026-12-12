@@ -59,7 +59,7 @@ export default {
     // Ignore HTTPS errors for local development
     ignoreHTTPSErrors: true,
     // Base URL for tests - will be overridden in CI
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3000/BioThanaweya/',
     // Viewport size
     viewport: { width: 1920, height: 1080 },
     // Trace timeout
@@ -69,7 +69,7 @@ export default {
   // Start (or reuse) the Vite dev server before running the specs.
   webServer: {
     command: 'npx vite --host 127.0.0.1 --port 3000',
-    url: 'http://127.0.0.1:3000',
+    url: 'http://127.0.0.1:3000/BioThanaweya/',
     reuseExistingServer: true,
     timeout: 120000,
   },

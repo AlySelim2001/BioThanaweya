@@ -171,7 +171,7 @@ export const MinistryExaminerEngine = {
       (text.includes('resting potential') || text.includes('polarization'))
     )
       return true;
-    if (kw.includes('helicase') && (text.includes('unwind') || text.includes('unzip'))) return true;
+    if (kw.includes('helicase') && text.includes('unzip')) return true;
     if (kw.includes('okazaki') && (text.includes('lagging') || text.includes('fragments')))
       return true;
 

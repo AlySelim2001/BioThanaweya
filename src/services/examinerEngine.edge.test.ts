@@ -130,7 +130,7 @@ describe('MinistryExaminerEngine - Edge Cases', () => {
     })
 
     it('detects helicase keyword', () => {
-      expect(MinistryExaminerEngine.isKeywordPresent('text about unwind', 'helicase')).toBe(true)
+      expect(MinistryExaminerEngine.isKeywordPresent('text about unzip', 'helicase')).toBe(true)
     })
 
     it('detects okazaki keyword', () => {
@@ -140,7 +140,7 @@ describe('MinistryExaminerEngine - Edge Cases', () => {
     it('detects multi-word keyword when all words present', () => {
       expect(
         MinistryExaminerEngine.isKeywordPresent('unwind zip', 'helicase')
-      ).toBe(true) // helicase shortcut detects via 'unwind' concept
+      ).toBe(false) // 'unwind' alone no longer triggers helicase shortcut (P1 fix)
     })
 
     it('returns false for non-existent keyword', () => {
