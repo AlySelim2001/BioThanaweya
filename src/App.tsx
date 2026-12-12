@@ -1,5 +1,5 @@
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { Global3DBackground } from './components/ui/Global3DBackground';
 import { SevenAgentsModal } from './components/SevenAgentsModal'
@@ -50,6 +50,10 @@ function MainApp() {
   screenRef.current = currentScreen;
 
   useNativeAppLifecycle(() => {
+    // Close any open modal/drawer before navigating or exiting.
+    if (isAgentsModalOpen) { setIsAgentsModalOpen(false); return; }
+    if (isStorageModalOpen) { setIsStorageModalOpen(false); return; }
+    if (isTextbookModalOpen) { setIsTextbookModalOpen(false); return; }
     if (screenRef.current !== 'dashboard') {
       handleNavigate('dashboard');
     } else if (Capacitor.isNativePlatform()) {
@@ -80,10 +84,35 @@ function MainApp() {
   const { isRtl } = useLanguage();
 
   useEffect(() => {
-    StorageService.init().then(() => {
-      setProfile(StorageService.getProfile());
-      setTopicMasteries(StorageService.getTopicMasteries());
-    });
+    let cancelled = false;
+    StorageService.init()
+      .then(() => {
+        if (cancelled) return;
+        setProfile(StorageService.getProfile());
+        setTopicMasteries(StorageService.getTopicMasteries());
+      })
+      .catch(() => {
+        // Storage init failed; keep in-memory defaults.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Re-hydrate in-memory state after a native pause/resume cycle.
+  useEffect(() => {
+    const handler = () => {
+      StorageService.init()
+        .then(() => {
+          setProfile(StorageService.getProfile());
+          setTopicMasteries(StorageService.getTopicMasteries());
+        })
+        .catch(() => {
+          // Ignore resume rehydration failures.
+        });
+    };
+    window.addEventListener('biothanaweya:resume', handler);
+    return () => window.removeEventListener('biothanaweya:resume', handler);
   }, []);
 
   const handleNavigate = (screen: string, topicId?: string) => {
@@ -135,28 +164,31 @@ function MainApp() {
   };
 
   // Subtle horizontal slide with spring damping & accessibility fallback
-  const screenVariants: Variants = {
-    initial: (direction: number) => ({
-      opacity: 0,
-      x: shouldReduceMotion ? 0 : direction > 0 ? (isRtl ? -32 : 32) : isRtl ? 32 : -32,
-    }),
-    animate: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        x: { type: 'spring' as const, stiffness: 280, damping: 28 },
-        opacity: { duration: 0.22, ease: 'easeOut' as const },
+  const screenVariants: Variants = useMemo(
+    () => ({
+      initial: (direction: number) => ({
+        opacity: 0,
+        x: shouldReduceMotion ? 0 : direction > 0 ? (isRtl ? -32 : 32) : isRtl ? 32 : -32,
+      }),
+      animate: {
+        opacity: 1,
+        x: 0,
+        transition: {
+          x: { type: 'spring' as const, stiffness: 280, damping: 28 },
+          opacity: { duration: 0.22, ease: 'easeOut' as const },
+        },
       },
-    },
-    exit: (direction: number) => ({
-      opacity: 0,
-      x: shouldReduceMotion ? 0 : direction > 0 ? (isRtl ? 24 : -24) : isRtl ? -24 : 24,
-      transition: {
-        x: { type: 'spring' as const, stiffness: 280, damping: 28 },
-        opacity: { duration: 0.16, ease: 'easeIn' as const },
-      },
+      exit: (direction: number) => ({
+        opacity: 0,
+        x: shouldReduceMotion ? 0 : direction > 0 ? (isRtl ? 24 : -24) : isRtl ? -24 : 24,
+        transition: {
+          x: { type: 'spring' as const, stiffness: 280, damping: 28 },
+          opacity: { duration: 0.16, ease: 'easeIn' as const },
+        },
+      }),
     }),
-  };
+    [shouldReduceMotion, isRtl]
+  );
 
   return (
     <div
