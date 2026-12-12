@@ -120,8 +120,8 @@ const persistAsync = async (task: () => Promise<void>) => {
 };
 
 const runBackupLocked = async <T>(fn: () => Promise<T>): Promise<T> => {
-  if (typeof (BackupService as any)?.withLock === 'function') {
-    return (BackupService as any).withLock(fn);
+  if (typeof BackupService.withLock === 'function') {
+    return BackupService.withLock(fn);
   }
   return fn();
 };
@@ -138,8 +138,8 @@ export const StorageService = {
     try {
       if (typeof window === 'undefined') return;
 
-      if (typeof (BackupService as any).recoverInterruptedImport === 'function') {
-        await (BackupService as any).recoverInterruptedImport();
+      if (typeof BackupService.recoverInterruptedImport === 'function') {
+        await BackupService.recoverInterruptedImport();
       }
 
       // 1. Check if IndexedDB has profile

@@ -4,8 +4,6 @@ import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 import { Capacitor } from '@capacitor/core';
 
-const particleCount = 800;
-
 /** A background must never take the app down when WebGL is unavailable. */
 class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -33,8 +31,8 @@ const DnaParticleCloud = ({ animate, count }: { animate: boolean; count: number 
 
     for (let i = 0; i < count; i++) {
       // Create rotating DNA-inspired spiral structure
-      const theta = (i / particleCount) * Math.PI * 2;
-      const radius = 1 + (i / particleCount) * 2;
+      const theta = (i / count) * Math.PI * 2;
+      const radius = 1 + (i / count) * 2;
       // Offset by half the height range so the cloud is centred in the viewport
       const height = (Math.sin(i * 0.3) + 1) * 1.5 - 1.5;
       const mix = (Math.cos(i * 0.2) + 1) / 2; // 0 to 1
