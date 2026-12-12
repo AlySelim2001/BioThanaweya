@@ -29,7 +29,11 @@ export const Navbar: FC<NavbarProps> = ({ currentView, paperTitle, onNavigateHom
         {/* Brand & Logo */}
         <div
           onClick={onNavigateHome}
-          className="flex items-center gap-3 cursor-pointer group select-none"
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigateHome(); } }}
+          role="button"
+          tabIndex={0}
+          aria-label="العودة للصفحة الرئيسية"
+          className="flex items-center gap-3 cursor-pointer group select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cyan)] rounded-lg"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-bioteal/20 via-bioteal/10 to-transparent border border-bioteal/40 flex items-center justify-center text-bioteal shadow-lg shadow-bioteal/10 group-hover:scale-105 transition-transform">
             <Dna className="w-6 h-6 animate-pulse" />
@@ -60,6 +64,8 @@ export const Navbar: FC<NavbarProps> = ({ currentView, paperTitle, onNavigateHom
         {/* Offline Badge & Status */}
         <div className="flex items-center gap-2.5">
           <div
+            role="status"
+            aria-live="polite"
             title={isOnline ? 'متصل بالشبكة (يتم العمل محلياً)' : 'وضع عدم الاتصال نشط 100%'}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-colors ${
               isOnline
