@@ -1,1 +1,2 @@
-4aa5eec179613ce63b2660a852ab72c6e65f48c2d7d1632d480749752c1ca4c3  app-debug.apk
+86417b10f08a88ffa354b3b71d2b8f0b8261320b229ddf94558cbb0e2d0b3139  BioThanaweya-release.aab
+0339ee6731e2c3fbf6d75fb0873b90e2d2bfb50b6f48734f413dc259db2f2db1  BioThanaweya-release.apk

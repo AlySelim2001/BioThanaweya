@@ -1,5 +1,5 @@
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { Global3DBackground } from './components/ui/Global3DBackground';
 import { SevenAgentsModal } from './components/SevenAgentsModal'
@@ -18,6 +18,9 @@ import { StorageService } from './services/storage';
 import { haptics } from './services/haptics';
 import { TopicMastery, WellbeingProfile } from './types';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { useNativeAppLifecycle } from './hooks/useNativeAppLifecycle';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 
 // Hierarchical depth map for direction-aware sliding
 const SCREEN_DEPTH: Record<string, number> = {
@@ -43,6 +46,16 @@ function MainApp() {
   const [isStorageModalOpen, setIsStorageModalOpen] = useState(false);
   const [isTextbookModalOpen, setIsTextbookModalOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const screenRef = useRef(currentScreen);
+  screenRef.current = currentScreen;
+
+  useNativeAppLifecycle(() => {
+    if (screenRef.current !== 'dashboard') {
+      handleNavigate('dashboard');
+    } else if (Capacitor.isNativePlatform()) {
+      void CapApp.exitApp();
+    }
+  });
 
   useEffect(() => {
     const setThemeClass = () => {
