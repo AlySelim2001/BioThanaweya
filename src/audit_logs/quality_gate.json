@@ -1,0 +1,141 @@
+{
+  "verdict": "passed",
+  "satisfied": true,
+  "ok": true,
+  "checks": {
+    "settings_duration_bytes": 8165,
+    "quality_thresholds": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "BioThanaweya Quality Thresholds (Prompt Engineer Roadmap 2026)",
+      "description": "Acceptance threshold for every CI gate: scientific, security, cost_efficiency, regression, and delivery.",
+      "type": "object",
+      "required": [
+        "stability",
+        "accuracy",
+        "latency_p95_ms",
+        "a11y_violations",
+        "contrast_failures",
+        "bundle_mb",
+        "build_failures",
+        "security_issues",
+        "secrets_found",
+        "cost_per_million_tokens_usd",
+        "fallback_rate",
+        "max_regressions"
+      ],
+      "properties": {
+        "stability": {
+          "type": "number",
+          "description": "Normalized model/state stability coefficient (0..1).",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.98
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "Scientific accuracy score (0..1).",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.9
+        },
+        "latency_p95_ms": {
+          "type": "number",
+          "description": "P95 request latency budget in milliseconds.",
+          "minimum": 0,
+          "default": 30000
+        },
+        "a11y_violations": {
+          "type": "number",
+          "description": "Allowed axe-core violations (0 = strict).",
+          "minimum": 0,
+          "default": 0
+        },
+        "contrast_failures": {
+          "type": "number",
+          "description": "Allowed WCAG contrast violations (0 = strict).",
+          "minimum": 0,
+          "default": 0
+        },
+        "bundle_mb": {
+          "type": "number",
+          "description": "Production bundle budget in MB.",
+          "minimum": 0,
+          "default": 2
+        },
+        "build_failures": {
+          "type": "number",
+          "description": "Allowed CI build failures per pipeline run.",
+          "minimum": 0,
+          "default": 0
+        },
+        "security_issues": {
+          "type": "number",
+          "description": "Allowed high/critical security findings.",
+          "minimum": 0,
+          "default": 0
+        },
+        "secrets_found": {
+          "type": "number",
+          "description": "Allowed leaked secrets before failing.",
+          "minimum": 0,
+          "default": 0
+        },
+        "cost_per_million_tokens_usd": {
+          "type": "number",
+          "description": "Cost cap in USD per 1M tokens.",
+          "minimum": 0,
+          "default": 8.0
+        },
+        "fallback_rate": {
+          "type": "number",
+          "description": "Maximum acceptable AI fallback rate.",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.05
+        },
+        "max_regressions": {
+          "type": "number",
+          "description": "Maximum allowed regressions in a run.",
+          "minimum": 0,
+          "default": 0
+        }
+      },
+      "examples": [
+        {
+          "stability": 0.98,
+          "accuracy": 0.9,
+          "latency_p95_ms": 30000,
+          "a11y_violations": 0,
+          "contrast_failures": 0,
+          "bundle_mb": 2,
+          "build_failures": 0,
+          "security_issues": 0,
+          "secrets_found": 0,
+          "cost_per_million_tokens_usd": 8.0,
+          "fallback_rate": 0.05,
+          "max_regressions": 0
+        }
+      ]
+    },
+    "stable_thresholds": 0.98,
+    "contract": {
+      "settings_py": "config/settings.py",
+      "imports": [
+        "os",
+        "pathlib",
+        "typing",
+        "json"
+      ]
+    },
+    "thresholds_ok": true,
+    "settings_py_ok": true,
+    "secret_check_ok": true,
+    "quality_gate_ok": true,
+    "regression_ok": true,
+    "audit_log": true,
+    "tracing": true,
+    "handoff": true,
+    "rag": true,
+    "agents": true
+  }
+}

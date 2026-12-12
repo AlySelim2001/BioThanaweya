@@ -1,0 +1,44 @@
+{
+  "id": "D5",
+  "title": "Agentic System: Permission Matrix & Decision Matrix (M5)",
+  "spec": {
+    "entry": "src/llm_platform/agents/agent.py",
+    "max_steps": 8,
+    "permission_matrix": {
+      "read": [
+        "file",
+        "config",
+        "exams"
+      ],
+      "write": [
+        "exams"
+      ],
+      "network": [
+        "api"
+      ],
+      "admin": []
+    },
+    "decision_matrix": {
+      "rag": {
+        "min_context_score": 0.4,
+        "max_context_score": 0.9
+      },
+      "fine_tune": {
+        "min_training_data_points": 500,
+        "min_improvement_deviation": 0.05
+      },
+      "offline_fallback": {
+        "enabled": true
+      }
+    }
+  },
+  "tests": "Agent.can + Agent.step_in + Agent.decide; save_artifact -> artifacts/deliverables/agent_run.json",
+  "status": "implemented",
+  "verified_contracts": [
+    "Agent",
+    "Agent",
+    "Agent",
+    "Agent"
+  ],
+  "verified": true
+}

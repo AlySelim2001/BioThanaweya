@@ -127,3 +127,8 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 audit-report.json
+
+# Temporary backups and scratch files
+*.bak
+*.tmp
+*.orig

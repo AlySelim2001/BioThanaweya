@@ -119,6 +119,13 @@ const persistAsync = async (task: () => Promise<void>) => {
   }
 };
 
+const runBackupLocked = async <T>(fn: () => Promise<T>): Promise<T> => {
+  if (typeof (BackupService as any)?.withLock === 'function') {
+    return (BackupService as any).withLock(fn);
+  }
+  return fn();
+};
+
 export const StorageService = {
   /**
    * Initializes the storage engine, performs legacy localStorage migration if needed,
@@ -130,6 +137,10 @@ export const StorageService = {
   async init(): Promise<void> {
     try {
       if (typeof window === 'undefined') return;
+
+      if (typeof (BackupService as any).recoverInterruptedImport === 'function') {
+        await (BackupService as any).recoverInterruptedImport();
+      }
 
       // 1. Check if IndexedDB has profile
       const storedProfile = await dbEngine.get<{ id: string; profile: WellbeingProfile }>(
@@ -292,12 +303,14 @@ export const StorageService = {
       memoryExams = legacyExams || [];
 
       // 3. Persist to IndexedDB with validation
-      await Promise.all([
-        dbEngine.put('profile', { id: 'current', profile: memoryProfile }),
-        dbEngine.putMany('cards', memoryCards),
-        dbEngine.putMany('masteries', memoryMasteries),
-        memoryExams.length > 0 ? dbEngine.putMany('exams', memoryExams) : Promise.resolve(),
-      ]);
+      await runBackupLocked(async () => {
+        await Promise.all([
+          dbEngine.put('profile', { id: 'current', profile: memoryProfile }),
+          dbEngine.putMany('cards', memoryCards),
+          dbEngine.putMany('masteries', memoryMasteries),
+          memoryExams.length > 0 ? dbEngine.putMany('exams', memoryExams) : Promise.resolve(),
+        ]);
+      });
 
       // Create initial snapshot after successful migration
       await BackupService.createAutoSnapshot('Database migration & initialization');
@@ -336,8 +349,8 @@ export const StorageService = {
     ]);
 
     if (profileRec?.profile) memoryProfile = profileRec.profile;
-    if (cards.length > 0) memoryCards = cards;
-    if (masteries.length > 0) memoryMasteries = masteries;
+    memoryCards = cards;
+    memoryMasteries = masteries;
     memoryExams = exams;
 
     notifySyncState('synced');
@@ -369,7 +382,9 @@ export const StorageService = {
     } catch {}
 
     persistAsync(async () => {
-      await dbEngine.put('profile', { id: 'current', profile: validatedProfile });
+      await runBackupLocked(async () => {
+        await dbEngine.put('profile', { id: 'current', profile: validatedProfile });
+      });
     });
   },
 
@@ -403,7 +418,9 @@ export const StorageService = {
     } catch {}
 
     persistAsync(async () => {
-      await dbEngine.putMany('masteries', validatedMasteries);
+      await runBackupLocked(async () => {
+        await dbEngine.putMany('masteries', validatedMasteries);
+      });
     });
   },
 
@@ -448,7 +465,9 @@ export const StorageService = {
     } catch {}
 
     persistAsync(async () => {
-      await dbEngine.putMany('cards', validatedCards);
+      await runBackupLocked(async () => {
+        await dbEngine.putMany('cards', validatedCards);
+      });
     });
   },
 
@@ -473,7 +492,9 @@ export const StorageService = {
     } catch {}
 
     persistAsync(async () => {
-      await dbEngine.put('exams', report);
+      await runBackupLocked(async () => {
+        await dbEngine.put('exams', report);
+      });
       await BackupService.createAutoSnapshot(
         `Post-Exam Report: Grade ${report.letterGrade} (${report.percentage}%)`
       );
@@ -488,6 +509,7 @@ export const StorageService = {
    * Performs a clean factory reset of local IndexedDB and localStorage, reseeding default state.
    */
   async resetAll(): Promise<void> {
+    return runBackupLocked(async () => {
     try {
       localStorage.removeItem(LEGACY_PROFILE_KEY);
       localStorage.removeItem(LEGACY_FSRS_CARDS_KEY);
@@ -518,5 +540,6 @@ export const StorageService = {
       console.error('[StorageService] Error during database reset:', err);
       notifySyncState('error');
     }
+    });
   },
 };

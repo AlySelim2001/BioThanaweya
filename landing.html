@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>BioThanaweya • نظام البيولوجيا ثلاثية الأبعاد والآلية البيئية</title>
-  <meta name="description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد وآلية متطورة لطلاب الثانوية العامة المصرية. تحميل ملف APK Android." />
+  <title>BioThanaweya • النسخة النهائية والأخيرة v1.5.0 (versionCode 120)</title>
+  <meta name="description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية. تحميل النسخة النهائية v1.5.0 (versionCode 120) + التحقق عبر SHA256SUMS.txt." />
   <meta name="theme-color" content="#050816" />
-  <link rel="icon" type="image/svg+xml" href="public/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <!-- Open Graph / Facebook -->
   <meta property="og:title" content="BioThanaweya — منظومة البيولوجيا ثلاثية الأبعاد والآلية" />
   <meta property="og:description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://biothanaweya.com" />
-  <meta property="og:image" content="https://biothanaweya.com/public/icon.svg" />
+  <meta property="og:image" content="https://biothanaweya.com/icon.svg" />
   <meta property="og:locale" content="ar_AR" />
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BioThanaweya — منظومة البيولوجيا ثلاثية الأبعاد والآلية" />
   <meta name="twitter:description" content="بيوثانوي: منظومة بيولوجيا ثلاثية الأبعاد والآلية المتطورة لطلاب الثانوية العامة المصرية" />
-  <meta name="twitter:image" content="https://biothanaweya.com/public/icon.svg" />
+  <meta name="twitter:image" content="https://biothanaweya.com/icon.svg" />
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
@@ -32,8 +32,8 @@
       "@type": "Organization",
       "name": "Alyselim"
     },
-    "softwareVersion": "1.4.1",
-    "downloadUrl": "https://github.com/AlySelim2001/BioThanaweya/releases/download/v1.4.1/app-debug.apk"
+    "softwareVersion": "1.5.0",
+    "downloadUrl": "https://github.com/AlySelim2001/BioThanaweya/releases/tag/v1.5.0"
   }
   </script>
   <style>
@@ -392,6 +392,34 @@
       .center { text-align: center; }
       .muted { color: var(--muted); }
     }
+  @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .dot { animation: none; }
+      .preview::before { animation: none; }
+      .helix { animation: none; }
+      .btn-primary::after { animation: none; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--neon-cyan);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    body {
+      padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+      padding-block-start: env(safe-area-inset-top, 0px);
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+    }
   </style>
 </head>
 <body>
@@ -402,7 +430,7 @@
         <span>BioThanaweya</span>
       </div>
       <div class="hud-badges">
-        <span class="badge hot">BIO-OS v1.4.1</span>
+        <span class="badge hot">BIO-OS • النسخة النهائية والأخيرة v1.5.0</span>
         <span class="badge">3D Biology Engine</span>
         <span class="badge">Automation Ready</span>
       </div>
@@ -412,6 +440,7 @@
       <div>
         <div class="status-row">
           <span class="status-pill"><span class="dot"></span> System Online</span>
+          <span class="status-pill">النسخة النهائية والأخيرة • v1.5.0 (versionCode 120)</span>
           <span class="status-pill">Thanaweya Amma • Languages</span>
           <span class="status-pill">Offline-First PWA</span>
         </div>
@@ -422,14 +451,20 @@
           FSRS spaced repetition, and n8n-grade automation workflows — all optimized
           for low-resource mobile devices.
         </p>
+        <p class="lede" lang="ar">
+          هذه هي النسخة النهائية والأخيرة: <strong>v1.5.0 (versionCode 120)</strong>.
+          لا توجد إصدارات أقدم أو متعددة على هذه الصفحة؛ جميع روابط التحميل والتحقق
+          أدناه تخص هذا الإصدار فقط.
+        </p>
         <div class="cta-wrap">
-          <a class="btn btn-primary" href="https://github.com/AlySelim2001/BioThanaweya/releases/download/v1.4.1/app-debug.apk">
-            📥 Download BioThanaweya APK (v1.4.1)
+          <a class="btn btn-primary" href="https://github.com/AlySelim2001/BioThanaweya/releases/tag/v1.5.0">
+            📥 تحميل النسخة النهائية v1.5.0 (APK موقّع)
           </a>
-          <a class="btn btn-ghost" href="https://github.com/AlySelim2001/BioThanaweya">
-  <a class="btn btn-ghost" href="https://alysselim2001.github.io/BioThanaweya/">GitHub Pages</a>
-            Explore Repository
+          <a class="btn btn-ghost" href="#release-integrity">
+            🔐 التحقق من SHA256SUMS.txt
           </a>
+          <a class="btn btn-ghost" href="https://github.com/AlySelim2001/BioThanaweya">Explore Repository</a>
+          <a class="btn btn-ghost" href="https://alysselim2001.github.io/BioThanaweya/">GitHub Pages</a>
           <button class="btn btn-primary" id="install-pwa-btn" style="pointer-events: none; opacity: 0.7;">
             📲 Install App
           </button>
@@ -448,6 +483,26 @@
           <div class="tel"><div class="k">Memory</div><div class="v">&lt;128MB</div></div>
         </div>
       </div>
+    </section>
+
+    <section id="download" aria-labelledby="download-title">
+      <h2 class="section-title" id="download-title">تحميل النسخة النهائية v1.5.0</h2>
+      <p class="section-sub">
+        النسخة النهائية والأخيرة: <strong>v1.5.0 (versionCode 120)</strong> — إصدار Android موقّع
+        (Application ID: <code>com.biothanaweya.app</code>). لا توجد إصدارات متعددة أو أقدم على هذه الصفحة.
+      </p>
+      <div class="cta-wrap">
+        <a class="btn btn-primary" href="https://github.com/AlySelim2001/BioThanaweya/releases/tag/v1.5.0">
+          📥 تحميل APK الموقّع (v1.5.0)
+        </a>
+        <a class="btn btn-ghost" href="#release-integrity">
+          🔐 التحقق من SHA256SUMS.txt
+        </a>
+      </div>
+      <p class="note">
+        البناءات الموقّعة تُنتج فقط عبر GitHub Actions على tag <code>v1.5.0</code>.
+        احفظ ملف <code>SHA256SUMS.txt</code> بجوار APK، ثم نفّذ <code>sha256sum -c SHA256SUMS.txt</code>.
+      </p>
     </section>
 
     <section>
@@ -475,6 +530,24 @@
         <div class="card"><div class="icon">💾</div><h3>Offline-First PWA</h3><p>IndexedDB storage, auto-snapshots, and 1-click JSON backup/restore.</p></div>
         <div class="card"><div class="icon">📱</div><h3>Low-Resource Ready</h3><p>Memory-guarded server and Termux-optimized runtime under 128MB RAM.</p></div>
       </div>
+    </section>
+
+    <section id="release-integrity" aria-labelledby="integrity-title">
+      <h2 class="section-title" id="integrity-title">سلامة الإصدار (v1.5.0 — النسخة النهائية والأخيرة)</h2>
+      <p class="section-sub">
+        البناءات الموقّعة تُنتج فقط عبر GitHub Actions على tag <code>v1.5.0</code>.
+        حمّل <strong>النسخة النهائية v1.5.0 (versionCode 120)</strong>، ثم تحقق من SHA-256
+        مقابل <code>SHA256SUMS.txt</code> قبل التثبيت، وفضّل الإصدار الموقّع على builds debug.
+      </p>
+      <div class="dev-panel">
+        <div class="row"><div class="label">الإصدار</div><div class="value">v1.5.0 (versionCode 120) — النسخة النهائية والأخيرة</div></div>
+        <div class="row"><div class="label">Application ID</div><div class="value">com.biothanaweya.app</div></div>
+        <div class="row"><div class="label">التحقق</div><div class="value">sha256sum -c SHA256SUMS.txt</div></div>
+      </div>
+      <p class="note">
+        لا توجد إصدارات أقدم أو متعددة مذكورة على هذه الصفحة. GitHub Actions هي بيئة البناء
+        (لا تشغيل <code>./gradlew</code> محليًا في Termux).
+      </p>
     </section>
 
     <footer>

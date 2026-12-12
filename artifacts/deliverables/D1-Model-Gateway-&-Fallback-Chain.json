@@ -1,0 +1,31 @@
+{
+  "id": "D1",
+  "title": "Model Gateway & Fallback Chain (M1)",
+  "spec": {
+    "entry": "src/llm_platform/core/gateway.py",
+    "contracts": [
+      "FallbackGateway.generate",
+      "GatewayError",
+      "Gate.run"
+    ],
+    "budgets": {
+      "max_tokens_per_call": 4096,
+      "max_cost_per_call_usd": 0.005,
+      "max_latency_p95_ms": 30000
+    },
+    "providers": [
+      "local",
+      "gemini",
+      "anthropic",
+      "openai"
+    ]
+  },
+  "tests": "pytest/ vitest adapter; unit: 156 existing",
+  "status": "implemented",
+  "verified_contracts": [
+    "FallbackGateway.generate",
+    "GatewayError",
+    "Gate.run"
+  ],
+  "verified": true
+}

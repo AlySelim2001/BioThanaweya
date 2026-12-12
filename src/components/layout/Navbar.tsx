@@ -81,7 +81,7 @@ export const Navbar: FC<NavbarProps> = ({ currentView, paperTitle, onNavigateHom
           </div>
 
           {currentView !== 'selector' && (
-            <button aria-label="???? ??????????????"
+            <button aria-label="القائمة"
               onClick={onNavigateHome}
               className="text-xs font-bold text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-obsidian-800 border border-slate-700 hover:border-slate-600 transition-colors min-h-[44px]"
             >

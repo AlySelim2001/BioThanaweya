@@ -97,7 +97,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
 
   if (isCompleted || queue.length === 0) {
     return (
-      <div aria-label="?????????? ????????????????"
+      <div aria-label="مراجعة FSRS"
         data-testid="screen-fsrs-review"
         className="max-w-2xl mx-auto px-4 py-16 text-center space-y-6 animate-in fade-in duration-300"
       >
@@ -118,7 +118,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
           Reviewed: <strong className="text-teal-400">{reviewedCount} flashcards</strong> • Earned:{' '}
           <strong className="text-amber-400">+{reviewedCount * 15} XP</strong>
         </div>
-        <button aria-label="???? ??????????????"
+        <button aria-label="رجوع"
           data-testid="nav-back"
           onClick={onBack}
           className="px-6 py-2.5 rounded-xl glass-card hover:bg-accent-cyan-border text-white font-bold text-sm transition min-h-[44px]"
@@ -222,7 +222,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
             onClick={() => handleRate(1)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-emerald text-accent-emerald text-xs font-bold transition"
           >
-            <span className="text-sm font-black" aria-label="??????????: ?????????? ??????????">Again</span>
+            <span className="text-sm font-black" aria-label="تقييم: مرة أخرى">Again</span>
             <span className="text-[10px] text-rose-300/80">Forgot</span>
           </button>
 
@@ -231,7 +231,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
             onClick={() => handleRate(2)}
             className="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl glass-card border border-accent-emerald-border hover:bg-accent-emerald text-amber-300 text-xs font-bold transition"
           >
-            <span className="text-sm font-black" aria-label="??????????: ??????">Hard</span>
+            <span className="text-sm font-black" aria-label="تقييم: صعب">Hard</span>
             <span className="text-[10px] text-amber-300/80">Struggled</span>
           </button>
 

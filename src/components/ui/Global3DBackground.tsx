@@ -89,6 +89,12 @@ export const Global3DBackground = () => {
     <WebGLBoundary>
       <Canvas
         aria-hidden="true"
+        onCreated={({ gl }) => {
+          const canvas = gl.domElement;
+          canvas.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault();
+          }, false);
+        }}
         style={{
           position: 'fixed',
           top: 0,

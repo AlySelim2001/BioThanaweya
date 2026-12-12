@@ -1,0 +1,28 @@
+{
+  "id": "D2",
+  "title": "Prompt Patterns + Semantic Search / Vector RAG (M2)",
+  "spec": {
+    "entry": "src/llm_platform/rag/rag.py",
+    "patterns": [
+      "zero_shot",
+      "few_shot",
+      "cot",
+      "react"
+    ],
+    "vector_store": {
+      "file": "data/vectors/nodes.jsonl",
+      "top_k": 5,
+      "score_threshold": 0.55
+    },
+    "groundedness": "citation + evidence required; reject otherwise"
+  },
+  "tests": "rag.py + eval adapter",
+  "status": "implemented",
+  "verified_contracts": [
+    "VectorStore",
+    "VectorStore",
+    "build_prompt",
+    "groundness_check"
+  ],
+  "verified": true
+}

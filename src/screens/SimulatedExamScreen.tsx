@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   Clock,
@@ -37,6 +37,9 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
   // Speech Recognition state
   const [isListening, setIsListening] = useState(false);
 
+  // Keep the latest submit handler available to the timer without re-running the effect.
+  const submitExamRef = useRef<() => void>(() => {});
+
   // Timer Countdown
   useEffect(() => {
     if (isSubmitted) return;
@@ -44,7 +47,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          handleSubmitExam();
+          submitExamRef.current();
           return 0;
         }
         return prev - 1;
@@ -220,9 +223,11 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
     }
   };
 
+  submitExamRef.current = handleSubmitExam;
+
   if (isSubmitted && examReport) {
     return (
-      <div role="timer" aria-label="???????? ????????????????"
+      <div role="timer" aria-label="الامتحان التجريبي"
         data-testid="screen-simulated-exam"
         className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
       >
@@ -238,7 +243,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             <h1 data-testid="exam-score" className="text-3xl font-black text-white mt-2">
               Grade: {examReport.letterGrade} ({examReport.percentage}%)
             </h1>
-            <p className="text-xs text-slate-200> mt-1">
+            <p className="text-xs text-slate-200 mt-1">
               Total Score: {examReport.totalScore} / {examReport.maxScore} Marks • Time Spent:{' '}
               {formatTime(examReport.timeSpentSeconds)}
             </p>
@@ -269,7 +274,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
               }`}
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-200>">
+                <span className="font-bold text-slate-200">
                   Item #{idx + 1} ({sub.question.type})
                 </span>
                 <span className="font-mono font-bold text-white px-2 py-0.5 rounded bg-slate-800">
@@ -280,7 +285,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
               <p className="text-xs font-bold text-white">{sub.question.question}</p>
 
               <div className="p-3 rounded-xl bg-slate-950 text-xs space-y-1">
-                <span className="text-slate-200> font-semibold">Your Answer:</span>
+                <span className="text-slate-200 font-semibold">Your Answer:</span>
                 <p className="text-slate-200">{sub.studentAnswer}</p>
               </div>
 
@@ -289,7 +294,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
                 <p className="text-slate-200">{sub.modelAnswer}</p>
               </div>
 
-              <p className="text-xs text-slate-200> whitespace-pre-line leading-relaxed">
+              <p className="text-xs text-slate-200 whitespace-pre-line leading-relaxed">
                 {sub.feedback}
               </p>
             </div>
@@ -313,13 +318,13 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
           <button
             data-testid="nav-back"
             onClick={onBack}
-            className="p-1.5 rounded-lg text-slate-200> hover:text-white transition min-h-[44px]"
+            className="p-1.5 rounded-lg text-slate-200 hover:text-white transition min-h-[44px]"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
             <h1 className="text-sm font-bold text-white">Egyptian Ministry Biology Simulation</h1>
-            <p className="text-[11px] text-slate-200>">
+            <p className="text-[11px] text-slate-200">
               Answered: {answeredCount} / {questions.length} Items
             </p>
           </div>
@@ -356,7 +361,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
                   ? 'glass-card text-white ring-2 ring-accent-cyan-border'
                   : isAnswered
                     ? 'glass-card text-accent-cyan border border-accent-cyan-border'
-                    : 'bg-slate-800 text-slate-200> hover:text-white'
+                    : 'bg-slate-800 text-slate-200 hover:text-white'
               }`}
             >
               {idx + 1}
@@ -380,7 +385,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg border transition ${
               flagged[currentIndex]
                 ? 'glass-card text-accent-emerald border border-accent-emerald-border'
-                : 'bg-slate-800 text-slate-200> border-slate-700 hover:text-white'
+                : 'bg-slate-800 text-slate-200 border-slate-700 hover:text-white'
             }`}
           >
             <Flag className="w-3.5 h-3.5" />
@@ -403,7 +408,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
                 className={`w-full p-3.5 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between ${
                   selectedOptions[currentIndex] === optIdx
                     ? 'glass-card border border-accent-cyan-border text-white'
-                    : 'bg-slate-800/40 backdrop-blur-md border border-white/10 shadow-xl text-slate-200> hover:bg-slate-800'
+                    : 'bg-slate-800/40 backdrop-blur-md border border-white/10 shadow-xl text-slate-200 hover:bg-slate-800'
                 }`}
               >
                 <span>{opt}</span>
@@ -418,7 +423,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
         {/* Free-Response with Voice Input */}
         {currentQ.type !== 'MCQ' && (
           <div className="space-y-2 pt-2">
-            <div className="flex items-center justify-between text-xs text-slate-200>">
+            <div className="flex items-center justify-between text-xs text-slate-200">
               <label>Your Examination Answer:</label>
               <button
                 type="button"
@@ -459,7 +464,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
             data-testid="exam-prev"
             onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
             disabled={currentIndex === 0}
-            className="flex items-center gap-1 px-4 py-2 rounded-xl bg-slate-800 text-slate-200> disabled:opacity-40 text-xs font-bold hover:text-white transition"
+            className="flex items-center gap-1 px-4 py-2 rounded-xl bg-slate-800 text-slate-200 disabled:opacity-40 text-xs font-bold hover:text-white transition"
           >
             <ChevronLeft className="w-4 h-4" />
             Previous
