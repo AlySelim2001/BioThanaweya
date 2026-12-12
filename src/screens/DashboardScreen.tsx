@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Activity,
   BookOpen,
@@ -45,10 +45,14 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const [selectedUnit, setSelectedUnit] = useState<UnitCategory | 'ALL'>('ALL');
   const { language, isRtl, t } = useLanguage();
 
-  const filteredTopics = SUB_TOPICS.filter((tItem) => {
-    if (selectedUnit === 'ALL') return true;
-    return tItem.unit === selectedUnit;
-  });
+  const filteredTopics = useMemo(
+    () =>
+      SUB_TOPICS.filter((tItem) => {
+        if (selectedUnit === 'ALL') return true;
+        return tItem.unit === selectedUnit;
+      }),
+    [selectedUnit]
+  );
 
   const getChapterIcon = (iconName: string) => {
     switch (iconName) {

@@ -18,6 +18,13 @@ export function useNativeAppLifecycle(onBack: () => void) {
 
     let cancelled = false;
     const handles: { remove: () => Promise<void> }[] = [];
+    const lastResumeRef = { current: 0 };
+    const dispatchResume = () => {
+      const now = Date.now();
+      if (now - lastResumeRef.current < 500) return;
+      lastResumeRef.current = now;
+      try { window.dispatchEvent(new Event('biothanaweya:resume')); } catch { /* noop */ }
+    };
 
     (async () => {
       try {
@@ -39,14 +46,14 @@ export function useNativeAppLifecycle(onBack: () => void) {
 
         const resumeHandle = await App.addListener('resume', () => {
           // Re-hydrate in-memory caches after resume (best-effort).
-          try { window.dispatchEvent(new Event('biothanaweya:resume')); } catch { /* noop */ }
+          dispatchResume();
         });
         if (cancelled) { await resumeHandle.remove(); return; }
         handles.push(resumeHandle);
 
         const stateHandle = await App.addListener('appStateChange', ({ isActive }) => {
           if (isActive) {
-            try { window.dispatchEvent(new Event('biothanaweya:resume')); } catch { /* noop */ }
+            dispatchResume();
           }
         });
         if (cancelled) { await stateHandle.remove(); return; }

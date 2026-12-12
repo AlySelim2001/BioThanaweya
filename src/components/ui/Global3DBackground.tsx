@@ -1,4 +1,4 @@
-import { Component, useMemo, useRef, type ReactNode } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
@@ -20,18 +20,18 @@ class WebGLBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 /** Neon DNA-style particle cloud */
-const DnaParticleCloud = ({ animate }: { animate: boolean }) => {
+const DnaParticleCloud = ({ animate, count }: { animate: boolean; count: number }) => {
   const groupRef = useRef<THREE.Group>(null);
 
   const { positions, colors } = useMemo(() => {
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
 
     const cyan = new THREE.Color(0x06b6d4);
     const emerald = new THREE.Color(0x10b981);
     const mixedColor = new THREE.Color();
 
-    for (let i = 0; i < particleCount; i++) {
+    for (let i = 0; i < count; i++) {
       // Create rotating DNA-inspired spiral structure
       const theta = (i / particleCount) * Math.PI * 2;
       const radius = 1 + (i / particleCount) * 2;
@@ -52,7 +52,7 @@ const DnaParticleCloud = ({ animate }: { animate: boolean }) => {
     }
 
     return { positions, colors };
-  }, []);
+  }, [count]);
 
   useFrame((_, delta) => {
     if (animate && groupRef.current) {
@@ -83,7 +83,30 @@ const DnaParticleCloud = ({ animate }: { animate: boolean }) => {
 
 export const Global3DBackground = () => {
   const reduceMotion = useReducedMotion();
+  const [isVisible, setIsVisible] = useState(
+    typeof document === 'undefined' ? true : document.visibilityState === 'visible'
+  );
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const handler = () => setIsVisible(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', handler);
+    return () => document.removeEventListener('visibilitychange', handler);
+  }, []);
+
   if (Capacitor.isNativePlatform()) return null;
+
+  // Scope the particle budget to the viewport so low-power / small screens
+  // do less GPU work. Native shells already return null above.
+  const isSmallViewport =
+    typeof window !== 'undefined' && window.innerWidth < 768;
+  const particleBudget = isSmallViewport ? 320 : 800;
+
+  const frameloop = !isVisible
+    ? 'never'
+    : reduceMotion
+      ? 'demand'
+      : 'always';
 
   return (
     <WebGLBoundary>
@@ -106,11 +129,11 @@ export const Global3DBackground = () => {
         }}
         dpr={[1, 1.5]}
         gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
-        frameloop={reduceMotion ? 'demand' : 'always'}
+        frameloop={frameloop}
         shadows={false}
         camera={{ position: [0, 0, 6], fov: 60 }}
       >
-        <DnaParticleCloud animate={!reduceMotion} />
+        <DnaParticleCloud animate={isVisible && !reduceMotion} count={particleBudget} />
       </Canvas>
     </WebGLBoundary>
   );
