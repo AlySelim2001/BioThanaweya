@@ -180,8 +180,12 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
       {/* 3D Flip Flashcard */}
       <div
         data-testid="flashcard"
+        role="button"
+        tabIndex={0}
+        aria-label={isFlipped ? 'البطاقة مقلوبة، اضغط للعودة للسؤال' : 'اضغط لقلب البطاقة وعرض الإجابة'}
         onClick={() => setIsFlipped(!isFlipped)}
-        className="relative min-h-[260px] rounded-3xl border border-slate-700 bg-gradient-to-b from-slate-900 to-[#0A1128] p-8 flex flex-col justify-between cursor-pointer hover:border-cyan-500/50 shadow-2xl transition group"
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsFlipped(!isFlipped); } }}
+        className="relative min-h-[260px] rounded-3xl border border-slate-700 bg-gradient-to-b from-slate-900 to-[#0A1128] p-8 flex flex-col justify-between cursor-pointer hover:border-cyan-500/50 shadow-2xl transition group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cyan)]"
       >
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">

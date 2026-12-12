@@ -176,8 +176,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
           </div>
 
           {/* Unit Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl glass-card border border-accent-cyan-border text-xs font-bold self-start sm:self-auto">
+          <div role="tablist" aria-label="تصفية الوحدات" className="flex items-center gap-1.5 p-1 rounded-2xl glass-card border border-accent-cyan-border text-xs font-bold self-start sm:self-auto">
             <button
+              role="tab"
+              aria-selected={selectedUnit === 'ALL'}
               onClick={() => setSelectedUnit('ALL')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
@@ -188,6 +190,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {t('allFilter')}
             </button>
             <button
+              role="tab"
+              aria-selected={selectedUnit === 'UNIT_1'}
               onClick={() => setSelectedUnit('UNIT_1')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
@@ -198,6 +202,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               {language === 'ar' ? 'الوحدة 1' : 'Unit 1'}
             </button>
             <button
+              role="tab"
+              aria-selected={selectedUnit === 'UNIT_2'}
               onClick={() => setSelectedUnit('UNIT_2')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
