@@ -9,7 +9,6 @@
 
 ---
 
-
 ## 🎯 ما هو BioThanaweya؟
 
 تطبيق تعليمي **يعمل بدون إنترنت** لمادة الأحياء للصف الثالث الثانوي المصري، مبني على:
@@ -22,15 +21,26 @@
 
 ---
 
+## 🏗️ معمارية 2027 والهدف النشط
+
+- **الهدف النشط (الجوّال):** Capacitor / Android في `android/`، الحزمة `com.biothanaweya.app`، `versionCode: 120`.
+- **الويب/RTL:** React 19 + TypeScript + Vite مع دعم RTL للعربية.
+- **البيانات:** Dexie (IndexedDB) لحفظ التقدم والبطاقات، و `ts-fsrs` لجدولة المراجعة.
+- **التوافق (Backward Compatibility):** الميزات التعليمية (الحسابات، الفخاخ، مسار المراجعة) تعمل جنباً إلى جنب مع IndexedDB و `ts-fsrs` **بدون تغيير مخططات** البيانات.
+- **المسارات المجمدة (Frozen):** `mobile/` و `archive/flutter/` غير نشطة ولا تُعدَّل.
+- **الوسوم (Tags) غير قابلة للتغيير:** `v1.1.5`–`v1.1.8` و `v1.5.0`.
+- **لا تُنشر إصدارات تلقائياً:** GitHub Releases تُنشأ يدوياً من tags بعد التحقق.
+
+---
 
 ## 📥 التحميل والتثبيت
 
 ### 📱 Android (APK)
 
-- **Debug APK (latest build):** download the `BioThanaweya-Debug-APK` artifact from the latest successful **Android Build** workflow run on `main`:
+- **Debug APK (latest build):** نزّل أداة `BioThanaweya-Debug-APK` من آخر تشغيل ناجح لسير عمل **Android Build** على `main`:
   https://github.com/AlySelim2001/BioThanaweya/actions/workflows/android-build.yml
-- **Signed release APK/AAB:** available only from tagged GitHub Releases (created manually by the maintainer; not auto-published).
-- Enable "Install from unknown sources" in phone settings, then open `app-debug.apk` → install → open.
+- **Signed release APK/AAB:** متاح فقط من GitHub Releases المُوسومة (تُنشأ يدوياً من قبل المشرف؛ لا تُنشر تلقائياً).
+- فعّل "التثبيت من مصادر غير معروفة" في إعدادات الهاتف، ثم افتح `app-debug.apk` → تثبيت → فتح.
 
 ### 🌐 Web (PWA)
 
@@ -39,6 +49,34 @@
 
 ---
 
+## 🔁 تدفق CI/CD و APK للتصحيح (Debug APK)
+
+- APK للتصحيح (Debug APK) يُبنى **حصرياً عبر GitHub Actions** على `main`.
+- **لا تُشغَّل `./gradlew` محلياً** داخل Termux أو على الجهاز.
+- سير عمل `android-build.yml` (job `build-debug`) ي performs: typecheck، بناء أصول Capacitor، sync، puis `./gradlew assembleDebug` داخل CI فقط، puis رفع أداة `BioThanaweya-Debug-APK`.
+- الـ Debug APK مخصص لـ QA على الأجهزة الفعلية (WebView/RTL/A11y/الأداء) قبل أي إصدار موقّع.
+
+---
+
+## ✅ التحقق من SHA256SUMS.txt
+
+للـ releases الموقّعة، تُولَّد ملفات `SHA256SUMS.txt` داخل أداة `BioThanaweya-Release` (APK/AAB). للتحقق قبل التثبيت:
+
+```bash
+# داخل مجلد الملفات المحمّلة
+sha256sum -c SHA256SUMS.txt
+```
+
+أو مقارنة يدوية:
+
+```bash
+sha256sum BioThanaweya-release.apk
+# قارن الناتج مع القيمة في SHA256SUMS.txt
+```
+
+إذا لم تتطابق القيم، **لا تُثبِّت** الملف وبلّغ عن المشكلة.
+
+---
 
 ## ✨ الميزات الرئيسية
 
@@ -55,7 +93,6 @@
 
 ---
 
-
 ## 🛠️ التقنيات المستخدمة
 
 - **Frontend:** React 19 + TypeScript 5.7 + Vite 6
@@ -70,21 +107,17 @@
 
 ---
 
-
 ## 📊 حالة الجودة
 
 | المقياس | القيمة |
 |---------|--------|
-| **Unit Tests** | ✅ 46 passing (10 test files) |
-| **E2E Tests** | ✅ 8 شاشات × 8 حالات × 3 مقاسات |
+| **Unit Tests** | ✅ 211 passing (24 test files) |
 | **TypeScript** | ✅ 0 errors |
 | **ESLint** | ✅ 0 errors (47 warnings — pre-existing) |
-| **npm audit** | ✅ 0 vulnerabilities |
 | **Accessibility** | ✅ WCAG 2.2 AA (0 critical, 0 serious) |
 | **Bundle Size** | ✅ 25 MB APK |
 
 ---
-
 
 ## 🚀 التطوير المحلي
 
@@ -102,23 +135,21 @@ npm run dev
 # 4. بناء Web
 npm run build:web
 
-# 5. بناء Capacitor
+# 5. بناء أصول Capacitor (بدون Gradle)
 npm run build:capacitor
 npx cap sync android
 
-# 6. بناء APK
-cd android && ./gradlew assembleDebug
+# ملاحظة: بناء APK (Gradle) يتم فقط عبر GitHub Actions، وليس محلياً.
 ```
 
 ---
-
 
 ## 📂 هيكل المشروع
 
 ```
 BioThanaweya/
 ├── src/
-│   ├── screens/          # 8 شاشات رئيسية
+│   ├── screens/          # 11 شاشات رئيسية
 │   ├── services/         # FSRS, Calculators, Examiner, Storage
 │   ├── components/       # UI Components
 │   ├── context/          # React Contexts
@@ -130,8 +161,6 @@ BioThanaweya/
 ├── docs/
 │   └── audit/            # Phase 11-12 audit reports
 ├── scripts/
-│   ├── ci/               # CI scripts
-│   └── analysis/         # APK/Bundle/WSOD analysis
 ├── .github/workflows/    # 5 CI/CD workflows
 ├── android/              # Capacitor Android project
 ├── dist/                 # Production build (gitignored)
@@ -140,33 +169,40 @@ BioThanaweya/
 
 ---
 
-
 ## 🔒 الأمان والخصوصية
 
 - ✅ لا بيانات تُرسل لأي خادم خارجي (Offline-First)
 - ✅ جميع البيانات محفوظة محلياً في IndexedDB
 - ✅ لا توجد مفاتيح API مكشوفة في العميل
-- ✅ Dependabot محصّن ضد ترقيات TypeScript غير المتوافقة
 - ✅ Security Scan آلي على كل push
 - ✅ سير عمل CI/CD بامتيازات دنيا (least-privilege `permissions`, `persist-credentials: false`, concurrency groups معزولة)
 - ✅ لا تُنشر إصدارات GitHub تلقائياً؛ إصدارات موقّعة تُنشأ يدوياً من tags
 
 ---
 
+## 🛡️ ضمانات عدم التغيير (Guardrails)
 
-## 🤝 المساهمة
-
-انظر [CONTRIBUTING.md](CONTRIBUTING.md) لقواعد المساهمة.
+- **الهدف النشط (الجوّال):** Capacitor/Android (`android/`, `com.biothanaweya.app`, `versionCode: 120`) فقط.
+- **مسارات مجمدة (Frozen):** لا تُعدَّل `mobile/` أو `archive/flutter/`.
+- **وسوم غير قابلة للتغيير:** `v1.1.5`–`v1.1.8` و `v1.5.0` (لا إعادة كتابة/حذف/force-push).
+- **لا إصدارات تلقائية:** GitHub Release لا يُنشر/يُنشأ تلقائياً.
+- **لا Gradle محلي:** `./gradlew` يُشغَّل فقط في GitHub Actions.
+- **مخططات البيانات:** IndexedDB و `ts-fsrs` لا تتغير دون خطة ترحيل (migration) ومراجعة.
+- **الأسرار:** لا مفاتيح/رموز/كلمات مرور/keystores في الكود أو السجلات.
 
 ---
 
+## 🤝 المساهمة
+
+انظر [CONTRIBUTING.md](CONTRIBUTING.md) لقواعد المساهمة و [SECURITY.md](SECURITY.md) لسياسة الأمان.
+
+---
 
 ## 📄 الترخيص
 
 MIT License — انظر [LICENSE](LICENSE).
 
 ---
-
 
 ## 🇪🇬 صُنع بحب لطلاب الثانوية العامة المصرية
 
