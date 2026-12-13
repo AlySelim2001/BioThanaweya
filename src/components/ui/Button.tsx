@@ -12,29 +12,26 @@ const buttonBaseClasses = `
   px-5
   py-3
   font-semibold
-  focus-visible:ring-2
-  focus-visible:ring-offset-2
   min-h-[44px]
   transition
   active:scale-95
   disabled:opacity-50
   disabled:pointer-events-none
+  focus-visible:outline
+  focus-visible:outline-2
+  focus-visible:outline-offset-2
+  focus-visible:outline-[var(--accent-cyan)]
 `;
 
 const buttonVariantClasses = {
   primary:
-    'bg-accent text-on-accent hover:bg-accent/90',
+    'bg-[var(--accent-cyan)] text-[var(--bg-primary)] hover:opacity-90 active:opacity-80',
   secondary:
-    'bg-surface text-foreground border border-border hover:bg-surface/80',
-  ghost: 'bg-transparent text-foreground hover:bg-accent/10',
-  danger: 'bg-danger text-white hover:bg-danger/90',
-};
-
-const variantBorderClasses = {
-  primary: '',
-  secondary: 'border',
-  ghost: '',
-  danger: '',
+    'bg-[var(--bg-secondary)] text-[var(--fg-primary)] border border-[var(--border-bright)] hover:bg-[var(--bg-tertiary)]',
+  ghost:
+    'bg-transparent text-[var(--fg-primary)] hover:bg-[var(--accent-cyan-dim)]',
+  danger:
+    'bg-red-600 text-white hover:bg-red-500 active:bg-red-700',
 };
 
 export const Button = ({
@@ -45,14 +42,14 @@ export const Button = ({
   onClick,
   ...props
 }: ButtonProps) => {
-  const sizeClasses = size === 'sm'
-    ? 'px-3 py-2 text-sm rounded-lg'
-    : size === 'lg'
-    ? 'px-6 py-4 text-lg rounded-2xl'
-    : 'px-5 py-3';
+  const sizeClasses =
+    size === 'sm'
+      ? 'px-3 py-2 text-sm rounded-lg'
+      : size === 'lg'
+      ? 'px-6 py-4 text-lg rounded-2xl'
+      : 'px-5 py-3';
 
   const variantClass = buttonVariantClasses[variant as ButtonVariant];
-  const borderClass = variantBorderClasses[variant as ButtonVariant];
 
   return (
     <button
@@ -60,8 +57,7 @@ export const Button = ({
         ${buttonBaseClasses}
         ${sizeClasses}
         ${variantClass}
-        ${borderClass}
-        ${className}
+        ${className ?? ''}
       `}
       onClick={onClick}
       {...props}

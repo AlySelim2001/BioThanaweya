@@ -51,7 +51,14 @@ function MainApp() {
   const [isAgentsModalOpen, setIsAgentsModalOpen] = useState(false);
   const [isStorageModalOpen, setIsStorageModalOpen] = useState(false);
   const [isTextbookModalOpen, setIsTextbookModalOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      const stored = window.localStorage.getItem('biothanaweya-theme');
+      return stored === 'dark' || stored === 'light' ? stored : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const screenRef = useRef(currentScreen);
   screenRef.current = currentScreen;
 
@@ -76,6 +83,11 @@ function MainApp() {
       }
     };
     setThemeClass();
+    try {
+      window.localStorage.setItem('biothanaweya-theme', theme);
+    } catch {
+      // Ignore storage write failures.
+    }
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'theme') {
         setTheme(e.newValue as 'light' | 'dark');
@@ -211,7 +223,7 @@ function MainApp() {
 
   return (
     <div
-      className="min-h-screen bg-[#0B132B] text-slate-100 flex flex-col font-sans transition-all duration-200"
+      className="min-h-screen bg-[var(--bg-primary)] text-[var(--fg-primary)] flex flex-col font-sans transition-all duration-200"
       style={{ isolation: 'isolate' }}
     >
       <Global3DBackground />
@@ -224,7 +236,7 @@ function MainApp() {
             initial="initial"
             animate="animate"
             exit="exit"
-            className="w-full bg-slate-800/40 backdrop-blur-md border border-white/10 shadow-xl"
+            className="w-full bg-[var(--bg-secondary)]/70 border border-[var(--border-subtle)] shadow-xl"
           >
             {currentScreen === 'dashboard' && (
               <DashboardScreen

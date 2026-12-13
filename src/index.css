@@ -86,10 +86,10 @@
     --accent-teal-dim: rgba(160, 240, 232, 0.14);
     --accent-teal-border: rgba(160, 240, 232, 0.35);
 
-    /* Refined glass panels - translucent with improved readability */
-    --glass-light: rgba(255, 255, 255, 0.1);
-    --glass-medium: rgba(255, 255, 255, 0.2);
-    --glass-strong: rgba(255, 255, 255, 0.3);
+    /* Opaque glass panels for Android WebView readability (no backdrop blur) */
+    --glass-light: rgba(15, 26, 58, 0.88);
+    --glass-medium: rgba(15, 26, 58, 0.94);
+    --glass-strong: rgba(15, 26, 58, 0.98);
 
     /* Borders and shadows */
     --border-subtle: rgba(255, 255, 255, 0.1);
@@ -308,6 +308,15 @@ html.android-webview .btn-teal {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background: var(--glass-light);
+}
+
+/* Touch devices: avoid sticky hover transforms/flashes */
+@media (hover: none) {
+  .btn-glass:hover,
+  .btn-emerald:hover,
+  .btn-teal:hover {
+    transform: none;
+  }
 }
 
 /* ==========================================================================
