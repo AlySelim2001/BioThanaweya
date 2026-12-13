@@ -11,6 +11,7 @@ import { TopicDetailScreen } from './screens/TopicDetailScreen';
 import { PracticeScreen } from './screens/PracticeScreen';
 import { FormulaLabScreen } from './screens/FormulaLabScreen';
 import { BiologyCalculatorsScreen } from './screens/BiologyCalculatorsScreen';
+import { SpatialHudScreen } from './screens/SpatialHudScreen';
 import { ExamTrapsScreen } from './screens/ExamTrapsScreen';
 import { RevisionPathScreen } from './screens/RevisionPathScreen';
 import { SimulationLabScreen } from './screens/SimulationLabScreen';
@@ -31,6 +32,7 @@ const SCREEN_DEPTH: Record<string, number> = {
   simulations: 1,
   formula_lab: 1,
   biology_calculators: 1,
+  spatial_hud: 1,
   exam_traps: 1,
   revision_path: 1,
   fsrs: 1,
@@ -245,6 +247,7 @@ function MainApp() {
                 onNavigateToFsrs={(tId) => handleNavigate('fsrs', tId)}
                 onNavigateToFormulaLab={() => handleNavigate('formula_lab')}
                 onNavigateToBiologyCalculators={() => handleNavigate('biology_calculators')}
+                onNavigateToSpatialHud={() => handleNavigate('spatial_hud')}
                 onNavigateToExamTraps={() => handleNavigate('exam_traps')}
                 onNavigateToRevisionPath={() => handleNavigate('revision_path')}
                 onNavigateToSimulatedExam={() => handleNavigate('simulated_exam')}
@@ -262,6 +265,10 @@ function MainApp() {
 
             {currentScreen === 'biology_calculators' && (
               <BiologyCalculatorsScreen onBack={() => handleNavigate('dashboard')} />
+            )}
+
+            {currentScreen === 'spatial_hud' && (
+              <SpatialHudScreen onBack={() => handleNavigate('dashboard')} />
             )}
 
             {currentScreen === 'exam_traps' && (

@@ -28,6 +28,7 @@ interface DashboardScreenProps {
   onNavigateToFsrs: (topicId?: string) => void;
   onNavigateToFormulaLab: () => void;
   onNavigateToBiologyCalculators: () => void;
+  onNavigateToSpatialHud?: () => void;
   onNavigateToExamTraps: () => void;
   onNavigateToRevisionPath: () => void;
   onNavigateToSimulatedExam: () => void;
@@ -42,6 +43,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onNavigateToFsrs,
   onNavigateToFormulaLab,
   onNavigateToBiologyCalculators,
+  onNavigateToSpatialHud,
   onNavigateToExamTraps,
   onNavigateToRevisionPath,
   onNavigateToSimulatedExam,
@@ -142,6 +144,15 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             >
               <Dna className="w-4 h-4 text-accent-emerald" />
               <span>Biology Calculators</span>
+            </button>
+
+            <button
+              data-testid="nav-spatial-hud"
+              onClick={() => onNavigateToSpatialHud?.()}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-cyan-border text-[var(--accent-cyan)] font-bold text-sm transition active:scale-95 min-h-[44px]"
+            >
+              <Sparkles className="w-4 h-4 text-[var(--accent-cyan)]" />
+              <span>Spatial HUD</span>
             </button>
 
             <button
