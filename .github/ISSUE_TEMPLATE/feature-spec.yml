@@ -1,0 +1,102 @@
+name: Feature Specification
+description: Propose a new feature or improvement for BioThanaweya.
+title: "[feature] "
+labels: ["enhancement", "feature-spec"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a feature.
+        Focus on educational value, technical scope, and guardrail impact.
+        Do not include secrets, tokens, API keys, passwords, or keystore material.
+
+  - type: input
+    id: feature_name
+    attributes:
+      label: Feature name
+      description: Short name for the feature.
+      placeholder: "Add Okazaki fragment count helper"
+    validations:
+      required: true
+
+  - type: textarea
+    id: educational_value
+    attributes:
+      label: Educational and technical value
+      description: Why this helps students or the codebase.
+    validations:
+      required: true
+
+  - type: textarea
+    id: inputs_outputs
+    attributes:
+      label: Inputs, outputs, and edge cases
+      description: List inputs, expected outputs, and edge cases.
+      placeholder: |
+        Inputs: ...
+        Outputs: ...
+        Edge cases: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Affected area
+      options:
+        - UI screen
+        - Calculator / formula
+        - FSRS review
+        - Exam / practice
+        - Storage / data
+        - Build / CI
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rtl_a11y
+    attributes:
+      label: RTL and accessibility impact
+      options:
+        - label: Changes Arabic RTL layout or mixed text alignment
+        - label: Changes touch targets (must stay >= 44 px)
+        - label: Changes text scaling or contrast
+        - label: Adds or changes TalkBack labels
+        - label: No RTL or accessibility impact
+
+  - type: checkboxes
+    id: schema_impact
+    attributes:
+      label: Schema and frozen-path impact
+      description: Confirm the feature does not break guardrails.
+      options:
+        - label: Does not modify IndexedDB schema
+        - label: Does not modify ts-fsrs schema or scheduling state
+        - label: Does not modify frozen paths (mobile/, archive/flutter/)
+        - label: Does not require running ./gradlew locally
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Clear, testable conditions for completion.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What this feature will not do.
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrail confirmation
+      options:
+        - label: I did not include secrets, tokens, keys, passwords, or keystores.
+          required: true

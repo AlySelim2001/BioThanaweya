@@ -1,0 +1,130 @@
+name: Mobile Device QA Bug Report
+description: Report a device-level bug found during Android/Capacitor QA for BioThanaweya.
+title: "[mobile-bug] "
+labels: ["bug", "mobile-qa", "capacitor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a mobile device bug.
+        Use this form for issues seen on a real Android device or emulator running the Capacitor build.
+        Do not include secrets, tokens, API keys, passwords, or keystore material.
+
+  - type: input
+    id: device_model
+    attributes:
+      label: Device model
+      description: Manufacturer and model, for example Samsung Galaxy A14.
+      placeholder: "Samsung Galaxy A14"
+    validations:
+      required: true
+
+  - type: input
+    id: android_os
+    attributes:
+      label: Android OS version
+      description: Android version and API level.
+      placeholder: "Android 14 (API 34)"
+    validations:
+      required: true
+
+  - type: input
+    id: webview_version
+    attributes:
+      label: WebView / Chrome version
+      description: The WebView or Chrome version used by the app.
+      placeholder: "Chrome WebView 120.0.6099.x"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_screen
+    attributes:
+      label: Affected screen
+      description: The screen where the bug appears.
+      options:
+        - Dashboard
+        - Topic Detail
+        - Practice
+        - Simulated Exam
+        - Exam Traps
+        - Revision Path
+        - Biology Calculators
+        - Formula Lab
+        - Simulation Lab
+        - FSRS Review
+        - Settings
+        - Other / multiple
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reproduce the bug.
+      placeholder: |
+        1. Open the app.
+        2. Navigate to ...
+        3. Tap ...
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs actual behavior
+      description: What should happen and what happens instead.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: impact
+    attributes:
+      label: Impact areas
+      description: Select all areas affected by this bug.
+      options:
+        - label: Visual rendering (layout, overflow, clipping)
+        - label: Arabic RTL layout or mixed text alignment
+        - label: Accessibility (font scaling, contrast, touch targets, TalkBack)
+        - label: Performance (jank, ANR, memory)
+        - label: Navigation / back stack
+        - label: Lifecycle (pause, resume, screen lock)
+        - label: Offline persistence (IndexedDB / ts-fsrs)
+        - label: Crash or error
+
+  - type: textarea
+    id: storage_impact
+    attributes:
+      label: Storage impact details
+      description: Describe any effect on IndexedDB, ts-fsrs scheduling state, or local storage. If none, write "None".
+      placeholder: "None"
+    validations:
+      required: true
+
+  - type: input
+    id: commit_reference
+    attributes:
+      label: Debug APK / commit reference
+      description: Commit SHA or GitHub Actions run/artifact used.
+      placeholder: "main @ e2ae4a55 or Actions run 49004867687"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or telemetry
+      description: Paste logcat excerpts, frame timing data, or attach screenshots. Remove any secrets before pasting.
+      placeholder: "Paste redacted logcat here."
+
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Guardrail confirmation
+      options:
+        - label: I did not include secrets, tokens, keys, passwords, or keystores.
+          required: true
+        - label: This is not a frozen-path issue (mobile/, archive/flutter/).
+          required: true
