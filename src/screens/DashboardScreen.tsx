@@ -83,8 +83,9 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   return (
     <div aria-label="لوحة التحكم"
       data-testid="screen-dashboard"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in duration-300"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-10 space-y-8 animate-in fade-in duration-300"
       dir={isRtl ? 'rtl' : 'ltr'}
+      style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom, 0px))' }}
     >
       {/* 1. Hero Bento Card */}
       <div className="relative rounded-3xl bg-[var(--bg-primary)] border border-[var(--accent-cyan-border)] backdrop-filter blur-3xl shadow-[var(--shadow-soft)] overflow-hidden">
@@ -192,7 +193,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       <button
               data-testid="nav-exam"
               onClick={onNavigateToSimulatedExam}
-              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[var(--fg-primary)] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
+              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-slate-950 font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
              >
             <Play className="w-4 h-4 fill-white" />
             <span>{t('launchExamBtn')}</span>
@@ -221,7 +222,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => setSelectedUnit('ALL')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
-                  ? 'glass-card shadow-sm'
+                  ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
                   : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
@@ -233,7 +234,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => setSelectedUnit('UNIT_1')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
-                  ? 'glass-card shadow-sm'
+                  ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
                   : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
@@ -245,7 +246,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               onClick={() => setSelectedUnit('UNIT_2')}
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
-                  ? 'glass-card shadow-sm'
+                  ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
                   : 'text-slate-300 hover:text-[var(--fg-primary)]'
               }`}
             >
@@ -355,7 +356,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                   <div className="flex items-center justify-between text-[11px] text-slate-200 pt-1">
                     <span className="flex items-center gap-1">
                       <Flame className="w-3 h-3 text-accent-emerald" />
-                      {language === 'ar' ? 'الاستقرار التكراري:' : 'FSRS Stability:'}
+                      {language === 'ar' ? 'الاستقرار التكراري:' : <><bdi dir="ltr">FSRS</bdi> Stability:</>}
                     </span>
                     <span
                       className={`font-bold ${isMastered ? 'text-accent-emerald' : 'text-slate-200'}`}

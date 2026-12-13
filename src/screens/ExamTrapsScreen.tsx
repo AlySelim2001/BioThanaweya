@@ -32,8 +32,9 @@ export const ExamTrapsScreen: React.FC<ExamTrapsScreenProps> = ({ onBack }) => {
     <div
       data-testid="screen-exam-traps"
       aria-label="Common Misconceptions and Exam Traps"
-      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-in fade-in duration-300"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-10 space-y-6 animate-in fade-in duration-300"
       dir={isRtl ? 'rtl' : 'ltr'}
+      style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom, 0px))' }}
     >
       <div className="flex items-center gap-4 pb-4 border-b border-slate-800">
         <button
@@ -56,7 +57,7 @@ export const ExamTrapsScreen: React.FC<ExamTrapsScreenProps> = ({ onBack }) => {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-slate-800 bg-[#0E1A35]/80 p-4 space-y-3">
+      <div className="rounded-2xl glass-card border border-accent-cyan-border p-4 space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
           Filters
         </div>
@@ -106,7 +107,7 @@ export const ExamTrapsScreen: React.FC<ExamTrapsScreenProps> = ({ onBack }) => {
           <div
             key={trap.id}
             data-testid="exam-trap-card"
-            className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 space-y-3"
+            className="rounded-2xl glass-card border border-amber-500/30 bg-amber-950/30 p-5 space-y-3 hover:border-amber-400/60 transition"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold text-amber-300">{trap.topicTitle}</span>
