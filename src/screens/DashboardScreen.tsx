@@ -26,6 +26,7 @@ interface DashboardScreenProps {
   onNavigateToPractice: (topicId: string) => void;
   onNavigateToFsrs: (topicId?: string) => void;
   onNavigateToFormulaLab: () => void;
+  onNavigateToBiologyCalculators: () => void;
   onNavigateToSimulatedExam: () => void;
   onOpenTextbookModal: () => void;
   topicMasteries: TopicMastery[];
@@ -37,6 +38,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onNavigateToPractice,
   onNavigateToFsrs,
   onNavigateToFormulaLab,
+  onNavigateToBiologyCalculators,
   onNavigateToSimulatedExam,
   onOpenTextbookModal,
   topicMasteries,
@@ -125,6 +127,15 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
              >
               <Calculator className="w-4 h-4 text-accent-emerald" />
               <span>{t('bioLabBtn')}</span>
+            </button>
+
+            <button
+              data-testid="nav-biology-calculators"
+              onClick={onNavigateToBiologyCalculators}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
+            >
+              <Dna className="w-4 h-4 text-accent-emerald" />
+              <span>Biology Calculators</span>
             </button>
 
             <button
