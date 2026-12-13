@@ -296,6 +296,21 @@ html.dark .text-slate-300 { color: #CBD5E1; }
 }
 
 /* ==========================================================================
+   Android WebView compositor safety: disable backdrop-filter (blocky tiles)
+   and use more opaque glass surfaces for legible contrast.
+   ========================================================================== */
+html.android-webview .glass-card,
+html.android-webview .glass-emerald-card,
+html.android-webview .glass-panel,
+html.android-webview .btn-glass,
+html.android-webview .btn-emerald,
+html.android-webview .btn-teal {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--glass-light);
+}
+
+/* ==========================================================================
    Reduced-motion guard (WCAG 2.3.3 / modern ergonomics)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

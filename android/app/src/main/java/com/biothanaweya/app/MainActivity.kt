@@ -69,8 +69,10 @@ class MainActivity : AppCompatActivity() {
         // Register Native JavaScript Bridge
         webView.addJavascriptInterface(WebAppInterface(this), "BioThanaweyaNative")
 
-        // Enforce hardware acceleration
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        // Do not force a hardware compositing layer on the WebView: forcing it
+        // can produce blocky rendering artifacts on some Android devices.
+        // (Window-level hardware acceleration remains enabled by default.)
+        webView.setLayerType(View.LAYER_TYPE_NONE, null)
     }
 
     private fun setupWebViewClient() {

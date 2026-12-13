@@ -80,6 +80,19 @@ function MainApp() {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, [theme]);
 
+  // Mark Android WebView shells so CSS can drop fragile backdrop-filter blur
+  // (a known source of blocky compositor artifacts on Android WebView).
+  useEffect(() => {
+    const ua = navigator.userAgent || '';
+    const bridge = (window as unknown as { BioThanaweyaNative?: { isNativeAndroid?: () => boolean } }).BioThanaweyaNative;
+    const isAndroidWebView =
+      (bridge && typeof bridge.isNativeAndroid === 'function' && bridge.isNativeAndroid() === true) ||
+      (/Android/i.test(ua) && /wv\b/i.test(ua));
+    if (isAndroidWebView) {
+      document.documentElement.classList.add('android-webview');
+    }
+  }, []);
+
   const shouldReduceMotion = useReducedMotion();
   const { isRtl } = useLanguage();
 
