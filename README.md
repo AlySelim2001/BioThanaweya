@@ -148,6 +148,8 @@ BioThanaweya/
 - ✅ لا توجد مفاتيح API مكشوفة في العميل
 - ✅ Dependabot محصّن ضد ترقيات TypeScript غير المتوافقة
 - ✅ Security Scan آلي على كل push
+- ✅ سير عمل CI/CD بامتيازات دنيا (least-privilege `permissions`, `persist-credentials: false`, concurrency groups معزولة)
+- ✅ لا تُنشر إصدارات GitHub تلقائياً؛ إصدارات موقّعة تُنشأ يدوياً من tags
 
 ---
 

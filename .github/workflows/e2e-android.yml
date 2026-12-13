@@ -11,7 +11,7 @@ on:
     - cron: '0 3 * * 1'
 
 concurrency:
-  group: android-${{ github.ref }}
+  group: android-e2e-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
