@@ -11,6 +11,8 @@ import { TopicDetailScreen } from './screens/TopicDetailScreen';
 import { PracticeScreen } from './screens/PracticeScreen';
 import { FormulaLabScreen } from './screens/FormulaLabScreen';
 import { BiologyCalculatorsScreen } from './screens/BiologyCalculatorsScreen';
+import { ExamTrapsScreen } from './screens/ExamTrapsScreen';
+import { RevisionPathScreen } from './screens/RevisionPathScreen';
 import { SimulationLabScreen } from './screens/SimulationLabScreen';
 import { FsrsReviewScreen } from './screens/FsrsReviewScreen';
 import { SimulatedExamScreen } from './screens/SimulatedExamScreen';
@@ -29,6 +31,8 @@ const SCREEN_DEPTH: Record<string, number> = {
   simulations: 1,
   formula_lab: 1,
   biology_calculators: 1,
+  exam_traps: 1,
+  revision_path: 1,
   fsrs: 1,
   simulated_exam: 1,
   settings: 1,
@@ -229,6 +233,8 @@ function MainApp() {
                 onNavigateToFsrs={(tId) => handleNavigate('fsrs', tId)}
                 onNavigateToFormulaLab={() => handleNavigate('formula_lab')}
                 onNavigateToBiologyCalculators={() => handleNavigate('biology_calculators')}
+                onNavigateToExamTraps={() => handleNavigate('exam_traps')}
+                onNavigateToRevisionPath={() => handleNavigate('revision_path')}
                 onNavigateToSimulatedExam={() => handleNavigate('simulated_exam')}
                 onOpenTextbookModal={handleOpenTextbookModal}
                 topicMasteries={topicMasteries}
@@ -244,6 +250,14 @@ function MainApp() {
 
             {currentScreen === 'biology_calculators' && (
               <BiologyCalculatorsScreen onBack={() => handleNavigate('dashboard')} />
+            )}
+
+            {currentScreen === 'exam_traps' && (
+              <ExamTrapsScreen onBack={() => handleNavigate('dashboard')} />
+            )}
+
+            {currentScreen === 'revision_path' && (
+              <RevisionPathScreen onBack={() => handleNavigate('dashboard')} />
             )}
 
             {currentScreen === 'fsrs' && (

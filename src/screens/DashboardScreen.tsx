@@ -10,6 +10,7 @@ import {
   Flame,
   FlaskConical,
   Layers,
+  Lightbulb,
   Play,
   Repeat,
   Shield,
@@ -27,6 +28,8 @@ interface DashboardScreenProps {
   onNavigateToFsrs: (topicId?: string) => void;
   onNavigateToFormulaLab: () => void;
   onNavigateToBiologyCalculators: () => void;
+  onNavigateToExamTraps: () => void;
+  onNavigateToRevisionPath: () => void;
   onNavigateToSimulatedExam: () => void;
   onOpenTextbookModal: () => void;
   topicMasteries: TopicMastery[];
@@ -39,6 +42,8 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onNavigateToFsrs,
   onNavigateToFormulaLab,
   onNavigateToBiologyCalculators,
+  onNavigateToExamTraps,
+  onNavigateToRevisionPath,
   onNavigateToSimulatedExam,
   onOpenTextbookModal,
   topicMasteries,
@@ -136,6 +141,24 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             >
               <Dna className="w-4 h-4 text-accent-emerald" />
               <span>Biology Calculators</span>
+            </button>
+
+            <button
+              data-testid="nav-exam-traps"
+              onClick={onNavigateToExamTraps}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
+            >
+              <Lightbulb className="w-4 h-4 text-accent-emerald" />
+              <span>Exam Traps</span>
+            </button>
+
+            <button
+              data-testid="nav-revision-path"
+              onClick={onNavigateToRevisionPath}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
+            >
+              <BookOpen className="w-4 h-4 text-accent-emerald" />
+              <span>Revision Path</span>
             </button>
 
             <button
