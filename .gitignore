@@ -153,3 +153,6 @@ build.log
 *.jks
 *.keystore
 *.b64
+
+secrets-report.json
+audit-report.json
