@@ -14,6 +14,7 @@ import { MinistryExaminerEngine } from '../services/examinerEngine';
 import { StorageService } from '../services/storage';
 import { PracticeQuestion, ExamQuestionSubmission, ExamResultReport } from '../types';
 import confetti from 'canvas-confetti';
+import { nativeBridge } from '../services/nativeBridge';
 
 interface SimulatedExamScreenProps {
   onBack: () => void;
@@ -74,6 +75,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
   };
 
   const handleToggleVoice = () => {
+    void nativeBridge.hapticTap();
     const SpeechRecognition =
       (window as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor })
         .SpeechRecognition ||
@@ -227,6 +229,7 @@ export const SimulatedExamScreen: React.FC<SimulatedExamScreenProps> = ({ onBack
     setIsSubmitting(false);
 
     onXpEarned(Math.round(totalScore * 15));
+    void nativeBridge.hapticResult(percentage >= 50);
 
     if (percentage >= 70) {
       confetti({

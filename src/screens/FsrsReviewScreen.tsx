@@ -5,6 +5,7 @@ import { StorageService } from '../services/storage';
 import { STUDY_PACKS } from '../services/curriculumRepository';
 import { FSRSCard, FSRSRating, Flashcard } from '../types';
 import confetti from 'canvas-confetti';
+import { nativeBridge } from '../services/nativeBridge';
 
 interface FsrsReviewScreenProps {
   topicId?: string;
@@ -75,6 +76,7 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
 
     // Update in local storage
     StorageService.updateCard(scheduling.card);
+    void nativeBridge.hapticResult(rating >= 3);
 
     // Award XP (10 XP for review, bonus 15 for Easy)
     const earned = rating === 4 ? 25 : 10;
@@ -87,6 +89,10 @@ export const FsrsReviewScreen: React.FC<FsrsReviewScreenProps> = ({
       setCurrentIndex((prev) => prev + 1);
     } else {
       setIsCompleted(true);
+      void nativeBridge.scheduleFsrsReminder(
+        queue.length,
+        new Date(Date.now() + 24 * 60 * 60 * 1000)
+      );
       confetti({
         particleCount: 80,
         spread: 70,
