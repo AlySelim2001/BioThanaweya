@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, Typecheck & Test
+    name: Strict Lint, Typecheck, Coverage & Build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,14 +31,14 @@ jobs:
 
       - run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Strict ESLint (0 warnings)
+        run: npx eslint . --max-warnings=0
 
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Unit Tests
-        run: npm test
+      - name: Unit Tests & Coverage Thresholds
+        run: npx vitest run --environment jsdom --coverage
 
-      - name: Build
-        run: npm run build
+      - name: Build Web (PWA) & Capacitor
+        run: npm run build && npm run build:capacitor

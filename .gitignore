@@ -141,3 +141,15 @@ test-results/
 audit_logs/
 *.apk
 *.aab
+
+# Hygiene, Reports & Signing Keys
+.freebuff-*.md
+artifacts/
+artifacts-final/
+artifacts-new/
+BioThanaweya-debug-apk/
+coverage/
+build.log
+*.jks
+*.keystore
+*.b64
