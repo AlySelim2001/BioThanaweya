@@ -132,3 +132,12 @@ audit-report.json
 *.bak
 *.tmp
 *.orig
+
+# Build & Test Artifacts (Auto-ignored)
+dist/
+web-dist/
+playwright-report/
+test-results/
+audit_logs/
+*.apk
+*.aab
