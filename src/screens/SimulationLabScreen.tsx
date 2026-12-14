@@ -1,12 +1,30 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Activity, Dna, Droplet, Sparkles } from 'lucide-react';
-import { SarcomereSimulation } from '../components/simulations/SarcomereSimulation';
-import { DnaReplicationSimulation } from '../components/simulations/DnaReplicationSimulation';
-import { NephronSimulation } from '../components/simulations/NephronSimulation';
 import { haptics } from '../services/haptics';
 
-export type SimulationTab = 'sarcomere' | 'dna_fork' | 'nephron_adh';
+const SarcomereSimulation = lazy(() =>
+  import('../components/simulations/SarcomereSimulation').then((m) => ({
+    default: m.SarcomereSimulation,
+  }))
+);
+const DnaReplicationSimulation = lazy(() =>
+  import('../components/simulations/DnaReplicationSimulation').then((m) => ({
+    default: m.DnaReplicationSimulation,
+  }))
+);
+const NephronSimulation = lazy(() =>
+  import('../components/simulations/NephronSimulation').then((m) => ({
+    default: m.NephronSimulation,
+  }))
+);
+const InteractiveHistologyViewer = lazy(() =>
+  import('../components/InteractiveHistologyViewer').then((m) => ({
+    default: m.InteractiveHistologyViewer,
+  }))
+);
+
+export type SimulationTab = 'sarcomere' | 'dna_fork' | 'nephron_adh' | 'histology';
 
 export const SimulationLabScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SimulationTab>('sarcomere');
@@ -15,29 +33,34 @@ export const SimulationLabScreen: React.FC = () => {
     {
       id: 'sarcomere' as SimulationTab,
       title: 'Sarcomere Sliding Filament',
-      arabicTitle: 'انقباض اللييفة العضلية',
-      chapter: 'Unit 1 • Chapter 1: Support & Movement',
+      arabicTitle: '???????????? ?????????????? ??????????????',
+      chapter: 'Unit 1 ??? Chapter 1: Support & Movement',
       icon: Activity,
-      color: 'teal',
       badge: 'Huxley Model',
     },
     {
       id: 'dna_fork' as SimulationTab,
       title: 'DNA Replication Fork',
-      arabicTitle: 'شوكة تضاعف الـ DNA',
-      chapter: 'Unit 2 • Chapter 1: Molecular Genetics',
+      arabicTitle: '???????? ?????????? ?????? DNA',
+      chapter: 'Unit 2 ??? Chapter 1: Molecular Genetics',
       icon: Dna,
-      color: 'indigo',
       badge: 'Leading vs Lagging',
     },
     {
       id: 'nephron_adh' as SimulationTab,
       title: 'Nephron ADH Osmoregulation',
-      arabicTitle: 'النفرون وهرمون الـ ADH',
-      chapter: 'Unit 1 • Chapter 2: Hormonal Coordination',
+      arabicTitle: '?????????????? ???????????? ?????? ADH',
+      chapter: 'Unit 1 ??? Chapter 2: Hormonal Coordination',
       icon: Droplet,
-      color: 'sky',
       badge: 'Counter-Current',
+    },
+    {
+      id: 'histology' as SimulationTab,
+      title: 'Interactive Histology HD',
+      arabicTitle: '???????????? ???????????????? ??????????????????',
+      chapter: 'Visual Lab ??? Explore & Quiz Mode',
+      icon: Sparkles,
+      badge: 'HD Zoom 3.5x',
     },
   ];
 
@@ -47,12 +70,11 @@ export const SimulationLabScreen: React.FC = () => {
   };
 
   return (
-    <div aria-label="مختبر المحاكاة" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
-      {/* Screen Header Banner */}
+    <div aria-label="?????????? ????????????????" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
       <div className="bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-slate-800 p-5 rounded-2xl">
         <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider mb-1">
           <Sparkles className="w-4 h-4" />
-          <span>Interactive Visual Laboratories • مختبر المحاكاة التفاعلية</span>
+          <span>Interactive Visual Laboratories ??? ?????????? ???????????????? ??????????????????</span>
         </div>
         <h1
           data-testid="simulation-lab-title"
@@ -69,8 +91,7 @@ export const SimulationLabScreen: React.FC = () => {
         </p>
       </div>
 
-      {/* Interactive Tabs Selector */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
         {simulations.map((sim) => {
           const Icon = sim.icon;
           const isActive = activeTab === sim.id;
@@ -81,14 +102,14 @@ export const SimulationLabScreen: React.FC = () => {
               onClick={() => handleTabChange(sim.id)}
               className={`p-3.5 rounded-2xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
                 isActive
-                  ? 'glass-card border border-accent-cyan-border shadow-soft shadow-glow'
+                  ? 'glass-card border-accent-cyan-border shadow-soft shadow-glow'
                   : 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-800/40 hover:border-slate-700'
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeSimTabIndicator"
-                  className="absolute inset-0 border-2  border border-accent-cyan-border rounded-2xl pointer-events-none"
+                  className="absolute inset-0 border-2 border-accent-cyan-border rounded-2xl pointer-events-none"
                   transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                 />
               )}
@@ -120,24 +141,32 @@ export const SimulationLabScreen: React.FC = () => {
         })}
       </div>
 
-      {/* Active Simulation Container */}
       <div
         data-testid="simulation-canvas"
         className="bg-slate-900/40 border border-slate-800/90 p-4 md:p-6 rounded-3xl backdrop-blur-md"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            {activeTab === 'sarcomere' && <SarcomereSimulation />}
-            {activeTab === 'dna_fork' && <DnaReplicationSimulation />}
-            {activeTab === 'nephron_adh' && <NephronSimulation />}
-          </motion.div>
-        </AnimatePresence>
+        <Suspense
+          fallback={
+            <div className="h-64 rounded-2xl bg-slate-950/60 border border-slate-800 animate-pulse flex items-center justify-center text-xs text-teal-300 font-semibold">
+              ???????? ?????????? ???????? ???????????????? ??????????????????...
+            </div>
+          }
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              {activeTab === 'sarcomere' && <SarcomereSimulation />}
+              {activeTab === 'dna_fork' && <DnaReplicationSimulation />}
+              {activeTab === 'nephron_adh' && <NephronSimulation />}
+              {activeTab === 'histology' && <InteractiveHistologyViewer />}
+            </motion.div>
+          </AnimatePresence>
+        </Suspense>
       </div>
     </div>
   );
