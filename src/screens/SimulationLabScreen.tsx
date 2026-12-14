@@ -18,13 +18,18 @@ const NephronSimulation = lazy(() =>
     default: m.NephronSimulation,
   }))
 );
+const ActionPotentialSimulation = lazy(() =>
+  import('../components/simulations/ActionPotentialSimulation').then((m) => ({
+    default: m.ActionPotentialSimulation,
+  }))
+);
 const InteractiveHistologyViewer = lazy(() =>
   import('../components/InteractiveHistologyViewer').then((m) => ({
     default: m.InteractiveHistologyViewer,
   }))
 );
 
-export type SimulationTab = 'sarcomere' | 'dna_fork' | 'nephron_adh' | 'histology';
+export type SimulationTab = 'sarcomere' | 'dna_fork' | 'nephron_adh' | 'histology' | 'action_potential';
 
 export const SimulationLabScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SimulationTab>('sarcomere');
@@ -62,6 +67,14 @@ export const SimulationLabScreen: React.FC = () => {
       icon: Sparkles,
       badge: 'HD Zoom 3.5x',
     },
+    {
+      id: 'action_potential' as SimulationTab,
+      title: 'Action Potential 4D',
+      arabicTitle: '???????????? ???????????? ???????? ??????????',
+      chapter: 'Unit 1 ??? Neuro-Muscular Coordination',
+      icon: Activity,
+      badge: 'All-or-None 4D',
+    },
   ];
 
   const handleTabChange = (tab: SimulationTab) => {
@@ -91,7 +104,7 @@ export const SimulationLabScreen: React.FC = () => {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5">
         {simulations.map((sim) => {
           const Icon = sim.icon;
           const isActive = activeTab === sim.id;
@@ -164,6 +177,7 @@ export const SimulationLabScreen: React.FC = () => {
               {activeTab === 'dna_fork' && <DnaReplicationSimulation />}
               {activeTab === 'nephron_adh' && <NephronSimulation />}
               {activeTab === 'histology' && <InteractiveHistologyViewer />}
+              {activeTab === 'action_potential' && <ActionPotentialSimulation />}
             </motion.div>
           </AnimatePresence>
         </Suspense>
