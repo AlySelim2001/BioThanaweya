@@ -9,8 +9,6 @@ const REACT_CORE_PATTERN = /[\\/]node_modules[\\/](?:react|react-dom|scheduler)[
 // bundle through WebViewAssetLoader from
 // https://appassets.androidplatform.net/assets/public/, so every emitted asset
 // URL must be relative. Browser/PWA deployments keep the root-absolute base.
-const isCapacitorBuild = process.env.CAPACITOR_BUILD === 'true';
-
 // https://vitejs.dev/config/
 export default defineConfig({
   base: process.env.VITE_CAPACITOR_BUILD === 'true' ? './' : '/BioThanaweya/',
@@ -80,6 +78,8 @@ export default defineConfig({
           if (REACT_CORE_PATTERN.test(id)) return 'vendor-react';
           if (id.includes('framer-motion')) return 'vendor-motion';
           if (id.includes('lucide-react')) return 'vendor-icons';
+          if (id.includes('three') || id.includes('@react-three')) return 'vendor-3d';
+          if (id.includes('@capacitor')) return 'vendor-capacitor';
           if (
             id.includes('canvas-confetti') ||
             id.includes('zod') ||
