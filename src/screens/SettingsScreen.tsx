@@ -10,6 +10,7 @@ import {
   Vibrate,
 } from 'lucide-react';
 import { StorageService } from '../services/storage';
+import { biopackService } from '../services/biopackService';
 import { haptics } from '../services/haptics';
 import { WellbeingProfile } from '../types';
 
@@ -44,6 +45,38 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
     setHapticsEnabled(enable);
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 2000);
+  };
+
+  const [biopackStatus, setBiopackStatus] = useState<string | null>(null);
+
+  const handleExportBiopack = async () => {
+    try {
+      const json = await biopackService.sharePack();
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `biothanaweya-${new Date().toISOString().slice(0, 10)}.biopack`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setBiopackStatus('???? ?????????? ?????????????? ???????? .biopack ??????????.');
+    } catch {
+      setBiopackStatus('???????? ?????????? ???????? .biopack.');
+    }
+  };
+
+  const handleImportBiopack = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const res = await biopackService.importPack(text);
+      setBiopackStatus(`???? ?????????????? ${res.importedCards} ?????????? ??${res.importedMasteries} ?????????? ??????????.`);
+    } catch (err) {
+      setBiopackStatus(err instanceof Error ? err.message : '?????? .biopack ?????? ????????.');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const handleReset = async () => {
@@ -226,6 +259,41 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             Factory Reset
           </button>
         </div>
+      </div>
+
+      <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3" dir="rtl">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold text-white">?????? ???????????????? ?????????????????? ?????????????? (.biopack)</span>
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+            Checksum Verified
+          </span>
+        </div>
+        <p className="text-xs text-slate-200 leading-relaxed">
+          ???????? ???????????? ???????????????? ???????????? ???????????? ???? ?????? .biopack ?????????? ???????????? ???? ???????????? ???????? ????????????.
+        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            data-testid="biopack-export"
+            onClick={() => void handleExportBiopack()}
+            className="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 text-xs font-bold transition min-h-[44px]"
+          >
+            ?????????? ?????????????? .biopack
+          </button>
+          <label className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer flex items-center min-h-[44px]">
+            ?????????????? .biopack
+            <input
+              type="file"
+              data-testid="biopack-import"
+              accept=".biopack,.json,application/json"
+              onChange={(e) => void handleImportBiopack(e)}
+              className="hidden"
+            />
+          </label>
+        </div>
+        {biopackStatus && (
+          <p className="text-xs text-teal-300 font-semibold">{biopackStatus}</p>
+        )}
       </div>
     </div>
   );
