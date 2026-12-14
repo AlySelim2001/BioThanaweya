@@ -30,6 +30,7 @@ interface TextbookResource {
   highYieldTag: boolean;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const MINISTRY_RESOURCES: TextbookResource[] = [
   {
     id: 'tb_languages_full',

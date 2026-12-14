@@ -48,6 +48,12 @@ export default [
     },
   },
   {
+    files: ['scripts/**/*.js'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
     ignores: [
       'dist/',
       'node_modules/',
@@ -56,7 +62,11 @@ export default [
       '**/web-dist/',
       'android/app/build/',
       'vite.config.ts',
-      'android/app/src/main/assets/public/assets/vendor-core-*.js',
+      'android/app/src/main/assets/public/',
+      '.agents/',
+      '.freebuff/',
+      'playwright-report/',
+      'test-results/',
       'coverage/',
       'src/test/',
       'src/services/*.test.ts',

@@ -87,7 +87,7 @@ test('edge cases: IndexedDB quota exceeded', async ({ page }) => {
           onupgradeneeded: null
         };
       }
-    } as any;
+    } as unknown as IDBFactory;
   });
 
   // Should handle gracefully

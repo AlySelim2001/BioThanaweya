@@ -55,41 +55,51 @@ export function withLock<T>(fn: () => Promise<T>): Promise<T> {
   });
 }
 
-export function isValidProfile(profile: any): profile is WellbeingProfile {
-  return !!profile && typeof profile === 'object' &&
-    typeof profile.streakDays === 'number' &&
-    typeof profile.totalXp === 'number' &&
-    Array.isArray(profile.earnedBadges);
+export function isValidProfile(profile: unknown): profile is WellbeingProfile {
+  if (!profile || typeof profile !== 'object') return false;
+  const p = profile as Record<string, unknown>;
+  return (
+    typeof p.streakDays === 'number' &&
+    typeof p.totalXp === 'number' &&
+    Array.isArray(p.earnedBadges)
+  );
 }
 
-export function validateCard(card: any): card is FSRSCard {
-  return !!card && typeof card === 'object' &&
-    typeof card.cardId !== 'undefined' &&
-    typeof card.due === 'number' &&
-    typeof card.stability === 'number' &&
-    typeof card.difficulty === 'number' &&
-    typeof card.elapsedDays === 'number' &&
-    typeof card.scheduledDays === 'number' &&
-    typeof card.reps === 'number' &&
-    typeof card.lapses === 'number' &&
-    typeof card.state === 'number';
+export function validateCard(card: unknown): card is FSRSCard {
+  if (!card || typeof card !== 'object') return false;
+  const c = card as Record<string, unknown>;
+  return (
+    typeof c.cardId !== 'undefined' &&
+    typeof c.due === 'number' &&
+    typeof c.stability === 'number' &&
+    typeof c.difficulty === 'number' &&
+    typeof c.elapsedDays === 'number' &&
+    typeof c.scheduledDays === 'number' &&
+    typeof c.reps === 'number' &&
+    typeof c.lapses === 'number' &&
+    typeof c.state === 'number'
+  );
 }
 
-export function validateMastery(mastery: any): mastery is TopicMastery {
-  return !!mastery && typeof mastery === 'object' &&
-    typeof mastery.topicId !== 'undefined' &&
-    typeof mastery.stability === 'number';
+export function validateMastery(mastery: unknown): mastery is TopicMastery {
+  if (!mastery || typeof mastery !== 'object') return false;
+  const m = mastery as Record<string, unknown>;
+  return typeof m.topicId !== 'undefined' && typeof m.stability === 'number';
 }
 
-export function validateExam(exam: any): exam is ExamResultReport {
-  return !!exam && typeof exam === 'object' &&
-    typeof exam.totalScore === 'number' &&
-    typeof exam.maxScore === 'number' &&
-    typeof exam.percentage === 'number' &&
-    exam.percentage >= 0 && exam.percentage <= 100;
+export function validateExam(exam: unknown): exam is ExamResultReport {
+  if (!exam || typeof exam !== 'object') return false;
+  const e = exam as Record<string, unknown>;
+  return (
+    typeof e.totalScore === 'number' &&
+    typeof e.maxScore === 'number' &&
+    typeof e.percentage === 'number' &&
+    e.percentage >= 0 &&
+    e.percentage <= 100
+  );
 }
 
-export function detectDuplicateKeys(items: any[], keyFn: (item: any) => unknown, label: string): void {
+export function detectDuplicateKeys<T>(items: T[], keyFn: (item: T) => unknown, label: string): void {
   const seen = new Set<string>();
   for (const item of items) {
     const key = keyFn(item);
@@ -319,7 +329,7 @@ export const BackupService = {
         try {
           detectDuplicateKeys(data.cards, (item) => item.cardId, 'card');
           detectDuplicateKeys(data.masteries, (item) => item.topicId, 'mastery');
-          detectDuplicateKeys(data.exams, (item) => item.id, 'exam');
+          detectDuplicateKeys(data.exams, (item) => (item as ExamResultReport & { id?: unknown }).id, 'exam');
         } catch (duplicateErr) {
           return {
             success: false,
@@ -489,7 +499,7 @@ export const BackupService = {
   async recoverInterruptedImport(): Promise<void> {
     return withLock(async () => {
       try {
-        const journal = await dbEngine.get<any>('sync_meta', IMPORT_JOURNAL_KEY);
+        const journal = await dbEngine.get<{ status?: string; snapshotId?: string }>('sync_meta', IMPORT_JOURNAL_KEY);
         if (journal?.status === 'in_progress' && journal.snapshotId) {
           await this._restoreSnapshot(journal.snapshotId);
           try {

@@ -9,7 +9,7 @@ afterEach(() => {
 describe('IndexedDbEngine - Round-trip Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    ;(global as any).indexedDB = global?.indexedDB || {}
+    ;(globalThis as { indexedDB?: IDBFactory }).indexedDB = globalThis.indexedDB || ({} as IDBFactory)
   })
 
   describe('A. Round-trip test', () => {

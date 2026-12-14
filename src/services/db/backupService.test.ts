@@ -54,11 +54,11 @@ describe('backupService validators', () => {
   });
 
   it('detectDuplicateKeys throws on duplicate', () => {
-    expect(() => detectDuplicateKeys([{ id: 1 }, { id: 1 }], (x: any) => x.id, 'id')).toThrow();
+    expect(() => detectDuplicateKeys([{ id: 1 }, { id: 1 }], (x: { id: number }) => x.id, 'id')).toThrow();
   });
 
   it('detectDuplicateKeys allows unique keys', () => {
-    expect(() => detectDuplicateKeys([{ id: 1 }, { id: 2 }], (x: any) => x.id, 'id')).not.toThrow();
+    expect(() => detectDuplicateKeys([{ id: 1 }, { id: 2 }], (x: { id: number }) => x.id, 'id')).not.toThrow();
   });
 
   it('withLock serializes operations', async () => {

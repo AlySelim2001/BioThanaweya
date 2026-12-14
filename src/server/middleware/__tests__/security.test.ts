@@ -1,20 +1,27 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import type { Request, Response } from 'express';
 import { securityHeaders, createRateLimiter, globalErrorHandler } from '../security';
 
-let resetRes: any;
+type MockRes = Response & {
+  status: ReturnType<typeof vi.fn>;
+  setHeader: ReturnType<typeof vi.fn<(name: string, value: string) => void>>;
+  json: ReturnType<typeof vi.fn>;
+};
+let resetRes: MockRes;
 
 beforeEach(() => {
   resetRes = {
     status: vi.fn().mockReturnThis(),
-    setHeader: vi.fn(),
+    setHeader: vi.fn<(name: string, value: string) => void>(),
     json: vi.fn(),
-  };
+  } as unknown as MockRes;
 });
 
-const mockReq = (): any => ({
-  ip: '127.0.0.1',
-  socket: { remoteAddress: '127.0.0.1' },
-});
+const mockReq = (): Request =>
+  ({
+    ip: '127.0.0.1',
+    socket: { remoteAddress: '127.0.0.1' },
+  }) as unknown as Request;
 
 describe('createRateLimiter', () => {
   it('allows the first request from a new IP', () => {
@@ -28,7 +35,7 @@ describe('createRateLimiter', () => {
     // Store is internal to createRateLimiter, just verify next was called
     expect(next).toHaveBeenCalled();
     // The store should have an entry for the IP
-    const rateLimiterObj: any = rateLimiter;
+    const rateLimiterObj = rateLimiter as unknown as { store?: Map<string, { count: number }> };
     if (rateLimiterObj.store) {
       expect(rateLimiterObj.store.get('127.0.0.1')?.count).toBe(1);
     }
@@ -170,7 +177,7 @@ describe('Security Headers Middleware', () => {
 
       // HSTS should not be set in dev mode
       const calls = res.setHeader.mock.calls;
-      const hstsCall = calls.some(([key]: [string]) => key === 'Strict-Transport-Security');
+      const hstsCall = calls.some(([key]) => key === 'Strict-Transport-Security');
       expect(hstsCall).toBe(false);
     } finally {
       process.env.NODE_ENV = undefined;
@@ -219,7 +226,7 @@ describe('Security Headers Middleware', () => {
 
     // X-XSS-Protection should NOT be set
     const calls = res.setHeader.mock.calls;
-    const xssCall = calls.some(([key]: [string]) => key === 'X-XSS-Protection');
+    const xssCall = calls.some(([key]) => key === 'X-XSS-Protection');
     expect(xssCall).toBe(false);
   });
 
