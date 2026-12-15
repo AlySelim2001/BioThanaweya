@@ -221,8 +221,9 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
             <div className="max-w-xs space-y-1">
               <label className="text-xs font-bold text-slate-200">Number of Sarcomeres (n):</label>
               <input
-                type="number"
-                min="1"
+                type="text"
+                inputMode="numeric"
+                data-testid="sarcomere-input"
                 value={sarcomereInput}
                 onChange={(e) => handleSarcomereChange(e.target.value)}
                 className="w-full px-4 py-2 rounded-xl glass-card border border-accent-cyan-border text-white font-mono text-sm focus:outline-none focus:border-accent-cyan"
@@ -239,7 +240,7 @@ export const FormulaLabScreen: React.FC<FormulaLabScreenProps> = ({ onBack }) =>
           </div>
 
           {sarcomereResult && (
-            <div className="space-y-4">
+            <div data-testid="sarcomere-result-section" className="space-y-4">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5">
                 <div className="p-4 rounded-xl glass-card border border-accent-cyan-border space-y-1">
                   <div className="text-[11px] font-bold text-slate-200 font-arabic">

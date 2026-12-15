@@ -5,7 +5,7 @@ test('fsrs-review screen loads with data-testid markers', async ({ page }) => {
 
   // Navigate to FSRS Review
   await page.click('[data-testid="nav-fsrs"]');
-  await expect(page.locator('[data-testid="screen-fsrs"]')).toBeVisible({ timeout: 10000 });
+  await expect(page.locator('[data-testid="screen-fsrs-review"]')).toBeVisible({ timeout: 10000 });
 
   // Should see flashcard area
   const flashcards = page.locator('[role="flashcard"]');

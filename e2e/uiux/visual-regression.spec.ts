@@ -7,7 +7,7 @@ test('visual regression: all screens', async ({ page }, testInfo) => {
   for (const screen of screens) {
     // Navigate to screen
     await page.goto('./');
-    await page.click(`[data-testid="nav-${screen}"]`);
+    await page.click(`[data-testid="nav-${screen === 'fsrs-review' ? 'fsrs' : screen === 'simulated-exam' ? 'exam' : screen}"]`);
     await page.waitForSelector(`[data-testid="screen-${screen}"]`, { state: 'visible', timeout: 10000 });
     await page.waitForTimeout(500); // انتظار استقرار الأنيميشن
 

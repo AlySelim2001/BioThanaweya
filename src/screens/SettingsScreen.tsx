@@ -15,6 +15,7 @@ import { biopackService } from '../services/biopackService';
 import { haptics } from '../services/haptics';
 import { WellbeingProfile } from '../types';
 import { useLanguage } from '../context/LanguageContext';
+import { speakTerm } from '../utils/speech';
 import { BIOLOGY_TERMS, CROSS_CHAPTER_LINKS } from '../services/pedagogicalAgents';
 
 interface SettingsScreenProps {
@@ -324,7 +325,17 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <div key={term.id} className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
               <div className="flex items-center justify-between text-xs font-bold text-teal-300">
                 <span>{isAr ? term.ar : term.en}</span>
-                <span className="text-[10px] text-slate-400">{isAr ? term.en : term.ar}</span>
+                <span className="text-[10px] text-slate-300 flex items-center gap-1.5">
+                  <span>{isAr ? term.en : term.ar}</span>
+                  <button
+                    type="button"
+                    onClick={() => speakTerm(term.en, 'en-US')}
+                    className="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 hover:bg-cyan-500/30 transition"
+                    aria-label="Pronounce English term"
+                  >
+                    🔊
+                  </button>
+                </span>
               </div>
               <p className="text-[11px] text-slate-300 leading-relaxed">
                 {isAr ? term.examNoteAr : term.examNoteEn}

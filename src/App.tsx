@@ -111,6 +111,11 @@ function MainApp() {
     if (isAndroidWebView) {
       document.documentElement.classList.add('android-webview');
     }
+    const handleWebGLContextLost = (e: Event) => {
+      e.preventDefault();
+    };
+    document.addEventListener('webglcontextlost', handleWebGLContextLost, true);
+    return () => document.removeEventListener('webglcontextlost', handleWebGLContextLost, true);
   }, []);
 
   const shouldReduceMotion = useReducedMotion();
@@ -235,6 +240,7 @@ function MainApp() {
       >
         <button
           type="button"
+          data-testid="nav-dashboard"
           onClick={() => handleNavigate('dashboard')}
           className="text-sm font-black tracking-tight text-teal-300 hover:text-white transition min-h-[40px] px-2"
         >

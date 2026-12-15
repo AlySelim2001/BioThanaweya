@@ -204,7 +204,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                       <button
               data-testid="nav-exam"
               onClick={onNavigateToSimulatedExam}
-              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-slate-950 font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
+              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[#090d16] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
              >
             <Play className="w-4 h-4 fill-white" />
             <span>{t('launchExamBtn')}</span>

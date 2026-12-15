@@ -61,6 +61,7 @@ test('edge cases: IndexedDB quota exceeded', async ({ page }) => {
 
   // Mock quota exceeded error
   await page.evaluate(() => {
+    const original = window.indexedDB;
     // @ts-ignore - mocking for test
     window.indexedDB = {
       ...original,
