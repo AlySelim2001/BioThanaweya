@@ -31,7 +31,7 @@
     "gates-runner": "node scripts/gates-runner.cjs"
   },
   "dependencies": {
-    "@capacitor/android": "^8.6.2",
+    "@capacitor/android": "^9.1.1",
     "@capacitor/app": "^8.1.2",
     "@capacitor/cli": "^8.6.2",
     "@capacitor/core": "^8.6.2",
