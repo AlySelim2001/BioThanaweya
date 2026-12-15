@@ -86,6 +86,8 @@ jobs:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     environment: release
     steps:
       - uses: actions/checkout@v4
@@ -122,8 +124,8 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD || secrets.SIGNING_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "Signing secrets are not configured; signed release is skipped."
+            echo "Signing secrets are not configured for tag release." >&2
+            exit 1
           else
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
@@ -182,3 +184,19 @@ jobs:
           name: BioThanaweya-Release
           path: output-binaries/*
           retention-days: 90
+
+      - name: Publish GitHub Release
+        if: steps.signing.outputs.available == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" output-binaries/BioThanaweya-release.* output-binaries/SHA256SUMS.txt --clobber
+          else
+            gh release create "${{ github.ref_name }}" \
+              output-binaries/BioThanaweya-release.apk \
+              output-binaries/BioThanaweya-release.aab \
+              output-binaries/SHA256SUMS.txt \
+              --title "BioThanaweya ${{ github.ref_name }}" \
+              --generate-notes
+          fi
