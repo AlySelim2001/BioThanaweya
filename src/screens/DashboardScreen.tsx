@@ -3,7 +3,6 @@ import {
   Activity,
   BookOpen,
   Calculator,
-  Clock,
   Download,
   Dna,
   Droplet,
@@ -54,6 +53,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const [selectedUnit, setSelectedUnit] = useState<UnitCategory | 'ALL'>('ALL');
   const { language, isRtl, t } = useLanguage();
 
+  const masteryPercent = useMemo(() => {
+    if (!topicMasteries.length) return 0;
+    const avg = topicMasteries.reduce((acc, m) => acc + Math.min(100, Math.round((m.stability / 30) * 100)), 0) / topicMasteries.length;
+    return Math.max(8, Math.min(100, Math.round(avg)));
+  }, [topicMasteries]);
+
   const filteredTopics = useMemo(
     () =>
       SUB_TOPICS.filter((tItem) => {
@@ -89,126 +94,188 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
       dir={isRtl ? 'rtl' : 'ltr'}
       style={{ paddingBottom: 'max(6rem, env(safe-area-inset-bottom, 0px))' }}
     >
-      {/* 1. Hero Bento Card */}
-      <div className="relative rounded-3xl p-6 sm:p-8 bg-[var(--bg-primary)]/95 border border-[var(--accent-cyan-border)] backdrop-blur-xl shadow-[var(--shadow-soft)] overflow-hidden">
-        <div className="absolute top-0 right-0 -me-16 -mt-16 w-80 h-80 rounded-full bg-glass-dim blur-3xl pointer-events-none" />
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] text-xs font-bold tracking-wide">
-            <Sparkles
-              className="w-3.5 h-3.5 text-accent-cyan animate-spin"
-              style={{ animationDuration: '6s' }}
-            />
-            <span>{t('heroBadge')}</span>
+      {/* 1. Hero Bento Card with Goal-Gradient Mastery Ring */}
+      <div className="relative rounded-3xl p-6 sm:p-8 bg-[var(--glass-medium)] border border-[var(--accent-cyan-border)] shadow-[var(--shadow-soft)] overflow-hidden">
+        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="max-w-2xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] text-xs font-bold tracking-wide">
+              <Sparkles
+                className="w-3.5 h-3.5 text-[var(--accent-cyan)] animate-spin"
+                style={{ animationDuration: '6s' }}
+              />
+              <span>{t('heroBadge')}</span>
+            </div>
+
+            <h1 className="text-2xl md:text-4xl font-black text-[var(--fg-primary)] tracking-tight">
+              {t('heroTitle')}
+            </h1>
+
+            <p className="text-sm md:text-base text-[var(--fg-muted)] leading-relaxed font-normal">
+              {t('heroSubtitle')}
+            </p>
+
+            {/* Primary & Secondary Hero CTAs (Von Restorff + Fitt's Law) */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                data-testid="nav-practice"
+                onClick={() => onNavigateToPractice('sarcomere_contraction')}
+                className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-[var(--accent-cyan)] text-[var(--accent-fg)] font-black text-sm shadow-lg transition active:scale-95 min-h-[48px]"
+              >
+                <Zap className="w-4 h-4" />
+                <span>{t('practiceItemsBtn')}</span>
+              </button>
+
+              <button
+                data-testid="nav-fsrs"
+                onClick={() => onNavigateToFsrs('sarcomere_contraction')}
+                className="flex items-center gap-2 px-5 py-3 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-sm shadow-sm transition active:scale-95 min-h-[48px]"
+              >
+                <Layers className="w-4 h-4 text-[var(--accent-cyan)]" />
+                <span>{t('fsrsCardsBtn')}</span>
+              </button>
+            </div>
           </div>
 
-          <h1 className="text-2xl md:text-4xl font-black text-[var(--fg-primary)] tracking-tight">
-            {t('heroTitle')}
-          </h1>
-
-          <p className="text-sm md:text-base text-slate-200 leading-relaxed font-normal">
-            {t('heroSubtitle')}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              data-testid="nav-practice"
-              onClick={() => onNavigateToPractice('sarcomere_contraction')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-2xl btn-glass hover:text-[var(--fg-primary)] transition active:scale-95"
-            >
-              <Zap className="w-4 h-4 fill-slate-950" />
-              <span>{t('practiceItemsBtn')}</span>
-            </button>
-
-            <button
-              data-testid="nav-fsrs"
-              onClick={() => onNavigateToFsrs('sarcomere_contraction')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-sm shadow-sm transition active:scale-95"
-            >
-              <Layers className="w-4 h-4 text-[var(--accent-cyan)]" />
-              <span>{t('fsrsCardsBtn')}</span>
-            </button>
-
-            <button
-              data-testid="nav-formula-lab"
-              onClick={onNavigateToFormulaLab}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-             >
-              <Calculator className="w-4 h-4 text-accent-emerald" />
-              <span>{t('bioLabBtn')}</span>
-            </button>
-
-            <button
-              data-testid="nav-biology-calculators"
-              onClick={onNavigateToBiologyCalculators}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-            >
-              <Dna className="w-4 h-4 text-accent-emerald" />
-              <span>Biology Calculators</span>
-            </button>
-
-            <button
-              data-testid="nav-spatial-hud"
-              onClick={() => onNavigateToSpatialHud?.()}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-cyan-border text-[var(--accent-cyan)] font-bold text-sm transition active:scale-95 min-h-[44px]"
-            >
-              <Sparkles className="w-4 h-4 text-[var(--accent-cyan)]" />
-              <span>Spatial HUD</span>
-            </button>
-
-            <button
-              data-testid="nav-exam-traps"
-              onClick={onNavigateToExamTraps}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-            >
-              <Lightbulb className="w-4 h-4 text-accent-emerald" />
-              <span>Exam Traps</span>
-            </button>
-
-            <button
-              data-testid="nav-revision-path"
-              onClick={onNavigateToRevisionPath}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-            >
-              <BookOpen className="w-4 h-4 text-accent-emerald" />
-              <span>Revision Path</span>
-            </button>
-
-            <button
-              data-testid="nav-textbook"
-              onClick={onOpenTextbookModal}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-accent-emerald-border text-accent-emerald font-bold text-sm transition active:scale-95 min-h-[44px]"
-             >
-              <BookOpen className="w-4 h-4 text-accent-emerald" />
-              <span>{t('textbookBtn')}</span>
-            </button>
+          {/* Goal-Gradient Progress Ring */}
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--bg-tertiary)]/70 border border-[var(--border-subtle)] shrink-0">
+            <div className="relative w-20 h-20 flex items-center justify-center">
+              <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  className="text-[var(--border-subtle)]"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="32"
+                  fill="none"
+                  stroke="var(--accent-cyan)"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeDasharray={201}
+                  strokeDashoffset={201 - (201 * masteryPercent) / 100}
+                />
+              </svg>
+              <span className="absolute text-base font-black text-[var(--fg-primary)]">
+                {masteryPercent}%
+              </span>
+            </div>
+            <div className="space-y-1">
+              <div className="text-xs font-black text-[var(--fg-primary)]">
+                {language === 'ar' ? 'مؤشر الإتقان' : 'Mastery Goal'}
+              </div>
+              <div className="text-[11px] text-[var(--fg-muted)]">
+                {language === 'ar' ? `${topicMasteries.length} درس متتبع` : `${topicMasteries.length} tracked topics`}
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 2. Simulated Ministry Exam Hero Card */}
-      <div className="rounded-3xl border border-accent-cyan-border bg-gradient-to-r from-[var(--bg-secondary)] to-[var(--bg-primary)] p-6 md:p-7 shadow-xl shadow-accent-cyan-border relative overflow-hidden">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl glass-card with rose tint text-accent-cyan border border-accent-cyan-border shadow-inner">
-                <Clock className="w-5 h-5 animate-pulse" />
-              </div>
-              <div>
-                <h3 className="text-lg md:text-xl font-bold text-accent-cyan">{t('examHeroTitle')}</h3>
-                <p className="text-xs text-accent-cyan/80 font-medium">{t('examHeroSpecs')}</p>
-              </div>
-            </div>
-            <p className="text-xs md:text-sm text-slate-200 leading-relaxed">{t('examHeroDesc')}</p>
+      {/* 2. Organized 3-Section UX Grid (Hick's Law + Law of Common Region) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {/* 01 Exams & Traps */}
+        <div className="rounded-3xl p-5 bg-[var(--glass-medium)] border border-[var(--border-subtle)] shadow-[var(--shadow-soft)] space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="px-2.5 py-1 rounded-full bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] text-xs font-black">
+              01
+            </span>
+            <h2 className="text-sm font-black text-[var(--fg-primary)]">
+              {language === 'ar' ? 'الامتحانات والتركات' : 'Exams & Traps'}
+            </h2>
           </div>
-
-                      <button
+          <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{t('examHeroDesc')}</p>
+          <div className="flex flex-col gap-2 pt-1">
+            <button
               data-testid="nav-exam"
               onClick={onNavigateToSimulatedExam}
-              className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--accent-emerald)] to-[var(--accent-cyan)] hover:from-[var(--accent-emerald)] hover:to-[var(--accent-cyan-border)] text-[#090d16] font-black text-sm shadow-xl shadow-accent-cyan-border transition active:scale-95 shrink-0 self-stretch sm:self-auto min-h-[44px]"
-             >
-            <Play className="w-4 h-4 fill-white" />
-            <span>{t('launchExamBtn')}</span>
-          </button>
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-[var(--accent-emerald)] to-[var(--accent-cyan)] text-[var(--accent-fg)] font-black text-xs shadow-md transition active:scale-95 min-h-[44px]"
+            >
+              <Play className="w-4 h-4" />
+              <span>{t('launchExamBtn')}</span>
+            </button>
+            <button
+              data-testid="nav-exam-traps"
+              onClick={onNavigateToExamTraps}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <Lightbulb className="w-4 h-4" />
+              <span>{language === 'ar' ? 'تركات الوزارة (Exam Traps)' : 'Exam Traps'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 02 Labs & Calculators */}
+        <div className="rounded-3xl p-5 bg-[var(--glass-medium)] border border-[var(--border-subtle)] shadow-[var(--shadow-soft)] space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="px-2.5 py-1 rounded-full bg-[var(--accent-emerald-dim)] text-[var(--accent-emerald)] text-xs font-black">
+              02
+            </span>
+            <h2 className="text-sm font-black text-[var(--fg-primary)]">
+              {language === 'ar' ? 'المختبرات والحاسبات' : 'Labs & Calculators'}
+            </h2>
+          </div>
+          <div className="flex flex-col gap-2 pt-1">
+            <button
+              data-testid="nav-formula-lab"
+              onClick={onNavigateToFormulaLab}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <Calculator className="w-4 h-4" />
+              <span>{t('bioLabBtn')}</span>
+            </button>
+            <button
+              data-testid="nav-biology-calculators"
+              onClick={onNavigateToBiologyCalculators}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <Dna className="w-4 h-4" />
+              <span>{language === 'ar' ? 'حاسبات الأحياء (Calculators)' : 'Biology Calculators'}</span>
+            </button>
+            <button
+              data-testid="nav-spatial-hud"
+              onClick={() => onNavigateToSpatialHud?.()}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Spatial HUD</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 03 Revision & Textbook */}
+        <div className="rounded-3xl p-5 bg-[var(--glass-medium)] border border-[var(--border-subtle)] shadow-[var(--shadow-soft)] space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="px-2.5 py-1 rounded-full bg-[var(--accent-teal-dim)] text-[var(--accent-teal)] text-xs font-black">
+              03
+            </span>
+            <h2 className="text-sm font-black text-[var(--fg-primary)]">
+              {language === 'ar' ? 'خطة المراجعة والكتاب' : 'Revision & Textbook'}
+            </h2>
+          </div>
+          <div className="flex flex-col gap-2 pt-1">
+            <button
+              data-testid="nav-revision-path"
+              onClick={onNavigateToRevisionPath}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-emerald-card border border-[var(--accent-emerald-border)] text-[var(--accent-emerald)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>{language === 'ar' ? 'مسار المراجعة (Revision Path)' : 'Revision Path'}</span>
+            </button>
+            <button
+              data-testid="nav-textbook"
+              onClick={onOpenTextbookModal}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] font-bold text-xs transition active:scale-95 min-h-[44px]"
+            >
+              <Download className="w-4 h-4" />
+              <span>{t('textbookBtn')}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -234,7 +301,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
+                  : 'bg-[var(--glass-medium)] text-[var(--fg-primary)] hover:bg-[var(--accent-cyan-dim)]'
               }`}
             >
               {t('allFilter')}
@@ -246,7 +313,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
+                  : 'bg-[var(--glass-medium)] text-[var(--fg-primary)] hover:bg-[var(--accent-cyan-dim)]'
               }`}
             >
               {language === 'ar' ? 'الوحدة 1' : 'Unit 1'}
@@ -258,7 +325,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
+                  : 'bg-[var(--glass-medium)] text-[var(--fg-primary)] hover:bg-[var(--accent-cyan-dim)]'
               }`}
             >
               {language === 'ar' ? 'الوحدة 2' : 'Unit 2'}

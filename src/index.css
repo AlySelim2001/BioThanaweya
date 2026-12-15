@@ -3,43 +3,37 @@
   @layer base {
     :root {
       /* ====================
-         Light Theme Tokens
-         ====================
-      */
-      --bg-primary: #F0F4FA;
-      --bg-secondary: #E8EEF5;
-      --bg-tertiary: #D0D8E8;
-      --fg-primary: #0B132B;
-      --fg-muted: #4A5F78;
+         Light Mint-Teal Crystal Tokens (inspired by modern medical UI)
+         ==================== */
+      --bg-primary: #F2FBF9;
+      --bg-secondary: #FFFFFF;
+      --bg-tertiary: #E3F5F1;
+      --fg-primary: #0B1B2B;
+      --fg-muted: #425B70;
 
-      /* Glass panels - refined translucency for readability (light) */
-      --glass-light: rgba(255, 255, 255, 0.9);
-      --glass-medium: rgba(255, 255, 255, 0.7);
-      --glass-strong: rgba(255, 255, 255, 0.5);
+      /* Crystal panels (light) */
+      --glass-light: rgba(255, 255, 255, 0.94);
+      --glass-medium: rgba(255, 255, 255, 0.96);
+      --glass-strong: rgba(255, 255, 255, 0.98);
 
-      /* Accent colors - cyan/emerald/teal palette */
-      --accent-cyan: #00F5D4;
-      --accent-cyan-dim: rgba(0, 245, 212, 0.15);
-      --accent-cyan-border: rgba(0, 245, 212, 0.28);
-      --accent-emerald: #10B981;
-      --accent-emerald-dim: rgba(16, 185, 129, 0.12);
-      --accent-emerald-border: rgba(16, 185, 129, 0.32);
-      --accent-teal: #5AF0E8;
-      --accent-teal-dim: rgba(90, 240, 232, 0.14);
-      --accent-teal-border: rgba(90, 240, 232, 0.30);
+      /* High-contrast Teal/Emerald palette for light mode (WCAG AA) */
+      --accent-cyan: #0F766E;
+      --accent-cyan-dim: rgba(13, 148, 136, 0.12);
+      --accent-cyan-border: rgba(13, 148, 136, 0.28);
+      --accent-emerald: #047857;
+      --accent-emerald-dim: rgba(5, 150, 105, 0.12);
+      --accent-emerald-border: rgba(5, 150, 105, 0.30);
+      --accent-teal: #0F766E;
+      --accent-teal-dim: rgba(15, 118, 110, 0.12);
+      --accent-teal-border: rgba(15, 118, 110, 0.28);
+      --accent-fg: #FFFFFF;
 
-      /* Refined glass panels - translucent with improved readability */
-      --glass-light: rgba(255, 255, 255, 0.9);
-      --glass-medium: rgba(255, 255, 255, 0.7);
-      --glass-strong: rgba(255, 255, 255, 0.5);
+      /* Borders and soft crystal shadows */
+      --border-subtle: rgba(13, 148, 136, 0.16);
+      --border-bright: rgba(13, 148, 136, 0.36);
+      --shadow-soft: 0 12px 32px rgba(13, 148, 136, 0.09);
+      --shadow-glow: 0 0 20px rgba(13, 148, 136, 0.12);
 
-      /* Borders and shadows */
-      --border-subtle: rgba(0, 245, 212, 0.18);
-      --border-bright: rgba(0, 245, 212, 0.35);
-      --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.15);
-      --shadow-glow: 0 0 20px rgba(0, 245, 212, 0.1);
-
-      /* Radius and typography */
       --radius: 16px;
       --radius-sm: 12px;
       --transition-fast: 0.15s ease;
@@ -77,6 +71,7 @@
     --accent-teal: #A0F0E8;
     --accent-teal-dim: rgba(160, 240, 232, 0.14);
     --accent-teal-border: rgba(160, 240, 232, 0.35);
+    --accent-fg: #090D16;
 
     /* Opaque glass panels for Android WebView readability (no backdrop blur) */
     --glass-light: rgba(15, 26, 58, 0.88);
@@ -361,3 +356,21 @@ html.android-webview .spatial-hud-viewport {
     transform: none !important;
   }
 }
+
+/* High-contrast WCAG AA Light Crystal overrides */
+html:not(.dark) .text-slate-200 { color: #334155 !important; }
+html:not(.dark) .text-slate-300 { color: #475569 !important; }
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-200\/80 { color: #B45309 !important; }
+html:not(.dark) .text-teal-300,
+html:not(.dark) .text-teal-400 { color: #0F766E !important; }
+html:not(.dark) .glass-card,
+html:not(.dark) .glass-emerald-card,
+html:not(.dark) .glass-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+html:not(.dark) .text-slate-100 { color: #0B1B2B !important; }
+html:not(.dark) .text-slate-400 { color: #475569 !important; }
+html:not(.dark) .text-teal-200\/80 { color: #0F766E !important; }
+html:not(.dark) .text-indigo-200\/70 { color: #3730A3 !important; }

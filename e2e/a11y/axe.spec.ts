@@ -50,3 +50,14 @@ test('axe: document is RTL Arabic', async ({ page }) => {
   expect(dir).toBe('rtl');
   expect(lang).toBe('ar');
 });
+
+test('axe: light crystal mode has no critical/serious contrast violations', async ({ page }) => {
+  await page.goto('./');
+  await page.click('[data-testid="nav-theme-toggle"]');
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa'])
+    .analyze();
+  const severe = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+  expect(severe).toEqual([]);
+});

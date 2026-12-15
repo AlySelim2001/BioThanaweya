@@ -134,23 +134,23 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       dir={isRtl ? 'rtl' : 'ltr'}
       className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6 animate-in fade-in duration-300"
     >
-      <div className="flex items-center gap-3 pb-4 border-b border-slate-800">
+      <div className="flex items-center gap-3 pb-4 border-b border-[var(--border-subtle)]">
         <button
           aria-label={isAr ? 'رجوع' : 'Back'}
           data-testid="nav-back"
           onClick={onBack}
-          className="p-3.5 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-slate-200 hover:text-white transition min-h-[44px]"
+          className="p-3.5 rounded-xl glass-card border border-accent-cyan-border hover:bg-accent-cyan text-[var(--fg-muted)] hover:text-white transition min-h-[44px]"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
         <div>
-          <h1 className="text-xl font-bold text-white flex items-center gap-2">
+          <h1 className="text-xl font-bold text-[var(--fg-primary)] flex items-center gap-2">
             <Settings className="w-5 h-5 text-teal-400" />
             {isAr
               ? 'إعدادات التطبيق والمسار التعليمي'
               : 'Application Settings & Curriculum Track'}
           </h1>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-[var(--fg-muted)]">
             {isAr
               ? 'خصّص لغة المنهج وجلسات المذاكرة والنسخ الاحتياطي.'
               : 'Customize your school track language, Pomodoro intervals, and study preferences.'}
@@ -168,8 +168,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       )}
 
-      <div className="p-5 rounded-2xl bg-[#0E1A35]/85 border border-cyan-500/30 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-white">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-cyan-500/30 space-y-3">
+        <div className="flex items-center gap-2 text-sm font-bold text-[var(--fg-primary)]">
           <Compass className="w-4 h-4 text-cyan-400" />
           <span>
             {isAr
@@ -177,7 +177,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               : 'Curriculum Language & School Track'}
           </span>
         </div>
-        <p className="text-xs text-slate-300 leading-relaxed">
+        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
           {isAr
             ? 'اختر المسار المناسب لمدرستك: العربية للتعليم الحكومي والخاص، أو الإنجليزية لمدارس اللغات والتجريبي.'
             : 'Switch between Arabic (Public & Private schools) and English (Languages & Experimental schools).'}
@@ -190,7 +190,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             className={`px-4 py-3 rounded-xl text-xs font-bold border transition text-start min-h-[44px] ${
               isAr
                 ? 'bg-teal-500 text-white border-teal-400 font-black'
-                : 'bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
+                : 'bg-slate-900 text-[var(--fg-muted)] border-slate-700 hover:bg-slate-800'
             }`}
           >
             العربية • التعليم الحكومي والخاص
@@ -202,7 +202,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             className={`px-4 py-3 rounded-xl text-xs font-bold border transition text-start min-h-[44px] ${
               !isAr
                 ? 'bg-teal-500 text-white border-teal-400 font-black'
-                : 'bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
+                : 'bg-slate-900 text-[var(--fg-muted)] border-slate-700 hover:bg-slate-800'
             }`}
           >
             English • Languages & Experimental
@@ -210,8 +210,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#0E1A35]/80 border border-slate-800 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-white">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-[var(--border-subtle)] space-y-3">
+        <div className="flex items-center gap-2 text-sm font-bold text-[var(--fg-primary)]">
           <Clock className="w-4 h-4 text-teal-400" />
           <span>
             {isAr
@@ -219,7 +219,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               : 'Agent 7: Study Chunk (Pomodoro Duration)'}
           </span>
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
           {isAr
             ? 'فترات تركيز عميق في الأحياء قبل استراحة 5 دقائق لتثبيت الذاكرة.'
             : 'Intervals of focused biological deep dive before taking a 5-minute memory consolidation break.'}
@@ -234,7 +234,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-bold border transition min-h-[44px] ${
                 chunkMinutes === mins
                   ? 'bg-teal-500 text-white border-teal-400 font-black'
-                  : 'bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
+                  : 'bg-slate-900 text-[var(--fg-muted)] border-slate-700 hover:bg-slate-800'
               }`}
             >
               {mins} {isAr ? 'دقيقة' : 'Minutes'}
@@ -243,9 +243,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#0E1A35]/80 border border-slate-800 space-y-3">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-[var(--fg-primary)]">
             <Vibrate className="w-4 h-4 text-teal-400" />
             <span>
               {isAr
@@ -253,7 +253,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 : 'Tactile Haptic Feedback (Mobile Vibration API)'}
             </span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-[var(--fg-muted)] border border-slate-700">
             {haptics.isSupported()
               ? isAr
                 ? 'مدعوم'
@@ -263,7 +263,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 : 'Not Supported'}
           </span>
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
           {isAr
             ? 'نبضات اهتزاز خفيفة عند الإجابات الصحيحة والتنقل على الهاتف.'
             : 'Subtle mechanical tick pulses during screen transitions and correct answers.'}
@@ -276,7 +276,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition min-h-[44px] ${
               hapticsEnabled
                 ? 'bg-teal-500 text-white border-teal-400 font-black'
-                : 'bg-slate-900 text-slate-200 border-slate-700 hover:bg-slate-800'
+                : 'bg-slate-900 text-[var(--fg-muted)] border-slate-700 hover:bg-slate-800'
             }`}
           >
             {isAr ? 'تفعيل الاهتزاز' : 'Haptics Enabled'}
@@ -287,7 +287,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold border transition min-h-[44px] ${
               !hapticsEnabled
                 ? 'bg-slate-700 text-white border-slate-600 font-bold'
-                : 'bg-slate-900 text-slate-200 border-slate-800 hover:bg-slate-800'
+                : 'bg-slate-900 text-[var(--fg-muted)] border-[var(--border-subtle)] hover:bg-slate-800'
             }`}
           >
             {isAr ? 'إيقاف' : 'Muted (Off)'}
@@ -295,9 +295,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#0E1A35]/80 border border-slate-800 space-y-3">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-[var(--fg-primary)]">
             <BookOpen className="w-4 h-4 text-cyan-400" />
             <span>
               {isAr
@@ -322,10 +322,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {filteredTerms.map((term) => (
-            <div key={term.id} className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1">
+            <div key={term.id} className="p-3 rounded-xl bg-[var(--glass-medium)] border border-[var(--border-subtle)] space-y-1">
               <div className="flex items-center justify-between text-xs font-bold text-teal-300">
                 <span>{isAr ? term.ar : term.en}</span>
-                <span className="text-[10px] text-slate-300 flex items-center gap-1.5">
+                <span className="text-[10px] text-[var(--fg-muted)] flex items-center gap-1.5">
                   <span>{isAr ? term.en : term.ar}</span>
                   <button
                     type="button"
@@ -337,7 +337,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </button>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300 leading-relaxed">
+              <p className="text-[11px] text-[var(--fg-muted)] leading-relaxed">
                 {isAr ? term.examNoteAr : term.examNoteEn}
               </p>
             </div>
@@ -345,7 +345,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
         <div className="pt-1 space-y-1.5">
           {CROSS_CHAPTER_LINKS.slice(0, 2).map((link) => (
-            <div key={link.id} className="p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/80 text-[11px] text-slate-300">
+            <div key={link.id} className="p-2.5 rounded-xl bg-slate-900/50 border border-[var(--border-subtle)] text-[11px] text-[var(--fg-muted)]">
               <span className="font-bold text-cyan-300">{isAr ? link.titleAr : link.titleEn}: </span>
               {isAr ? link.synthesisAr : link.synthesisEn}
             </div>
@@ -353,9 +353,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-[#0E1A35]/80 border border-teal-500/30 space-y-4">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-teal-500/30 space-y-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-[var(--fg-primary)]">
             <Database className="w-4 h-4 text-teal-400" />
             <span>
               {isAr
@@ -367,7 +367,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             FOSS Engine
           </span>
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
           {isAr
             ? 'يتم حفظ تقدمك وبطاقات FSRS ونتائج الامتحانات محلياً على جهازك بخصوصية كاملة.'
             : 'Your learning history, FSRS memory weights, and exam results are safely stored locally on your device.'}
@@ -394,9 +394,9 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+      <div className="p-5 rounded-2xl bg-[var(--glass-medium)] border border-[var(--border-subtle)] space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-bold text-white">
+          <span className="text-sm font-bold text-[var(--fg-primary)]">
             {isAr
               ? 'حزم المراجعة الأوفلاين (.biopack)'
               : 'Offline Study Packs (.biopack)'}
@@ -405,7 +405,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             Checksum Verified
           </span>
         </div>
-        <p className="text-xs text-slate-200 leading-relaxed">
+        <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
           {isAr
             ? 'تصدير واستيراد بطاقات المراجعة وسجلات الإتقان بصيغة .biopack موثّقة للعمل دون اتصال.'
             : 'Export and import FSRS cards and mastery progress in checksum-verified .biopack format.'}
@@ -419,7 +419,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           >
             {isAr ? 'تصدير حزمة .biopack' : 'Export .biopack'}
           </button>
-          <label className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer flex items-center min-h-[44px]">
+          <label className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[var(--fg-muted)] border border-slate-700 text-xs font-bold transition cursor-pointer flex items-center min-h-[44px]">
             {isAr ? 'استيراد .biopack' : 'Import .biopack'}
             <input
               type="file"
