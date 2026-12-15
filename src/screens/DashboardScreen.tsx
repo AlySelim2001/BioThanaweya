@@ -85,12 +85,12 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   return (
     <div aria-label="لوحة التحكم"
       data-testid="screen-dashboard"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-10 space-y-8 animate-in fade-in duration-300"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 space-y-6 animate-in fade-in duration-300"
       dir={isRtl ? 'rtl' : 'ltr'}
-      style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom, 0px))' }}
+      style={{ paddingBottom: 'max(6rem, env(safe-area-inset-bottom, 0px))' }}
     >
       {/* 1. Hero Bento Card */}
-      <div className="relative rounded-3xl bg-[var(--bg-primary)] border border-[var(--accent-cyan-border)] backdrop-filter blur-3xl shadow-[var(--shadow-soft)] overflow-hidden">
+      <div className="relative rounded-3xl p-6 sm:p-8 bg-[var(--bg-primary)]/95 border border-[var(--accent-cyan-border)] backdrop-blur-xl shadow-[var(--shadow-soft)] overflow-hidden">
         <div className="absolute top-0 right-0 -me-16 -mt-16 w-80 h-80 rounded-full bg-glass-dim blur-3xl pointer-events-none" />
         <div className="relative z-10 max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-card border border-[var(--accent-cyan-border)] text-[var(--accent-cyan)] text-xs font-bold tracking-wide">

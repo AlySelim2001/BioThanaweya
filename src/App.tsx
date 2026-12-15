@@ -114,7 +114,7 @@ function MainApp() {
   }, []);
 
   const shouldReduceMotion = useReducedMotion();
-  const { isRtl } = useLanguage();
+  const { language, toggleLanguage, isRtl } = useLanguage();
 
   useEffect(() => {
     let cancelled = false;
@@ -243,6 +243,15 @@ function MainApp() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            data-testid="nav-lang-toggle"
+            onClick={toggleLanguage}
+            className="px-2.5 py-1.5 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-700 text-cyan-300 hover:border-cyan-400 transition min-h-[40px]"
+            aria-label="Toggle language"
+          >
+            {language === 'ar' ? 'EN' : 'عربي'}
+          </button>
+          <button
+            type="button"
             data-testid="nav-simulations"
             onClick={() => handleNavigate('simulations')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition min-h-[40px] ${
@@ -251,7 +260,7 @@ function MainApp() {
                 : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
             }`}
           >
-            مختبرات 4D التفاعلية
+            {language === 'ar' ? 'مختبرات 4D التفاعلية' : '4D Labs'}
           </button>
           <button
             type="button"
@@ -263,11 +272,11 @@ function MainApp() {
                 : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
             }`}
           >
-            الإعدادات
+            {language === 'ar' ? 'الإعدادات' : 'Settings'}
           </button>
         </div>
       </header>
-      <main className="flex-1 relative overflow-x-hidden min-h-[calc(100vh-8rem)]">
+      <main className="flex-1 relative overflow-x-hidden min-h-[calc(100vh-8rem)] pb-24">
         <AnimatePresence mode="wait" custom={navDirection}>
           <motion.div
             key={currentScreen}
