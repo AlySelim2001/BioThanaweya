@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('practice screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   
   // Navigate to Practice
   await page.click('[data-testid="nav-practice"]');

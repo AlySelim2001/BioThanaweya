@@ -229,6 +229,44 @@ function MainApp() {
       style={{ isolation: 'isolate' }}
     >
       <Global3DBackground />
+      <header
+        className="sticky top-0 z-30 backdrop-blur-md bg-slate-950/75 border-b border-slate-800/80 px-4 py-2.5 flex items-center justify-between gap-2"
+        style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top, 0px))' }}
+      >
+        <button
+          type="button"
+          onClick={() => handleNavigate('dashboard')}
+          className="text-sm font-black tracking-tight text-teal-300 hover:text-white transition min-h-[40px] px-2"
+        >
+          BioThanaweya
+        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-testid="nav-simulations"
+            onClick={() => handleNavigate('simulations')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition min-h-[40px] ${
+              currentScreen === 'simulations'
+                ? 'bg-teal-500/20 border-teal-400 text-teal-200'
+                : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
+            }`}
+          >
+            ?????????? 4D ??????????????
+          </button>
+          <button
+            type="button"
+            data-testid="nav-settings"
+            onClick={() => handleNavigate('settings')}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition min-h-[40px] ${
+              currentScreen === 'settings'
+                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
+            }`}
+          >
+            ??????????????????
+          </button>
+        </div>
+      </header>
       <main className="flex-1 relative overflow-x-hidden min-h-[calc(100vh-8rem)]">
         <AnimatePresence mode="wait" custom={navDirection}>
           <motion.div

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('dashboard screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   
   // Screen container should be visible
   await expect(page.locator('[data-testid="screen-dashboard"]')).toBeVisible({ timeout: 10000 });

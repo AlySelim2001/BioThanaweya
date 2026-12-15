@@ -15,7 +15,7 @@ import { test, expect } from '@playwright/test'
 // ---------------------------------------------------------------------------
 
 test('page loads successfully and contrast is adequate', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   // Verify the title is visible
   await expect(page).toHaveTitle(/BioThanaweya/)
   // Check that main content is visible
@@ -30,7 +30,7 @@ test('page loads successfully and contrast is adequate', async ({ page }) => {
 // ---------------------------------------------------------------------------
 
 test('navigates from dashboard to topic detail screen', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   // Click on a topic link (first available)
   await page.locator('a[href*="topic"]').first().click()
   await expect(page).toHaveURL(/.*topic.*/)
@@ -79,7 +79,7 @@ test('simulated exam screen renders', async ({ page }) => {
 // ---------------------------------------------------------------------------
 
 test('3D background renders without JS errors', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   // Capture console errors - should be zero for 3D background
   const consoleErrors: string[] = []
   const originalConsoleError = console.error

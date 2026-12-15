@@ -6,7 +6,7 @@ const screens = ['dashboard', 'formula-lab', 'fsrs-review', 'simulated-exam', 's
 test('visual regression: all screens', async ({ page }, testInfo) => {
   for (const screen of screens) {
     // Navigate to screen
-    await page.goto('/');
+    await page.goto('./');
     await page.click(`[data-testid="nav-${screen}"]`);
     await page.waitForSelector(`[data-testid="screen-${screen}"]`, { state: 'visible', timeout: 10000 });
     await page.waitForTimeout(500); // انتظار استقرار الأنيميشن

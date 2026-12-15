@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('fsrs-review screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Navigate to FSRS Review
   await page.click('[data-testid="nav-fsrs"]');

@@ -4,7 +4,7 @@ test('interaction: navigation buttons work across all screens', async ({ page })
   const screens = ['dashboard', 'formula-lab', 'fsrs-review', 'simulated-exam', 'settings'];
   
   for (const screen of screens) {
-    await page.goto('/');
+    await page.goto('./');
     await page.click(`[data-testid="nav-${screen}"]`);
     await page.waitForSelector(`[data-testid="screen-${screen}"]`, { state: 'visible', timeout: 10000 });
     await page.waitForTimeout(300); // السماح للأنيميشن بالانتهاء
@@ -12,7 +12,7 @@ test('interaction: navigation buttons work across all screens', async ({ page })
 });
 
 test('interaction: tab switching in formula-lab', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-formula-lab"]');
   await page.waitForSelector('[data-testid="screen-formula-lab"]', { state: 'visible', timeout: 10000 });
 
@@ -34,7 +34,7 @@ test('interaction: tab switching in formula-lab', async ({ page }) => {
 });
 
 test('interaction: modal open/close with focus trap', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Open formula lab to access interactive elements
   await page.click('[data-testid="nav-formula-lab"]');
@@ -61,7 +61,7 @@ test('interaction: modal open/close with focus trap', async ({ page }) => {
 });
 
 test('interaction: prefers-reduced-motion respect', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Set prefers-reduced-motion media query
   await page.route('**/*.css', route => route.fulfill({ }));

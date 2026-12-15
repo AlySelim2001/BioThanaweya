@@ -9,7 +9,7 @@ export async function gotoScreen(page: Page, screenId: string) {
   const normalized = screenId.toLowerCase();
 
   // Navigate from root first if not already there
-  await page.goto('/');
+  await page.goto('./');
 
   if (normalized === 'dashboard') {
     // Already at dashboard by going to '/'

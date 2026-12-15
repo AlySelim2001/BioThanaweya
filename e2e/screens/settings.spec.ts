@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('settings screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   
   // Navigate to Settings
   await page.click('[data-testid="nav-settings"]');

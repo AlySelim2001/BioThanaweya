@@ -13,7 +13,7 @@ export default {
     timeout: 5000,
   },
   fullyParallel: true,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
   reporter: [
     ['list'],
     ['html', { open: 'never' }],

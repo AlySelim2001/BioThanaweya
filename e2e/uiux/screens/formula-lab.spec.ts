@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('formula-lab screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Navigate to Formula Lab
   await page.click('[data-testid="nav-formula-lab"]');
@@ -29,7 +29,7 @@ test('formula-lab screen loads with data-testid markers', async ({ page }) => {
 });
 
 test('formula-lab chargaff tab works', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-formula-lab"]');
   await expect(page.locator('[data-testid="screen-formula-lab"]')).toBeVisible({ timeout: 10000 });
 

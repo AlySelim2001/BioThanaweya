@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('edge cases: hostile inputs in formula-lab', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-formula-lab"]');
   await page.waitForSelector('[data-testid="screen-formula-lab"]', { state: 'visible', timeout: 10000 });
 
@@ -31,7 +31,7 @@ test('edge cases: hostile inputs in formula-lab', async ({ page }) => {
 });
 
 test('edge cases: network offline mode', async ({ page, context }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-dashboard"]');
   await page.waitForSelector('[data-testid="screen-dashboard"]', { state: 'visible', timeout: 10000 });
 
@@ -55,12 +55,11 @@ test('edge cases: network offline mode', async ({ page, context }) => {
 });
 
 test('edge cases: IndexedDB quota exceeded', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-practice"]');
   await page.waitForSelector('[data-testid="screen-practice"]', { state: 'visible', timeout: 10000 });
 
   // Mock quota exceeded error
-  const original = window.indexedDB;
   await page.evaluate(() => {
     // @ts-ignore - mocking for test
     window.indexedDB = {
@@ -105,7 +104,7 @@ test('edge cases: IndexedDB quota exceeded', async ({ page }) => {
 });
 
 test('edge cases: data corruption in Dexie storage', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.click('[data-testid="nav-settings"]');
   await page.waitForSelector('[data-testid="screen-settings"]', { state: 'visible', timeout: 10000 });
 
@@ -122,7 +121,7 @@ test('edge cases: data corruption in Dexie storage', async ({ page }) => {
 });
 
 test('edge cases: rapid button clicking (double-click spam)', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Click navigation button rapidly
   await page.click('[data-testid="nav-dashboard"]');

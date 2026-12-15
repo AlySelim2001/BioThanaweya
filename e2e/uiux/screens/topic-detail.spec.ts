@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('topic-detail screen loads with data-testid markers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
 
   // Navigate to a topic (click practice nav as fallback)
   await page.click('[data-testid="nav-practice"]');

@@ -234,7 +234,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'ALL'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
+                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
               }`}
             >
               {t('allFilter')}
@@ -246,7 +246,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_1'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
+                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
               }`}
             >
               {language === 'ar' ? 'الوحدة 1' : 'Unit 1'}
@@ -258,7 +258,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
               className={`px-3 py-1.5 rounded-xl transition ${
                 selectedUnit === 'UNIT_2'
                   ? 'glass-card text-accent-cyan shadow-sm border border-accent-cyan-border'
-                  : 'text-slate-300 hover:text-[var(--fg-primary)]'
+                  : 'bg-slate-900/90 text-slate-100 hover:bg-slate-800 hover:text-white'
               }`}
             >
               {language === 'ar' ? 'الوحدة 2' : 'Unit 2'}
