@@ -25,7 +25,7 @@ const defaultHotspots = (language: 'ar' | 'en'): SpatialHudHotspot[] => [
     title: language === 'ar' ? 'الخلية حجرة الحياة' : 'The Cell — Unit of Life',
     description:
       language === 'ar'
-        ? 'الغشاء، sitoplasm، organellere ve çekirdek. تفاعل ATP وDNA في بيئة مائية.'
+        ? 'الغشاء البلازمي والسيتوبلازم والعضيات والنواة — تفاعل ATP وDNA في بيئة خلوية متكاملة.'
         : 'Membrane, cytoplasm, organelles and nucleus. ATP and DNA interact in an aqueous medium.',
     metric: 'ATP · 10⁶ / s',
     color: 'cyan',

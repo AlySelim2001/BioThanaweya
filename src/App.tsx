@@ -251,7 +251,7 @@ function MainApp() {
                 : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
             }`}
           >
-            ?????????? 4D ??????????????
+            مختبرات 4D التفاعلية
           </button>
           <button
             type="button"
@@ -263,7 +263,7 @@ function MainApp() {
                 : 'bg-slate-900/80 border-slate-800 text-slate-200 hover:border-slate-700'
             }`}
           >
-            ??????????????????
+            الإعدادات
           </button>
         </div>
       </header>

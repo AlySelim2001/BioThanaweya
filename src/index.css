@@ -1,12 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    /* ==========================================================================
-   LIGHT THEME (default, :root)
-   ========================================================================== */
+@import "tailwindcss";
 
   @layer base {
     :root {
@@ -111,7 +103,6 @@
       -apple-system,
       sans-serif;
   }
-}
 
 /* Custom scrollbars -- light theme */
 html:not(.dark) ::-webkit-scrollbar {
@@ -173,7 +164,6 @@ html:not(.dark) .border-bright { border-color: var(--border-bright); }
 html:not(.dark) .text-slate-300 { color: #4A5F78; }
 
 html.dark .text-slate-300 { color: #CBD5E1; }
-}
 
 .glass-card-hot {
   border-color: var(--accent-cyan-border);

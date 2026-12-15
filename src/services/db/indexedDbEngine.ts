@@ -44,11 +44,11 @@ class IndexedDbEngine {
       return this.dbPromise;
     }
 
+    if (typeof window === 'undefined' || !window.indexedDB) {
+      return Promise.reject(new Error('IndexedDB is not supported in this runtime environment.'));
+    }
+
     this.dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
-      if (typeof window === 'undefined' || !window.indexedDB) {
-        reject(new Error('IndexedDB is not supported in this runtime environment.'));
-        return;
-      }
 
       const request = window.indexedDB.open(DB_NAME, DB_VERSION);
 

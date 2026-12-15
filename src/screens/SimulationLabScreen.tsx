@@ -38,40 +38,40 @@ export const SimulationLabScreen: React.FC = () => {
     {
       id: 'sarcomere' as SimulationTab,
       title: 'Sarcomere Sliding Filament',
-      arabicTitle: '???????????? ?????????????? ??????????????',
-      chapter: 'Unit 1 ??? Chapter 1: Support & Movement',
+      arabicTitle: 'محاكاة الانقباض العضلي',
+      chapter: 'Unit 1 • Chapter 1: Support & Movement',
       icon: Activity,
       badge: 'Huxley Model',
     },
     {
       id: 'dna_fork' as SimulationTab,
       title: 'DNA Replication Fork',
-      arabicTitle: '???????? ?????????? ?????? DNA',
-      chapter: 'Unit 2 ??? Chapter 1: Molecular Genetics',
+      arabicTitle: 'تضاعف جزيء الـ DNA',
+      chapter: 'Unit 2 • Chapter 1: Molecular Genetics',
       icon: Dna,
       badge: 'Leading vs Lagging',
     },
     {
       id: 'nephron_adh' as SimulationTab,
       title: 'Nephron ADH Osmoregulation',
-      arabicTitle: '?????????????? ???????????? ?????? ADH',
-      chapter: 'Unit 1 ??? Chapter 2: Hormonal Coordination',
+      arabicTitle: 'التنظيم الأسموزي لهرمون ADH',
+      chapter: 'Unit 1 • Chapter 2: Hormonal Coordination',
       icon: Droplet,
       badge: 'Counter-Current',
     },
     {
       id: 'histology' as SimulationTab,
       title: 'Interactive Histology HD',
-      arabicTitle: '???????????? ???????????????? ??????????????????',
-      chapter: 'Visual Lab ??? Explore & Quiz Mode',
+      arabicTitle: 'المجهر النسيجي التفاعلي',
+      chapter: 'Visual Lab • Explore & Quiz Mode',
       icon: Sparkles,
       badge: 'HD Zoom 3.5x',
     },
     {
       id: 'action_potential' as SimulationTab,
       title: 'Action Potential 4D',
-      arabicTitle: '???????????? ???????????? ???????? ??????????',
-      chapter: 'Unit 1 ??? Neuro-Muscular Coordination',
+      arabicTitle: 'محاكاة جهد الفعل العصبي',
+      chapter: 'Unit 1 • Neuro-Muscular Coordination',
       icon: Activity,
       badge: 'All-or-None 4D',
     },
@@ -83,11 +83,11 @@ export const SimulationLabScreen: React.FC = () => {
   };
 
   return (
-    <div aria-label="?????????? ????????????????" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
+    <div aria-label="مختبر المحاكاة" data-testid="screen-simulation-lab" className="max-w-4xl mx-auto space-y-6 pb-20">
       <div className="bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-slate-800 p-5 rounded-2xl">
         <div className="flex items-center gap-2 text-teal-400 text-xs font-bold uppercase tracking-wider mb-1">
           <Sparkles className="w-4 h-4" />
-          <span>Interactive Visual Laboratories ??? ?????????? ???????????????? ??????????????????</span>
+          <span>Interactive Visual Laboratories • المختبرات التفاعلية الذكية</span>
         </div>
         <h1
           data-testid="simulation-lab-title"
@@ -161,7 +161,7 @@ export const SimulationLabScreen: React.FC = () => {
         <Suspense
           fallback={
             <div className="h-64 rounded-2xl bg-slate-950/60 border border-slate-800 animate-pulse flex items-center justify-center text-xs text-teal-300 font-semibold">
-              ???????? ?????????? ???????? ???????????????? ??????????????????...
+              جارٍ تحميل المختبر التفاعلي...
             </div>
           }
         >

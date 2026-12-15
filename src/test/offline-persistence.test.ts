@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FSRSCard, WellbeingProfile } from '../types';
 import type { BackupSnapshot } from '../services/db/indexedDbEngine';
 
@@ -53,6 +53,10 @@ const createStorageHarness = async (): Promise<StorageHarness> => {
 describe('offline-first web storage persistence', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  afterEach(() => {
     vi.unstubAllGlobals();
   });
 
